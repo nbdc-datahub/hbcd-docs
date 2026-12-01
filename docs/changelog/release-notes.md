@@ -79,8 +79,6 @@
 
 # Release Notes & History
 
-
-
 <div class="admin-note" markdown="1">
 LUCI NOTES: 
 
@@ -590,17 +588,34 @@ The following criteria determine which participants, visits, instrument records,
 - No sites are excluded as of Release 2.0.
 
 ##### Visits
-Only visits marked `LaunchPad Complete` by the applicable release cutoff date are included:
+Visit completion is indicated internally by a status of `LaunchPad Complete`, recording that the visit has closed. Only visits marked as `LaunchPad Complete` by the applicable release cutoff date are included. Cutoff dates per release are as follows:
 
-- Release 1.0: 2024-07-01 (exceptions allowed manual participant inclusion or exclusion granted for 1.0 release only)
-- Release 2.0: 2025-07-01
-- Release 3.0: 2026-07-01
+<table class="table-no-vertical-lines">
+<thead>
+<tr><th>Release</th><th>LaunchPad Complete Cutoff Date</th></tr>
+</thead>
+<tbody>
+<tr>
+<td>Releases 1.0 & 1.1</td>
+<td>2024-07-01 (exceptions granted to allow manual participant inclusion or exclusion for Release 1.0 only)</td>
+</tr>
+<tr>
+<td>Releases 2.0 & 2.1</td>
+<td>2025-07-01</td>
+</tr>
+<tr>
+<td>Release 3.0</td>
+<td>2026-07-01</td>
+</tr>
+</tbody>
+</table>
 
 ##### Instruments
-- The following instruments are excluded:
-    - Individual instrument records are excluded when the `Examiner` field for a REDCap survey is not set to `REDCap` (indicates that data were either modified between REDCap and LORIS or entered directly into LORIS).
-    - Participant & RA Feedback: `adm_cg_fb`, `adm_ra_fb`
-    - Urgent Events & Participant Alerts: `adm_fd_urgent`, `admin_alert`
+The following instruments are excluded:
+
+- Individual instrument records are excluded when the `Examiner` field for a REDCap survey is not set to `REDCap` (indicates that data were either modified between REDCap and LORIS or entered directly into LORIS).
+- Participant & RA Feedback: `adm_cg_fb`, `adm_ra_fb`
+- Urgent Events & Participant Alerts: `adm_fd_urgent`, `admin_alert`
 
 ##### Variables & Values
 The following variables and values are excluded:
