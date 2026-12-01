@@ -579,30 +579,36 @@ Corrected scoring for participants missing all item responses, which had previou
 </tbody></table>
 
 
-### 3.0 Inclusion & Exclusion Criteria
+### 3.0 Exclusion Criteria & Filters
+The following criteria determine which participants, visits, instrument records, variables, and values are included in the release.
 
 ##### Participants
-- Only CH Profiles included — Exclusion by PSCID prefix (PI, QI, XI, YI)
-- Only 'Active' participants included; a list of withdrawn participants (*'Withdrew consent to share'*) is provided within the [HBCD Private Release Notes](https://hbcd-docs-private.lassoinformatics.com/#download).
-- Only selected 'Multiple Birth' profiles are included (based on clean-up procedures)
-- Only selected 'Postnatal Recruitment' profiles are included (based on clean-up procedures)
-- No sites excluded as of 2.0
-- Participant exclusion if 'Brain Rating' is 'Abnormal'
-- Participant excluded due to 'Examiner' not 'REDCap' on REDCap surveys (possible modification of data between REDCap and LORIS, or data entered directly into LORIS)
+- Only CH profiles are included. Profiles with PSCID prefixes `PI`, `QI`, `XI`, or `YI` are excluded.
+- Only participants with an `Active` status are included. A list of participants who withdrew consent to share data is available in the [HBCD Private Release Notes](https://hbcd-docs-private.lassoinformatics.com/#download).
+- Multiple Birth and Postnatal Recruitment profiles are included selectively, based on profile cleanup procedures.
+- Participants with a `Brain Rating` of `Abnormal` are excluded.
+- No sites are excluded as of Release 2.0.
 
 ##### Visits
-- Only data from visits whose status is set to 'LaunchPad Complete' up to '2025-07-01' for 2.0 release and '2026-07-01' for 3.0 release (YYYY-MM-DD)
-- Forced insertion/exclusion of participants (based on 'LaunchPad Complete' date after July 1, 2024 exceptions granted for 1.0 release only)
+Only visits marked `LaunchPad Complete` by the applicable release cutoff date are included:
+
+- Release 1.0: 2024-07-01 (exceptions allowed manual participant inclusion or exclusion granted for 1.0 release only)
+- Release 2.0: 2025-07-01
+- Release 3.0: 2026-07-01
 
 ##### Instruments
-- Participant & RA Feedback — `adm_cg_fb` / `adm_ra_fb`
-- Urgent Events & Participant Alerts  — `adm_fd_urgent` / `admin_alert`
+- The following instruments are excluded:
+    - Individual instrument records are excluded when the `Examiner` field for a REDCap survey is not set to `REDCap` (indicates that data were either modified between REDCap and LORIS or entered directly into LORIS).
+    - Participant & RA Feedback: `adm_cg_fb`, `adm_ra_fb`
+    - Urgent Events & Participant Alerts: `adm_fd_urgent`, `admin_alert`
 
-##### Variables
-- Informant (`informant`), Validity (`validity`), Duration (`duration`), and Window Difference (`window_difference`)
-- Open text, descriptive, and line variables
-- Impossible or selected Extreme/Outlier values filtered out
-- Select Item/Score-level fields (hardcoded per instrument)
+##### Variables & Values
+The following variables and values are excluded:
+
+- Informant (`informant`), Validity (`validity`), Duration (`duration`), and Window Difference (`window_difference`) fields.
+- Open-text, descriptive, and line variables.
+- Impossible values and extreme or outlier values identified based on defined ranges of acceptable values.
+- Select item- and score-level fields, as specified for each instrument.
 
 ---
 
