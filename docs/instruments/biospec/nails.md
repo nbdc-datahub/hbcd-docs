@@ -56,9 +56,9 @@
 <td>Specimen</td>
 <td>Confirmatory results (presence of any analyte)</td>
 <td><code>c_any_specimen_n</code></td>
-<td rowspan="3"><code>1</code>=positive
-    <br><code>0</code>=negative<br>
-    <code>3</code>=invalid
+<td rowspan="3"><code>1</code> = positive
+    <br><code>0</code> = negative<br>
+    <code>3</code> = QNS
 </td>
 </tr>
 <tr>
@@ -81,10 +81,10 @@
 <tr>
 <td>Confirmatory results - categorical</td>
 <td><code>c_amp_n_cat</code>*</td>
-<td><code>1</code>=positive<br>
-    <code>0</code>=negative<br>
-    <code>3</code>=invalid<br>
-    <code>4</code>=screen negative</td>
+<td><code>1</code> = positive<br>
+    <code>0</code> = negative<br>
+    <code>3</code> = QNS<br>
+    <code>4</code> = screen negative</td>
 </tr>
 </tbody>
 </table>
