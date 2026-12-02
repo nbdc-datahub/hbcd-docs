@@ -4119,7 +4119,7 @@ blood:
   Form:
     label: Form Link
     url: https://form.fillout.com/t/qaNxHYsnPBus?id=recyzSFRJ2eDiSQy3
-  scoring: 'PEth is confirmatory-testing only: the class-level confirmatory result for Ethanol will match the categorical confirmatory result.'
+  scoring: PEth is used only for confirmatory testing. The class-level confirmatory result for Ethanol matches the categorical confirmatory result for PEth.
   changelog: Added an additional data warning and resource and edited the description.
   resources: null
   supp1_text: null
