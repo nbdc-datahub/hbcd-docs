@@ -59,21 +59,12 @@
 </thead>
 <tbody>
 <tr>
-<td>Specimen</td>
-<td>Confirmatory results (presence of any analyte)</td>
-<td><code>c_any_specimen_b</code></td>
-<td><code>1</code>=positive<br>
-    <code>0</code>=negative<br>
-    <code>3</code>=cancelled<br>
-</td>
-</tr>
-<tr>
 <td>Class</td>
-<td>Confirmatory results (presence of any analyte in class - only one class)</td>
+<td>Confirmatory results (presence of any analyte in class - Ethanol the only class)</td>
 <td><code>c_ethanol_b</code></td>
 <td><code>1</code>=positive<br>
     <code>0</code>=negative<br>
-    <code>3</code>=cancelled<br>
+    <code>3</code>=invalid<br>
 </td>
 </tr>
 <tr>
