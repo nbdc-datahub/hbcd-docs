@@ -7,12 +7,12 @@
 
 ---
 
-## Instrument Details
+<!-- ## Instrument Details -->
 
-The genomic dataset generated from the Illumina Global Diversity Array (GDA GWAS) is provided in the release as concatenated data. Along with the genomic data, the release also includes quality-control derivatives, relatedness and ancestry analyses, imputed genotypes, and copy-number variation (CNV) calls.
+{{ instrument_description(instruments.illumina) }}
 
+<!-- The genomic dataset generated from the Illumina Global Diversity Array (GDA GWAS) is provided in the release as concatenated data. Along with the genomic data, the release also includes quality-control derivatives, relatedness and ancestry analyses, imputed genotypes, and copy-number variation (CNV) calls.
 
-<!-- 
 | Data product | Contents | Primary formats |
 | --- | --- | --- |
 | Core genotype data | Genotype calls, variant information, participant identifiers, and batch assignments | PLINK `.bed`, `.bim`, and `.fam`; text |
@@ -32,7 +32,7 @@ The core dataset contains batch metadata and a set of interlinked PLINK 1.9 file
 
 ---
 
-## Genomics QC and Relatedness Derivatives
+## Genomics QC and Relatedness
 
 Genotype data were processed using the [GDC Genomics QC pipeline](https://gdcgenomicsqc.readthedocs.io/en/latest/). Major QC and analysis steps include:
 
@@ -85,10 +85,14 @@ style="width: 500px; height: auto;">
 
 ## Imputed SNP VCFs
 
-To maximize genomic coverage, HBCD performs genome-wide genotype imputation using high-density reference panels. Note that HBCD sequencing data is not generated; imputation is derived entirely from our GDA microarray data. Imputed SNP files included in the release include the following:
+To maximize genomic coverage, HBCD performs genome-wide genotype imputation using high-density reference panels. Note that HBCD sequencing data is not generated; imputation is derived entirely from our GDA microarray data. Also, note that imputation was carried out in three batches and so quality control metrics are reported per batch. Imputed SNP files included in the release include the following:
 
-  - **Imputed Dosage VCFs (`imputed/chr*_dose.vcf.gz` + `.tbi`)**: Per-chromosome bgzipped VCF files containing estimated genotype dosages and posterior probabilities (GP) for release subjects, accompanied by Tabix index files.
-  - **Variant Quality Metrics (`imputed/chr*.info.gz`)**: Per-variant imputation quality scores ($R^2$) and minor allele frequencies (MAF) from TOPMed.
+* **Imputed Dosage VCFs (`imputed/chr*_dose.vcf.gz` + `.tbi`)**: Per-chromosome bgzipped VCF files containing estimated genotype dosages and posterior probabilities (GP) for release subjects, accompanied by Tabix index files.  
+* **Variant Quality Metrics (`imputed/chr*.info.gz`)**: Per-chromosome variant  imputation quality scores (R^2) and minor allele frequencies (MAF) from TOPMed.   
+* **Typed only SNPS (`imputed/batch*-snps-typed-only.txt`)**: Per-chromosome-batch list of SNPs that were used for haplotype estimation, but didn’t overlap the imputation reference panel.  
+* **Excluded SNPs (`imputed/batch*-snps-excluded.txt`)**: Per-chromosome-batch  list of SNPs that were excluded from imputation. Contains a unique identifier (often RSID), chromosome, position, reference and alternate allele, and reason for exclusion. Reported per batch of chromosomes.  
+* **Excluded chunks (`imputed/batch*-chunks-excluded.txt`)**: Per-chromosome-batch log of genomic regions that were excluded from imputation for either low reference overlap or low call rate. Contains region name, number of comprising SNPs, reference overlap proportion, and a count of samples with low call rate.  
+* **Imputation QC report (`imputed/batch*-quality-control.html`)**: Per-chromosome-batch quality control report. Note: in the section **'Potential Frequency Mismatches'** SNPs with dissimilar frequencies between the HBCD sample and the reference panel are listed along with the HBCD sample frequency (reported first) and the TopMed frequency (reported second).
 
 ##### Imputation Pipeline
 
@@ -102,6 +106,8 @@ HBCD provides copy number variation (CNV) calls derived directly from microarray
 
 - **CNV segment calls** (`cnv/CNV_slim.txt`): Segment-level CNV calls for non biallelic (tab-delimited)
 - **CNV quality metrics** (`cnv/CNV_bookmarks.csv`): Summary CNV quality scores and bookmark metrics per sample (comma-delimited)
+
+CNVs were called in Illumina GenomeStudio using the cnvPartition 3.2.0 plug-in, which infers copy number from the Log R Ratio and B Allele Frequency. Calling was performed separately for each of the six plate-batch GenomeStudio project files (Plates 1-2, 3-6, 7-8, 9-14, 15-18, 19). Segment-level calls were exported from each project through the GenomeStudio Report Wizard using the CNV Region Report 2.1.1 custom report. The replicate sample with the highest 50th-percentile GC score was retained, and all zeroed SNPs were excluded from the report. Bookmark analysis results and copy-number metrics were taken from GenomeStudio QC reports for each plate batch and per-batch reports were combined into single release files. All no-template control (NTC) wells were then removed.
 
 ---
 

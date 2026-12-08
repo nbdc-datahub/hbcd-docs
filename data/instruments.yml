@@ -3266,7 +3266,9 @@ illumina:
   description: |-
     ## Instrument Details
 
-    The genomic dataset generated from the **Illumina Global Diversity Array (GDA GWAS)** includes batch metadata and interlinked PLINK files (`.bed`, `.bim`, `.fam`) aligned to the **GRCh38/hg38 Build**. The dataset is provided in the release as concatenated data:
+    The genomic dataset generated from the **Illumina Global Diversity Array (GDA GWAS)** is provided in the release as concatenated data. Along with the genomic data, the release also includes quality-control derivatives, relatedness and ancestry analyses, imputed genotypes, and copy-number variation (CNV) calls.
+
+    Raw intensity data (`.idat` files) for each of the six plate batches (Plates 1-2, 3-6, 7-8, 9-14, 15-18, and 19) were processed in separate Illumina GenomeStudio genotyping projects. For each plate batch, a new genotyping project was created with **GenomeStudio Project Wizard**, and sample intensities were loaded from the `.idat` files using the batch’s sample sheet, which links each sample to its array barcode and position.  The Illumina Global Diversity Array (**GDA-8v1**) manifest (`.bpm`) was loaded at the same time. Cluster positions were imported from the batch-specific cluster file (`.egt`), and SNPs were not re-clustered. Genotypes were called with the _GenCall_ algorithm using a _GenCall _score threshold of 0.15, where calls scoring below the threshold were set to missing.  Genotype calls for each batch were exported with the _GenomeStudio PLINK Input Report_ plug-in as PLINK text files (`.ped `and `.map`).
   supp3_text: null
   domain: Biospecimen & Omics
   release: 3.0 (new instrument/info required)
@@ -3277,7 +3279,7 @@ illumina:
     - Check that genetic relatedness of each sample matches Lasso data (i.e., that IBD is ~0.25 between the birth parent and child as well as siblings; evaluate potential twins).
     - Use FHET estimates to check for plate contamination.
     - Visually inspect plate effects on principal component space derived from PC-Relate.
-    - GDC Genomics QC pipeline analysis - see details and summary statistics [below](#gdc-genomics-qc-pipeline-analysis).
+    - GDC Genomics QC pipeline analysis - see details and summary statistics below.
   administration: In-person
   Form:
     label: Form Link
