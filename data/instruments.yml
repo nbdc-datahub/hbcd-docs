@@ -39,6 +39,7 @@ dmri:
 
     <!-- HARDCODED TABLE -->
   measure: Diffusion MRI
+  data_warning_URL: https://docs.hbcdstudy.org/3.0-readmes/instruments/mri/dmri/#data-warning
 ecpromis_selfreg:
   status: Complete / Stable
   alert1: The HBCD dataset includes many variables that may be important for sound and comprehensive analysis. The inclusion of additional variables will depend on the research question(s) and methodological approach. Users are encouraged to take time to explore the full range of available variables — especially those that may serve as controls, contextual indicators, confounders, mechanisms, or modifiers — to ensure thoughtful and well-supported analytic decisions. Other important considerations may include developmental functioning, broader family supports, and early adverse and protective exposures.
@@ -71,6 +72,7 @@ ecpromis_selfreg:
   Form Link: https://form.fillout.com/t/qaNxHYsnPBus?id=rec0ctQownF7OTsHL
   warning1: null
   description: The **ecPROMIS** (Early Childhood Patient-Reported Outcome Measurement Information System) is a set of primary caregiver report questionnaires that offer clinicians and researchers a brief, efficient, and precise way to evaluate young children’s well-being. The **Self-Regulation - Flexibility Scale** assesses young children’s ability to adapt in response to environmental demands, changes, and expectations.
+  data_alert_URL: https://docs.hbcdstudy.org/3.0-readmes/instruments/bcgi/ecpromis-selfreg/#data-alert
   domain: Behavior & Caregiver-Child Interactions
   release: '3.0'
   qc: |-
@@ -116,6 +118,7 @@ study_nav:
   description: "The **Study Navigator Contact Form** captures visit-specific information when participant support is provided, provided as concatenated data within the HBCD data release. \n\nRecruitment and retention in studies involving pregnant individuals who use substances can be challenged by mistrust due to SUD-related stigma. To address this, the HBCD Study integrates certified [peer support](https://www.sciencedirect.com/topics/nursing-and-health-professions/peer-group) specialists and/or other support professionals (case managers, doulas, social workers, etc.) i.e., Study Navigators, to provide participant-centered support (substance-involved or otherwise) throughout the study. A “contact” includes all scheduled or unscheduled interactions relevant to the study or when providing additional support services to the participant. Contacts can be face-to-face interactions, phone calls, text chats, or other forms of communication between a participant and a research team member providing\
     \ navigation services. The breadth of the provision of Study Navigator support is determined based on the needs and capacity of each HBCD site. For details on the conceptual framework, core skills, training, and team integration of support professionals, see [Hilliard et al. 2025](https://doi.org/10.1016/j.dcn.2024.101495).    \n\nThe HBCD Study Navigator Workgroup created this form in 2022 by integrating contact form information from other behavioral health practices. The “Support Services Offered” section of the form is original and was created specifically for the HBCD study. This data is purely descriptive and thus not scored. It documents: visit details (date, time, location, scheduling, etc.), support topics discussed, and actions taken during each contact. Options for **actions taken** include the following:\n\n- **Referrals:** The navigator initiates a connection between individuals or entities (e.g., a community service, clinical service, or research team member) to help the\
     \ participant access needed support or services. \n- **Resources:** The navigator shares information (e.g., flyers, brochures, websites) that the participant can use to obtain additional information, support, or services.\n- **Discussion:** The participant asks the navigator to listen and/or discuss sensitive matters related to the research study or their personal life. When appropriate, navigators remind participants that they are mandatory reporters. A discussion may lead to a referral or the provision of resources.\n- **Other:** Any other support provided by the navigator that does not fit the categories of referral, resource, or discussion."
+  data_alert_URL: https://docs.hbcdstudy.org/3.0-readmes/instruments/admin/study-navigators/#data-alert
   domain: Administrative
   release: '3.0'
   qc: This form is under development for HBCD. Data was collected with guidance using the [HBCD Study Navigation Contact Form Guide](https://docs.hbcdstudy.org/latest/resources/SNContactFormCompanionGuideOutline_Pilot_V4-HH.pdf). Data review and cleaning has occurred 3 times (September 2024, February 2025, and November 2025). Minor updates to the form and the form guide were completed in September 2024 and October 2025.
@@ -126,6 +129,7 @@ study_nav:
   scoring: null
   resources: null
   measure: Study Navigator Contact Form
+  data_warning_URL: https://docs.hbcdstudy.org/3.0-readmes/instruments/admin/study-navigators/#data-warning
   construct: Recruitment/Retention
 erica:
   status: README updated & ready for SME review
@@ -168,6 +172,7 @@ erica:
   warning1: Data Release 3.0 includes data from ERICA administrations completed as part of HBCD study visit 3 (3–9 Month) as of July 1, 2025, utilizing the ERICA infant paradigm, which includes a prelocomotor (3–7 month) and locomotor protocol (7–9 month). Coded data for a subset of participants may be missing from this data release for various reasons. These data will be added in future releases.
   description: "The Early Regulation in Context Assessment (**ERICA**) is a standardized observational paradigm that is adapted from the well-validated Disruptive Behavior Diagnostic Observation Schedule (DB-DOS) ([Krogh-Jespersen et al. 2022](https://doi.org/10.3389/fpsyg.2021.732312)). The ERICA assesses early child regulation in the context of the caregiver-child relationship via a series of five brief, developmentally appropriate activities that “press” for regulation within the dyad (e.g., frustration, engagement, enjoyment). The ERICA is coded using a one-pass, global coding system adapted for HBCD. Seven codes are organized across child, caregiver, and dyadic domains:\n\n- **Child:** Positive affect, Irritability, Social engagement\n- **Caregiver**: Responsive behavior, Irritable behavior, Directive behavior\n- **Dyadic**: Caregiver–child connectedness \n\nCodes are scored on a 4-point scale (0-3), reflecting the frequency, intensity, and duration of observed behaviors across the\
     \ paradigm, with higher scores indicating higher levels of observed behavior. See [Edwards et al. (2024)](https://doi.org/10.1016/j.dcn.2024.101422) for additional details on the ERICA paradigm and adaptation for HBCD."
+  data_alert_URL: https://docs.hbcdstudy.org/3.0-readmes/instruments/bcgi/erica/#data-alert
   domain: Behavior & Caregiver-Child Interactions
   release: 3.0 (new instrument/info required)
   qc: "**ERICA Site-Level Administration**\n\n- HBCD study staff were trained and certified by experienced ERICA administrators to ensure standardized administration procedures.\n- Ongoing administration quality was monitored through video review of at least 10% of administrations at each site, with additional reviews conducted for sites that did not meet fidelity benchmarks.\n- Completion rates were monitored, and site-level data on administration was reviewed for potential QC issues (e.g., frequent protocol interruptions or tech issues), with results informing additional site-level training and follow-up provided as needed. \n\n**Centralized Coding**\n\n- See [Centralized Coding of ERICA Videos](#centralized-coding-of-erica-videos) below for QC details"
@@ -198,6 +203,7 @@ erica:
   supp1_text: "## Centralized Coding of ERICA Videos  \n\nVideos are coded based on a single-pass review, with data entered directly into the HBCD database. Basic steps to ensure data completeness and accuracy include:\n\n \n\n- Double data entry with conflict resolution to ensure accurate data entry\n- Regular review of dashboards and reports to identify missing data and unexpected score distributions\n- Completion reports cross-referenced with video files \n\n \n\n##### ERICA Coding Training and Reliability Monitoring\n\nCoders were trained and certified by coding experts under the supervision of ERICA developers. Certification required ≥80% agreement with expert ratings (exact agreement within ±0.5 decimal points per code). To ensure ongoing coder reliability, 20% of each coder's videos were randomly selected for double coding by experts (reliability coders) on a weekly basis. Coders who fell below 80% agreement for two consecutive weeks on any code were pulled from coding and re-trained/certified\
     \ before continuing.\n\n \n\n##### Coding Reliability Statistics\n\n \n\nInter-rater reliability was quantified using a two-way mixed-effects intraclass correlation coefficient (ICC) (see table below). All codes were evaluated using ICC except for Caregiver Irritable Behavior. Due to its low base rate, this code was dichotomized and reliability was estimated using an unweighted kappa statistic. Updated reliability estimates may be provided in future data releases as additional data become available."
   measure: ERICA
+  data_warning_URL: https://docs.hbcdstudy.org/3.0-readmes/instruments/bcgi/erica/#data-warning
   construct: Emotional Regulation, Parenting, Caregiver-Child Relationship
 mbcdi:
   status: Complete / Stable
@@ -237,10 +243,11 @@ mbcdi:
   Form Link: https://form.fillout.com/t/qaNxHYsnPBus?id=rec278spEPxEvTOgI
   warning1: The CDI-WG provides percentiles score, but does not provide standard scores.
   description: The **MacArthur-Bates Communicative Development Inventories, Words and Gestures**, Web Version, English and Spanish is a caregiver -report assessment of children’s early language development, including expressive and receptive vocabulary and gesture. In HBCD, the Words and Gestures form is administered up to 16 months of age. Beginning at 16 months of age, the Words and Gestures form the Words and Sentences form. See details about both forms at <https://mb-cdi.stanford.edu/>.
+  data_alert_URL: https://docs.hbcdstudy.org/3.0-readmes/instruments/neurocog/mbcdi/#data-alert
   domain: Neurocognition & Language
   release: '3.0'
   qc: |-
-    - HBCD SOPs instruct RAs to present instructions exactly as shown in the existing [https://webcdi.org/static/webcdi/pdf/webCDIManual.pdf](http://127.0.0.1:8000/instruments/neurocog/macarthur-bates/%3Ca%20href=).
+    - HBCD SOPs instruct RAs to present instructions exactly as shown in the existing <https://webcdi.org/static/webcdi/pdf/webCDIManual.pdf>.
     - All data collection, calculation of summary scores, and percentile scores are completed within Web-CDI and then imported into the HBCD database. Data were reviewed to verify that fields are appropriately labeled upon import, and range checks of all summary variables were performed.
   administration: In-person
   Form:
@@ -250,6 +257,7 @@ mbcdi:
   resources: <https://mb-cdi.stanford.edu/>
   hbcd_mods1_title: English vs. Spanish Administration
   measure: MacArthur-Bates CDI-I
+  data_warning_URL: https://docs.hbcdstudy.org/3.0-readmes/instruments/neurocog/mbcdi/#data-warning
   construct: Language Development
 bfy:
   status: Complete / Stable
@@ -332,6 +340,7 @@ demographics_ch:
   warning1: Some participants reported challenges in answering certain questions, such as those related to race and ethnicity (e.g. options did not capture how they choose to identify their child).
   description: "Demographic information is crucial for understanding the child’s environment and identifying how social, structural, and economic factors influence development over time in a longitudinal study of child development. **Beginning at Visit 4, the study includes a child demographic form** that captures detailed information about the child’s background, family structure, and household environment (see [Sources for Demographic Protocols & Modifications](http://127.0.0.1:8000/instruments/SED/demo-cg/#demo-tables)). This includes:\n\n \n\n- Child's sex at birth\n- Child's race and ethnicity (with multiple selections allowed to capture diverse identities)\n- Respondent's relationship to the child, legal guardianship status, and whether the respondent lives with the child (including the number of days per month they share residence)\n- Detailed household composition, including the number of adults and children in the home and a household roster listing all individuals who live with\
     \ the child at least two nights per week (including their age and sex)\n- Total household income for the past year (if the child resides in more than one household, respondents are asked to provide the average household income across residences)\n\n \n\nThese data are designed to support a nuanced analysis of the child’s social and family context within the HBCD study. See [Cioffredi et al. 2024](https://doi.org/10.1016/j.dcn.2024.101429) for a detailed description of the HBCD Demographics survey."
+  data_alert_URL: https://docs.hbcdstudy.org/3.0-readmes/instruments/SED/demo-ch/#data-alert
   domain: Social & Environmental Determinants
   release: '3.0'
   qc: 'Data dashboard was monitored for variable missingness, coding errors, and data consistency. High missingness was noted for income: this is in line with expectations.'
@@ -343,6 +352,7 @@ demographics_ch:
   resources: null
   warning4_title: Incorrect Interpretation of Days Per Month Living with Child Item
   measure: Child Demographics
+  data_warning_URL: https://docs.hbcdstudy.org/3.0-readmes/instruments/SED/demo-ch/#data-warning
   construct: null
 maps:
   status: README updated & ready for SME review
@@ -386,6 +396,7 @@ maps:
   Form Link: https://form.fillout.com/t/qaNxHYsnPBus?id=rec4Nw2EYTIySNxXe
   warning1: The MAPS-TL and MAPS-EASI assess normative variations in child behavior and should be interpreted within the context of the child's age and developmental stage. This is not clinical or diagnostic instrument.
   description: The **Multidimensional Assessment Profiles–Temper Loss scale (MAPS-TL)** is a well-validated survey assessing irritability across the typical-to-atypical spectrum. Irritability has been identified as an early dimensional marker of lifespan mental health risk Questions address the child’s behavior over the past month, including dysregulation, responses to environmental input, and the contexts in which behaviors occur. The scale helps characterize early mental health risk and identify children at increased risk for later adjustment difficulties ([Edwards et al., 2024](https://doi.org/10.1016/j.dcn.2024.101422)). The **Multidimensional Assessment Profiles–Early Assessment Screener for Irritability (MAPS-EASI)** is a more recently developed short form of the MAPS-TL ([Wakschlag et al., 2024](https://doi.org/10.1037/tps0000428)).
+  data_alert_URL: https://docs.hbcdstudy.org/3.0-readmes/instruments/bcgi/maps#data-alert
   domain: Behavior & Caregiver-Child Interactions
   release: 3.0 (new instrument/info required)
   qc: |-
@@ -415,6 +426,7 @@ maps:
 
     A sum score is calculated for all Irritability Scale items (`001`_ - _`003`). If any of the 3 Irritability Scale items are left unanswered (NA/Decline to answer/etc.), the sum score will be set to NA/missing (strict missingness rule).
   measure: MAPS
+  data_warning_URL: https://docs.hbcdstudy.org/3.0-readmes/instruments/bcgi/maps#data-warning
   construct: Irritability
 motion:
   status: Complete / Stable
@@ -456,6 +468,7 @@ motion:
     url: https://form.fillout.com/t/qaNxHYsnPBus?id=rec4P8i59zOhJTUJZ
   scoring: null
   measure: Infant Leg Motion
+  data_warning_URL: https://docs.hbcdstudy.org/3.0-readmes/instruments/sensors/wearsensors/#data-warning
   construct: Regulation (Sleep State Cycles) / Autonomic Function
 tic_quest:
   supp2_text: null
@@ -501,6 +514,7 @@ tic_quest:
 
     The measure asks about whether or not a transition has occurred, when the transition occurred, how long it lasted, and the reasons for the transition. It also asks about who cared for the child during the transition (e.g., grandparent, foster parent, etc). The TIC Questionnaire is completed by the caregiver or parent who is the adult participant in the HBCD study at the time of the assessment. The questions are based on the National Survey of Health 2011-2012 follow-up study of children living in non-parental care.
   supp3_text: null
+  data_alert_URL: https://docs.hbcdstudy.org/3.0-readmes/instruments/SED/tic_quest/#data-alert
   domain: Social & Environmental Determinants
   release: 3.0 (new instrument/info required)
   qc: |-
@@ -515,6 +529,7 @@ tic_quest:
   resources: null
   supp1_text: null
   measure: TIC Questionnaire
+  data_warning_URL: https://docs.hbcdstudy.org/3.0-readmes/instruments/SED/tic_quest/#data-warning
   construct: Transition in Care
 R3_nutrition:
   supp2_text: null
@@ -649,6 +664,7 @@ dit:
   warning4_title: Delay duration
   supp1_text: null
   measure: 'Deferred Imitation Task: Gong and Berry-Go-Round'
+  data_warning_URL: https://docs.hbcdstudy.org/3.0-readmes/instruments/neurocog/dit/#data-warning
   construct: Memory
 pedsql:
   supp2_text: null
@@ -794,6 +810,7 @@ pex_all:
 
     **Meds:** Medication names are queried from the RxNORM database and reasons for medication use are captured from ICD codes (from BioPortal ICD). Reasons for use were sometimes difficult for the participant to name and/or HBCD study staff to find in the ICD database. This was apparent with aspirin for preeclampsia prevention, as there was not an option for coding preventive use. Aspirin was later moved to the prenatal vitamin section as a result. Additionally, medications used PRN (“as needed”) were difficult for participants to report. Finally, although not asked, some medications were coded with dose, but this was not asked and should not be used.
   description: The **Health V1** and **Health V2** instruments comprise eight questionnaires, administered in person or remotely at study visits 1/2. _Health V2-Infancy_ is completed by the caregiver about the child, while all other questionnaires are self-report. V1 and V2 questionnaires require 3–5 and 10 minutes each to complete, respectively. Quality control includes reviewing response distributions for potential outliers.
+  data_alert_URL: https://docs.hbcdstudy.org/3.0-readmes/instruments/pregexp/pex/#data-alert
   domain: Pregnancy & Exposure, Including Substance Use
   release: '3.0'
   qc: null
@@ -804,6 +821,7 @@ pex_all:
   scoring: null
   resources: null
   measure: Health V1/V2 ALL
+  data_warning_URL: https://docs.hbcdstudy.org/3.0-readmes/instruments/pregexp/pex/#data-warning
   construct: null
 cabr_sf:
   status: Complete / Stable
@@ -842,6 +860,7 @@ cabr_sf:
   scoring: The CABr-SF has 16 questions. Question 1 is a gateway ("Have you ever been in an intimate relationship?"). Questions 2–16 (15 items) are abuse experience items. The summary score is computed as the mean of the abuse experience responses (questions 2-16), multiplied by 15; summary scores are only calculated if participants responded to at least 11 of the 15 abuse experience items. Note that in the updated scoring procedures, "Don’t Know" and "Decline to answer" are regarded as missing or non-responses.
   resources: null
   measure: Composite Abuse Scale Revised - Short Form
+  data_warning_URL: https://docs.hbcdstudy.org/3.0-readmes/instruments/SED/cab/#data-warning
   construct: Intimate Partner Violence
 discr:
   status: Complete / Stable
@@ -974,6 +993,7 @@ ptsd:
 
     **Questionnaire prompt/instructions:**
     > People sometimes have problems after extremely stressful events or experiences. How much have you been bothered during the PAST SEVEN (7) DAYS by each of the following problems that occurred or became worse after an extremely stressful event/experience?
+  data_alert_URL: https://docs.hbcdstudy.org/3.0-readmes/instruments/pregexp/mh/ptsd/#data-alert
   domain: Pregnancy & Exposure, Including Substance Use
   release: '3.0'
   qc: |-
@@ -1072,6 +1092,7 @@ aces:
   Form Link: https://form.fillout.com/t/qaNxHYsnPBus?id=recEPshrIHEzlnwPr
   warning1: null
   description: '**Adverse childhood experiences (ACEs)** are stressful or traumatic events experienced before the age of 18 years and associated with poor health outcomes. The ACEs measure indexes adverse events experienced by the parent/caregiver before age 18 (**ACEs**) ([developer documentation](https://www.acesaware.org/learn-about-screening/screening-tools/)) or child (**pediatric ACEs**) ([Koita et al., 2018](https://doi.org/10.1371/journal.pone.0208088)). Note that participants only report the total ACE events, so there is no scoring.'
+  data_alert_URL: https://docs.hbcdstudy.org/3.0-readmes/instruments/SED/aces/#data-alert
   domain: Social & Environmental Determinants
   release: '3.0'
   qc: QC is minimal as participants only report the total number of ACE events. Declines in ACE scores at later visits should be interpreted cautiously, as they may reflect inconsistent or inaccurate responding.
@@ -1116,6 +1137,7 @@ face:
   warning1: NA - all responsible use and data warnings for EEG are documented under EEG Main - any text added here for these items will not be rendered
   description: "**EEG Acquisition Flags for V03, V04, V06**    \n  \n     \n  \n- `Bgin` — Start of task   \n- `Stm+` — FACE stimuli presentation  \n- `ITI+` — Inter-trial time  \n- `fix+` — Fixation cross presentation (between faces)   \n- `dist` — Distractor/attention grabber   \n- `DIN3` — StimTracker flag for visual stimuli   \n- `TRSP` — End of stimulus presentation, contains additional stimulus information (what face was shown)  \n  \nThe Faces task (**FACE**) (v.11.29.23) assesses child and infant face processing abilities as well as the underlying neural activity supporting face and object processing. ERPs are computed as a function of repeated presentation of faces and objects. The ERPs index different stages of processing including attention, perception, categorization, individuation and memory. The ERP components elicited by the Faces task are the P1, N290, and P400 components.\n\n### FACE Protocol Summary \n\nERPs indexing different stages of face processing are computed from\
     \ repeated presentations of faces and objects. In the Face task, the primary ERP components are **P1, N290, and P400**. If the child loses attention during the task, an attention-getter may be presented. The stimulus set includes 36 unique images of women with neutral expressions representing the following self-identified demographics: Indigenous, Black, White, Asian, Hispanic/Latina, and South Asian. \n\n- **The task consists of two blocks **(Tabular EEG variable names shown in `code`):\n    - **Block 1**: 50 trials of upright faces (`uprightInv`) & 50 trials of inverted faces (`Inv`)\n    - **Block 2**: 50 trials of upright faces (`uprightObj`) & 50 trials of objects (`Obj`)\n- **Timing Details:**\n    - **Stimulus duration:** 500 ms\n    - **Interstimulus interval:** 600–700 ms\n    - **Total trial length:** 110–1200 ms\n\n<img src=\"../images/eeg-facetask.png\" alt=\"Visual of FACES task presentations\" class=\"center\">"
+  data_alert_URL: https://docs.hbcdstudy.org/3.0-readmes/instruments/eeg/tasks/#faces-task#data-alert
   domain: EEG
   release: '3.0'
   qc: NA - DO NOT ADD INFORMATION TO THIS FIELD UNLESS DIRECTLY INSTRUCTED (it is not autoparsed and will not show up on the site)
@@ -1126,6 +1148,7 @@ face:
   scoring: null
   resources: null
   measure: FACE
+  data_warning_URL: https://docs.hbcdstudy.org/3.0-readmes/instruments/eeg/tasks/#faces-task#data-warning
   construct: null
 foodins:
   status: Complete / Stable
@@ -1160,6 +1183,7 @@ foodins:
     url: https://form.fillout.com/t/qaNxHYsnPBus?id=recHqArhTXbJOrZ1k
   scoring: null
   measure: 2-item Food Insecurity
+  data_warning_URL: https://docs.hbcdstudy.org/3.0-readmes/instruments/SED/foodinsecurity/#data-warning
   construct: Food Insecurity
 gabi:
   supp2_text: null
@@ -1205,6 +1229,7 @@ gabi:
   description: "**Infant Heart Rate Wearable Sensor data** captures information related to the infant's physiology and sleep. The device is fastened to the infant's upper arm with a soft-textile band by HBCD Study staff and worn for 72 hours, during which time data is collected across the child's typical activities in their natural environment. The photoplethysmography (PPG) sensors (one emitting green light PPG and one emitting red light PPG) embedded in the device allow for the collection of three biosignal estimates sampled at 1 Hz:\n\n- **Rulse rate** (beats per minute)\n- **Blood oxygen saturation** (SpO2, percentage)\n- **Respiratory rate** (breaths per minute)\n\nIn addition, sleep states are derived from these vital sign data. Data collection is planned for 72 continuous hours. Caregivers followed typical routines, removing the sensor only for water exposure (e.g., baths) and repositioning it afterward. See [Pini et al. 2024](https://www.sciencedirect.com/science/article/pii/S1878929324001075?via%3Dihub)\
     \ for a full measure description.\n\n##### Raw BIDS\n\nThe current release includes the raw BIDS data for infant HR data, including HR, SpO2, and RR along with their respective measures of reliability, timestamps, and metadata.\n\n```\nhbcd/\n└── rawdata/ \n    └── sub-[ID]\n        └── ses-[V0X]\n            └── beh/\n                ├── *_task-rest_acq-HeartRateSensor_recording-plx_beh.json\n                ├── *_task-rest_acq-HeartRateSensor_recording-plx_beh.tsv.gz\n                ├── *_task-rest_acq-HeartRateSensor_recording-temperature_beh.json\n                └── *_task-rest_acq-HeartRateSensor_recording-temperature_beh.tsv.gz\n```"
   supp3_text: null
+  data_alert_URL: https://docs.hbcdstudy.org/3.0-readmes/instruments/sensors/gabi/#data-alert
   domain: Novel Tech & Wearable Sensors
   release: 3.0 (new instrument/info required)
   qc: |-
@@ -1220,6 +1245,7 @@ gabi:
   resources: null
   supp1_text: null
   measure: GABI (Infant Heart Rate)
+  data_warning_URL: https://docs.hbcdstudy.org/3.0-readmes/instruments/sensors/gabi/#data-warning
   construct: Regulation (Sleep State Cycles) / Autonomic Function
 apa:
   status: Complete / Stable
@@ -1287,6 +1313,7 @@ apa:
     - [Depression 8a Questionnaire Scoring Manual](https://www.psychiatry.org/File%20Library/Psychiatrists/Practice/DSM/APA_DSM5_The-Personality-Inventory-For-DSM-5-Brief-Form-Adult.pdf)
   hbcd_mods1_title: Level Measure & Gating Modifications
   measure: APA 1/2
+  data_warning_URL: https://docs.hbcdstudy.org/3.0-readmes/instruments/pregexp/mh/apa12/#data-warning
   construct: Mental Health
 mlds:
   status: Complete / Stable
@@ -1325,6 +1352,7 @@ mlds:
 
     The total frequency of Spanish and English was computed by multiplying the percentage of English and Spanish language provided per environment by the total hours per week in both the home and other care environments. The values are provided for home and for the overall total child experience, combining home and other care environments.
   measure: Multilingual Language Development Screener
+  data_warning_URL: https://docs.hbcdstudy.org/3.0-readmes/instruments/neurocog/mlds/#data-warning
   construct: Multilingual Exposure
 olink:
   status: Complete / Stable
@@ -1359,6 +1387,7 @@ olink:
     - [Olink Insight](https://olink.com/software/olink-insight): a web-based data analysis application provided by Olink that can be used for release data
     - [Olink® Explore Overview User Manual](https://7074596.fs1.hubspotusercontent-na1.net/hubfs/7074596/01-User%20Manuals%20for%20website/1187-olink-explore-overview-user-manual.pdf#page=6&zoom=100,170,128)
   measure: Olink Explore 384 Inflammation 1 Panel
+  data_warning_URL: https://docs.hbcdstudy.org/3.0-readmes/instruments/biospec/olink/#data-warning
   construct: Maternal Inflammation
 ecpromis_sleep:
   status: Complete / Stable
@@ -1390,6 +1419,7 @@ ecpromis_sleep:
     The questions included in the HBCD protocol are the PROMIS Early Childhood Parent Report Sleep Problems - Short Form 8a. All questions must be answered in order to produce a valid score using the scoring tables provided. If a participant has skipped a question, use the [HealthMeasures Scoring Service](https://www.assessmentcenter.net/ac_scoringservice) to generate a final score.
     See additional/supplemental scoring document [here](https://drive.google.com/open?id=1ROIfz0CKm_kqa_CyrZDEMcKMnTqDXJe9).
   measure: ecPROMIS - Sleep
+  data_warning_URL: https://docs.hbcdstudy.org/3.0-readmes/instruments/physhealth/ecpromis-sleep/#data-warning
   construct: Sleep
 smri:
   status: Complete / Stable
@@ -1476,6 +1506,7 @@ demographics:
   warning1: Some participants reported challenges in answering certain questions, such as those related to race and ethnicity (e.g. options did not capture how they choose to identify their child).
   description: "Demographic information is crucial for understanding the child’s environment and identifying how social, structural, and economic factors influence development over time in a longitudinal study of child development. The **HBCD Study demographics survey at V01** was designed to gather comprehensive information on socioeconomic status and various demographic factors. Its primary purpose is to capture data on race, ethnicity, nativity, income, education, and occupation, as well as relationship status, primary residence, and household composition of the parent carrying the child, and some basic information on the other biological parent. Please see [Cioffredi et al. 2024](https://doi.org/10.1016/j.dcn.2024.101429) for a detailed description of the baseline HBCD Demographics survey.  \n\n \n\n**At subsequent times of assessment (i.e., V04+)**, a selected set of variables that can change over time were re-administered, and several new questions were added (i.e., disability status\
     \ and access to reliable transportation). Of note, from V04 onward, there is a separate [Child Demographics](https://docs.hbcdstudy.org/latest/instruments/SED/demo-ch/) form that includes child-focused information including child race and ethnicity, relationship to the child/custody, household roster, type of residence, and household income. In addition, from V04 onward, data on caregiver work/employment characteristics are captured by the [Current Employment](https://docs.hbcdstudy.org/latest/instruments/SED/current-employment/) form."
+  data_alert_URL: https://docs.hbcdstudy.org/3.0-readmes/instruments/SED/demo-cg/#data-alert
   domain: Social & Environmental Determinants
   release: '3.0'
   qc: 'Data dashboard was monitored for variable missingness, coding errors, and data consistency. High missingness was noted for income: this is in line with expectations.'
@@ -1486,6 +1517,7 @@ demographics:
   scoring: null
   resources: null
   measure: Demographics (Adult)
+  data_warning_URL: https://docs.hbcdstudy.org/3.0-readmes/instruments/SED/demo-cg/#data-warning
   construct: Demographics (Birth Parent/Alternative Caregiver)
 bayley_4:
   supp2_text: null
@@ -1524,6 +1556,7 @@ bayley_4:
   description: The **Bayley Scales of Infant and Toddler Development, Fourth Edition**, is an established, commercially available measure of early development. The test provides an estimate of the child's cognitive, language, and motor skills. The **Language Domain** evaluates both receptive and expressive communication skills. The **Motor Domain** evaluates both fine and gross motor skills. The **Social-Emotional** and **Adaptive Behavior** Scales of the Bayley-4 were not administered in this study. Publisher documentation for the Bayley-4 is available [here](https://www.pearsonassessments.com/en-us/Store/Professional-Assessments/Cognition-%26-Neuro/Bayley-Scales-of-Infant-and-Toddler-Development-|-Fourth-Edition/p/100001996).
   hbcd_mods3_title: Accommodations For Spanish-Speaking Households
   supp3_text: null
+  data_alert_URL: https://docs.hbcdstudy.org/3.0-readmes/instruments/neurocog/bayley-4/#data-alert
   domain: Neurocognition & Language
   release: '3.0'
   qc: |-
@@ -1623,6 +1656,7 @@ assist:
   warning1: It was difficult for some participants to self-report the typical size of a single drink (in oz) to capture ‘standard drinks’ of alcohol for ASSIST, leading to some reports falling outside the expected range. Similarly, reporting the frequency of use for substances like electronic cigarette devices proved difficult, resulting in outliers. While sites were queried on these outliers, participants could not always be re-contacted for clarification.
   description: "The HBCD ASSIST was adapted from the [NIDA Quick Screen (Modified ASSIST)](https://nida.nih.gov/sites/default/files/pdf/nmassist.pdf) and incorporates selected questions from the **Family History Assessment Module (FHAM)** and the **All of Us Personal and Family Health History **to assess substance use pre-, during, and post-pregnancy. For each substance, participants first indicate whether they have ever used it, and if so, frequency of use (_0 = Never, 1 = Once or Twice, 2 = Monthly, 3 = Weekly, and 4 = Daily or Almost Daily_). For substances reported before pregnancy, during pregnancy, or at the end of pregnancy, participants are also asked about modes of use and typical quantities consumed for alcohol and opioids if applicable.\n\n \n\nCompared with the original NIDA Quick Screen, the HBCD ASSIST expands both the range of substances assessed (see [ASSIST Substance Type Options](https://docs.hbcdstudy.org/latest/resources/pex/assist.html)) and the time periods evaluated.\
     \ Rather than asking only about use during the past year, the HBCD ASSIST collects information on lifetime use, problematic use, and use before pregnancy, during pregnancy, at the end of pregnancy, after pregnancy, and during the past three months. Detailed changes for each instrument are described under [HBCD Modification Details](#hbcd_mods). \n\n \n\nAdministration of the **Timeline Follow-Back (TLFB)** is triggered when substance use is reported before or during pregnancy (`pre-use` / `during_use`) on ASSIST V1, or at the end of pregnancy (`end_use`) on ASSIST V2. See the **[TLFB documentation](https://docs.hbcdstudy.org/2.1/instruments/pregexp/su/tlfb/)** for additional details."
+  data_alert_URL: https://docs.hbcdstudy.org/3.0-readmes/instruments/pregexp/su/assist/#data-alert
   domain: Pregnancy & Exposure, Including Substance Use
   release: '3.0'
   qc: Response distributions are reviewed for outliers. For V1-V2, responses are cross-checked with TLFB for consistency in reported substance use.
@@ -1634,6 +1668,7 @@ assist:
   resources: null
   hbcd_mods1_title: Scoring Removed
   measure: Alcohol, Smoking and Substance Involvement Screening Test V1-V4
+  data_warning_URL: https://docs.hbcdstudy.org/3.0-readmes/instruments/pregexp/su/assist/#data-warning
   construct: |-
     - V1 : Substance use pre-pregnancy and during pregnancy
     - V2 : Substance use late pregnancy and early postnatal (0–4 weeks)
@@ -1686,6 +1721,7 @@ ibqr_ecbq:
   Form Link: https://form.fillout.com/t/qaNxHYsnPBus?id=recPOMWpIcXSOJkQi
   warning1: The IBQ-R (VSF)+BI and ECBQ (VSF)+BI measure normative variations in infant and child behavior and should be interpreted in the context of the child’s age and developmental stage. These instruments are not clinical or diagnostic tools.
   description: 'The Infant Behavior Questionnaire–Revised Very Short Form + Behavior Inhibition **(IBQ-R VSF+BI)** and Early Childhood Behavior Questionnaire Very Short Form + Behavior Inhibition **(ECBQ VSF+BI)** are caregiver-report measures of temperamental reactivity and self-regulation in early development. Both instruments extend the validated Very Short Forms (VSF) of the IBQ-R and ECBQ by incorporating additional items from the long-form questionnaires (items 38–47) to capture Behavioral Inhibition (Social Fear).  The HBCD versions therefore include four scale domains: **Behavioral Inhibition**, **Negative Affectivity**, **Effortful Control**, and **Surgency/Extraversion**. Scale domain items for the IBQ and ECBQ are listed in the table below, with reverse scoring (“R”) and duplicate items for BEH and NEG scale noted:'
+  data_alert_URL: https://docs.hbcdstudy.org/3.0-readmes/instruments/bcgi/ibqr/#data-alert
   domain: Behavior & Caregiver-Child Interactions
   release: '3.0'
   qc: |-
@@ -1701,6 +1737,7 @@ ibqr_ecbq:
     \ as missing.\n\n \n\nFor additional information, see the HBCD data dictionary for details on items and scales and [Mary Rothbart's Temperament Questionnaires](https://research.bowdoin.edu/rothbart-temperament-questionnaires) for background on measure development."
   resources: null
   measure: IBQ-R / ECBQ
+  data_warning_URL: https://docs.hbcdstudy.org/3.0-readmes/instruments/bcgi/ibqr/#data-warning
   construct: Behavioral Inhibition, Negative Affectivity, Effortful Control, Surgency / Extraversion
 nails:
   status: Complete / Stable
@@ -1753,6 +1790,7 @@ nails:
     <!-- HARD-CODED TABLE -->
   warning4_title: Interpretation of “QNS” in Confirmatory Results When a Positive Is Expected
   measure: USDTL Nails Toxicology (Maternal)
+  data_warning_URL: https://docs.hbcdstudy.org/3.0-readmes/instruments/biospec/nails/#data-warning
   construct: Drug Panel, Environmental Exposure
 via:
   status: Complete / Stable
@@ -1784,6 +1822,7 @@ via:
     Some immigrants may consider American culture as their family culture. They can select “none” to indicate they do not identify with a culture other than American. We attempted to capture many different countries, ethnicities, and religions for participants to select. However, if a participant’s family culture is not listed, they can select “None of these apply/My family culture is not listed.”
 
     Participants are not to be asked about immigration or documentation status. The intent is that they only answer this survey if they feel comfortable revealing their generational status (first, second, or third generation immigrant) based on the gating questions provided.
+  data_alert_URL: https://docs.hbcdstudy.org/3.0-readmes/instruments/SED/vi/#data-alert
   domain: Social & Environmental Determinants
   release: '3.0'
   qc: The VIA is administered only if the caregiver, spouse/partner, or any of the child's grandparents were born outside the U.S. If all are U.S.-born, the survey platform (REDCap) automatically ends the questionnaire after the screening questions.
@@ -1829,6 +1868,7 @@ tic:
   Form Link: https://form.fillout.com/t/qaNxHYsnPBus?id=recQXcAwJjL0SeIwG
   warning1: Typically, there is only one birth parent TIC Screener form per timepoint. However, if a TIC occurred, there is sometimes one TIC screener filled out when talking to the birth parent and a second screener filled out when talking to the alternate caregiver. This is not an error but reflects how these data were collected. If a TIC occurred, another possibility is that there is only an alternate caregiver TIC form (and not a birth parent form because we were unable to get in touch with the birth parent).
   description: The **Transitions in Care (TIC) Screener** captures children’s transitions to formal and informal non-parental care at each timepoint starting with Visit 2. It is designed to capture children’s formal and informal transitions to non-parental care, including living in foster care, kinship care, and other non-parental care arrangements, either temporary or permanent. The TIC Screener is completed by a research assistant (RA) at each site at the time of scheduling a participant, usually based on phone calls. Information can be entered into the profile of the child, original consented parent, and/or alternate caregiver.
+  data_alert_URL: https://docs.hbcdstudy.org/3.0-readmes/instruments/SED/transitions-in-care/#data-alert
   domain: Social & Environmental Determinants
   release: '3.0'
   qc: |-
@@ -1842,6 +1882,7 @@ tic:
   scoring: null
   resources: null
   measure: Transitions in Care Screener
+  data_warning_URL: https://docs.hbcdstudy.org/3.0-readmes/instruments/SED/transitions-in-care/#data-warning
   construct: Documents when children spend time living in non-parental care/change in who provides primary care
 ksad:
   status: Work in progress
@@ -1917,6 +1958,7 @@ qmri:
 
     The HBCD protocol includes a short B1+ field map acquisition (~30–45 seconds across all scanner types) to calibrate flip angle measurements, which can vary spatially due to B1+ field inhomogeneity. This calibration is required for accurate T1, T2, and PD estimation. Because the transmit B1+ field varies smoothly across space, coarse spatial resolution is sufficient, enabling rapid acquisition. Vendor-specific implementations in the HBCD protocol include Actual Flip Angle Imaging (AFI) for GE and Philips, and a pre-saturation turbo-FLASH readout for Siemens ([Yarnykh 2007](https://doi.org/10.1002/mrm.21120)).
   measure: Quantitative MRI
+  data_warning_URL: https://docs.hbcdstudy.org/3.0-readmes/instruments/mri/qmri/#data-warning
 dynamic:
   supp2_text: DO NOT USE
   status: Work in progress
@@ -1968,6 +2010,7 @@ dynamic:
   description: Datasets within the Demographics domain are intended to provide HBCD investigators with a concise set of commonly used variables without requiring users to navigate multiple source files. The Dynamic Table is a **derived measure** with information computed from  study instruments such as the Adult and Child Demographics (`sed_{bm|ch}_demo`). Dynamic data include critical participant- and visit-level data that, unlike the Static Participant Information, may vary across study visits.
   hbcd_mods3_title: null
   supp3_text: DO NOT USE
+  data_alert_URL: https://docs.hbcdstudy.org/3.0-readmes/instruments/demo/dynamic/#data-alert
   domain: HBCD General
   release: 3.0 (new instrument/info required)
   alert3_title: Transition in Care Variable
@@ -1984,6 +2027,7 @@ dynamic:
   hbcd_mods1_title: null
   supp1_text: DO NOT USE
   measure: Dynamic Participant Information
+  data_warning_URL: https://docs.hbcdstudy.org/3.0-readmes/instruments/demo/dynamic/#data-warning
   construct: Demographics
 home21:
   status: Complete / Stable
@@ -2019,6 +2063,7 @@ home21:
   Form Link: https://form.fillout.com/t/qaNxHYsnPBus?id=recUnKUe9AeqdPpsB
   warning1: null
   description: Assessment of children’s home environments is crucial to understanding contexts and experiences that are important predictors of children’s development. The Home Observation for Measurement of the Environment (HOME) Inventory (Caldwell & Bradley, 2016, 2003) is one of the most widely used measures of the quality and quantity of support available to a child in the child’s home environment. The HOME-21 is a revision of the HOME-Short Form that was used in the NLSY. The HOME-21 includes updates to tool to be responsive to changes in the composition of families, gender roles and the division of childcare in families, norms about the acceptability and advisability of different forms of discipline, and the digital environment in which children live ([Lansford et al., 2023](https://doi.org/10.1037/pas0001183)).
+  data_alert_URL: https://docs.hbcdstudy.org/3.0-readmes/instruments/SED/home21/#data-alert
   domain: Social & Environmental Determinants
   release: '3.0'
   qc: Subject matter experts constructed an algorithm to verify and correct scores computed automatically.
@@ -2076,28 +2121,29 @@ growth:
     Age-based z-scores and percentiles for growth measurements were calculated for V02 onward using the [WHOanthro](https://github.com/CDC-DNPAO/WHOanthro) R package. Calculations are based on estimated date of delivery, inherently adjusting for pre-mature birth. WHO growth charts were used for participants <2 years old, and CDC growth charts were used for participants 2 years and older.
   resources: null
   measure: Anthropometrics
+  data_warning_URL: https://docs.hbcdstudy.org/3.0-readmes/instruments/physhealth/growth/#data-warning
   construct: Growth
 maps_tl:
   status: ARCHIVE
   alert1: The HBCD dataset includes many variables that may be important for sound and comprehensive analysis. The inclusion of additional variables will depend on the research question(s) and methodological approach. Users are encouraged to take time to explore the full range of available variables — especially those that may serve as controls, contextual indicators, confounders, mechanisms, or modifiers — to ensure thoughtful and well-supported analytic decisions. Other important considerations may include developmental functioning, broader family supports, and early adverse and protective exposures.
   hbcd_mods1: Alterations were made to replace “parent” with “parent/caregiver” where appropriate. In addition, measure instructions and individual items that reference gendered pronouns (‘his/hers’, ‘he/she’) were edited to either eliminate the pronouns entirely or replaced with ‘my child’ when eliminating pronouns was not grammatically possible. Because the psychometric validation for these measures was done using items from the original measures, future publications should account for and note edits made to individual items.
   duration: 5 min
-  full_name: |-
-    Multidimensional Assessment Profiles - Temper Loss Scale (MAPS-TL)
-    Versions: Infancy (<1 year old) & Toddlerhood & Preschool
+  full_name: 'Multidimensional Assessment Profiles - Temper Loss Scale (MAPS-TL)
+
+    Versions: Infancy (<1 year old) & Toddlerhood & Preschool'
   alert2: null
   assessment_type: Questionnaire
   table_name: mh_cg_mapdb__inf / mh_cg_mapstl__tod
   warning2: null
-  references: |-
-    Edwards, R. C., Planalp, E. M., Bosquet-Enlow, M., Akshoomoff, N., Bodison, S. C., Brennan, M. B., Ciciolla, L., Eiden, R. D., Fillipi, C. A., Gustafsson, H. C., McKelvey, L. M., Morris, A. S., Peralta-Carcelén, M., Poehlmann, J., Wakschlag, L. S., Wilson, S., & HBCD Child Behavior and Caregiver-Child Interaction Workgroup. (2024). Capturing the complexity of child behavior and caregiver-child relationships in the HEALthy Brain and Child Development (HBCD) Study using a rigorous and equitable approach. _Developmental Cognitive Neuroscience_, 69, 101422. <https://doi.org/10.1016/j.dcn.2024.101422>
-    Krogh-Jespersen, S., Kaat, A. J., Petitclerc, A., Perlman, S. B., Briggs-Gowan, M. J., Burns, J. L., Adam, H., Nili, A., Gray, L., & Wakschlag, L. S. (2022). Calibrating temper loss severity in the transition to toddlerhood: Implications for developmental science. _Applied Developmental Science_, 26(4), 785–798. <https://doi.org/10.1080/10888691.2021.1995386>
+  references: 'Edwards, R. C., Planalp, E. M., Bosquet-Enlow, M., Akshoomoff, N., Bodison, S. C., Brennan, M. B., Ciciolla, L., Eiden, R. D., Fillipi, C. A., Gustafsson, H. C., McKelvey, L. M., Morris, A. S., Peralta-Carcelén, M., Poehlmann, J., Wakschlag, L. S., Wilson, S., & HBCD Child Behavior and Caregiver-Child Interaction Workgroup. (2024). Capturing the complexity of child behavior and caregiver-child relationships in the HEALthy Brain and Child Development (HBCD) Study using a rigorous and equitable approach. _Developmental Cognitive Neuroscience_, 69, 101422. <https://doi.org/10.1016/j.dcn.2024.101422>
+
+    Krogh-Jespersen, S., Kaat, A. J., Petitclerc, A., Perlman, S. B., Briggs-Gowan, M. J., Burns, J. L., Adam, H., Nili, A., Gray, L., & Wakschlag, L. S. (2022). Calibrating temper loss severity in the transition to toddlerhood: Implications for developmental science. _Applied Developmental Science_, 26(4), 785–798. <https://doi.org/10.1080/10888691.2021.1995386>'
   respondent_category: Parent on Child
   admin_notes: DO NOT UPDATE - MAPS-TL and MAPS-EASI are now combined into a single [MAPS](https://docs.hbcdstudy.org/3.0-readmes/instruments/bcgi/maps/#maps) page - see FillOut form [here](https://form.fillout.com/t/qaNxHYsnPBus?id=rec4Nw2EYTIySNxXe)
   README URL: https://docs.hbcdstudy.org/3.0-readmes/instruments/bcgi/maps-tl/
-  visits: |-
-    Infancy: V03
-    Toddlerhood & Preschool: V05
+  visits: 'Infancy: V03
+
+    Toddlerhood & Preschool: V05'
   primary_data_type: Tabulated data
   README:
     label: View
@@ -2109,22 +2155,26 @@ maps_tl:
   description: The **Multidimensional Assessment Profiles- Temper Loss scale (MAPS-TL)** is a well-validated survey assessing irritability that serves as a tool for characterizing the developmental expression of early mental health risk. MAPS-TL measures a range of behaviors that encompass dysregulation, responsiveness to environmental input, and context. Questions inquire about the behaviors of the focal child over the past month. Irritability has been identified as an early dimensional marker of lifespan mental health risk. MAPS-TL aims to delineate the typical-to-atypical spectrum of irritability in early childhood and identify those young children at high probability of subsequent adaptational problems based on problems with dysregulation.
   domain: Behavior & Caregiver-Child Interactions
   release: '3.0'
-  qc: |-
-    - Examine missingness by counting items answered per participant.
+  qc: '- Examine missingness by counting items answered per participant.
+
     - Check age is within expected ranges  (3-9/10-17 months for Infant/Toddlerhood).
+
     - Review summary statistics and visualizations (item frequencies, age, prorated scores).
-    - Assess reliability (Cronbach’s α).
+
+    - Assess reliability (Cronbach’s α).'
   administration: Remote
   Form:
     label: Form Link
     url: https://form.fillout.com/t/qaNxHYsnPBus?id=recW4BNhNIb3FLKM8
-  scoring: |-
-    The MAPS-TL includes 17 items at Visit 3 (V03) and 40 items at Visit 5 (V05). Items are rated on a 6-point frequency scale, where higher scores indicate more frequent occurrence of the measured behaviors (_1 = Never, 2 = Rarely (<1 day/week), 3 = Some days (1–3 days/week), 4 = Most days (4–6 days/week), 5 = Every day, 6 = Many times each day)._
+  scoring: 'The MAPS-TL includes 17 items at Visit 3 (V03) and 40 items at Visit 5 (V05). Items are rated on a 6-point frequency scale, where higher scores indicate more frequent occurrence of the measured behaviors (_1 = Never, 2 = Rarely (<1 day/week), 3 = Some days (1–3 days/week), 4 = Most days (4–6 days/week), 5 = Every day, 6 = Many times each day)._
+
 
     A summary score is calculated when responses are available for at least 9 of 17 items at V03 and 20 of 40 items at V05.
+
     If fewer items are completed, the score is recorded as missing. When some items are missing, but the minimum number has been answered, a prorated score is calculated:
 
-    **_Prorated Score_**_ = (Sum of answered items ÷ Number of answered items) × Total number of items_
+
+    **_Prorated Score_**_ = (Sum of answered items ÷ Number of answered items) × Total number of items_'
   measure: MAPS-TL
   construct: Irritability
 lead:
@@ -2164,6 +2214,7 @@ lead:
     CDC-recommended lead testing protocols are described [here](https://www.cdc.gov/lead-prevention/testing/index.html). While there are limited available studies, a recent meta-analysis concluded that more than 1 positive answer on the 5-item 1991 CDC screening questionnaire had a pooled sensitivity of 48% and specificity of 58% for identifying venous blood lead level greater than 10 ug/dL1. However, the current blood lead reference value is 3.5ug/dL, which identifies the top 2.5% of US children with the highest blood lead levels. There is no data on how well screening instruments predict lead exposure at this level, or the extent to which multiple positive responses modify sensitivity and specificity.
 
     Incidents of pediatric lead poisoning have previously been linked to consumption of [certain imported candies and food colorings](https://www.cdc.gov/mmwr/preview/mmwrhtml/00055939.htm), [traditional remedies](https://www.cdc.gov/lead-prevention/prevention/foods-cosmetics-medicines.html), or food storage vessels. The identification of these specific sources in the Lead Exposures questionnaire is based on documented cases of lead poisoning tied to specific products and should not be interpreted as highlighting any group as having particularly high risk as a result of their race or ethnicity. It is important to recognize that products and sources others than those specifically listed may contain hazardous levels of lead.
+  data_alert_URL: https://docs.hbcdstudy.org/3.0-readmes/instruments/SED/lead-exposures/#data-alert
   domain: Social & Environmental Determinants
   release: '3.0'
   qc: Response proportions and unusual missing patterns were reviewed.
@@ -2366,6 +2417,7 @@ chem_exp:
   scoring: null
   resources: null
   measure: Household Chemical Exposures
+  data_warning_URL: https://docs.hbcdstudy.org/3.0-readmes/instruments/SED/household-chemical-exposures/#data-warning
   construct: Household Chemical Exposures
 urine:
   supp2_text: null
@@ -2419,6 +2471,7 @@ urine:
   warning4_title: Large Gaps Between Collection and Analysis Dates
   supp1_text: null
   measure: USDTL Urine Toxicology (Maternal)
+  data_warning_URL: https://docs.hbcdstudy.org/3.0-readmes/instruments/biospec/urine/#data-warning
   construct: Drug Panel, Toxins
 maps_easi:
   supp2_text: null
@@ -2434,10 +2487,10 @@ maps_easi:
   assessment_type: Questionnaire
   table_name: mh_cg_mapstl__easi
   warning2: null
-  references: |-
-    Edwards, R. C., Planalp, E. M., Bosquet-Enlow, M., Akshoomoff, N., Bodison, S. C., Brennan, M. B., Ciciolla, L., Eiden, R. D., Fillipi, C. A., Gustafsson, H. C., McKelvey, L. M., Morris, A. S., Peralta-Carcelén, M., Poehlmann, J., Wakschlag, L. S., Wilson, S., & HBCD Child Behavior and Caregiver-Child Interaction Workgroup. (2024). Capturing the complexity of child behavior and caregiver-child relationships in the HEALthy Brain and Child Development (HBCD) Study using a rigorous and equitable approach. _Developmental Cognitive Neuroscience_, 69, 101422. <https://doi.org/10.1016/j.dcn.2024.101422>
+  references: 'Edwards, R. C., Planalp, E. M., Bosquet-Enlow, M., Akshoomoff, N., Bodison, S. C., Brennan, M. B., Ciciolla, L., Eiden, R. D., Fillipi, C. A., Gustafsson, H. C., McKelvey, L. M., Morris, A. S., Peralta-Carcelén, M., Poehlmann, J., Wakschlag, L. S., Wilson, S., & HBCD Child Behavior and Caregiver-Child Interaction Workgroup. (2024). Capturing the complexity of child behavior and caregiver-child relationships in the HEALthy Brain and Child Development (HBCD) Study using a rigorous and equitable approach. _Developmental Cognitive Neuroscience_, 69, 101422. <https://doi.org/10.1016/j.dcn.2024.101422>
 
-    Wakschlag, L. S., Zhang, Y., Heffernan, M. E., MacNeill, L. A., Peterson, E. O., Friedland, S., Sass, A. J., Smith, J. D., Davis, M. M., & Wiggins, J. L. (2024). How EASI can it be? Closing the research-to-practice gap via population-based validation of the MAPS-EASI 2.0 early childhood irritability screener for translation to clinical use. _Translational issues in psychological science_, _10_(4), 435–448. <https://doi.org/10.1037/tps0000428>
+
+    Wakschlag, L. S., Zhang, Y., Heffernan, M. E., MacNeill, L. A., Peterson, E. O., Friedland, S., Sass, A. J., Smith, J. D., Davis, M. M., & Wiggins, J. L. (2024). How EASI can it be? Closing the research-to-practice gap via population-based validation of the MAPS-EASI 2.0 early childhood irritability screener for translation to clinical use. _Translational issues in psychological science_, _10_(4), 435–448. <https://doi.org/10.1037/tps0000428>'
   respondent_category: Parent on Child
   admin_notes: DO NOT UPDATE - MAPS-TL and MAPS-EASI are now combined into a single [MAPS](https://docs.hbcdstudy.org/3.0-readmes/instruments/bcgi/maps/#maps) page - see FillOut form [here](https://form.fillout.com/t/qaNxHYsnPBus?id=rec4Nw2EYTIySNxXe)
   README URL: https://docs.hbcdstudy.org/3.0-readmes/instruments/bcgi/maps-easi/
@@ -2459,21 +2512,24 @@ maps_easi:
   supp3_text: null
   domain: Behavior & Caregiver-Child Interactions
   release: 3.0 (new instrument/info required)
-  qc: |-
-    - Examine missingness by counting items answered per participant.
+  qc: '- Examine missingness by counting items answered per participant.
+
     - Check age is within expected ranges (18-31 months).
+
     - Review summary statistics and visualizations (item frequencies, age, prorated scores).
-    - Assess reliability (Cronbach’s α).
+
+    - Assess reliability (Cronbach’s α).'
   administration: Remote
   Form:
     label: Form Link
     url: https://form.fillout.com/t/qaNxHYsnPBus?id=recbJKtKQ0yAjge19
-  scoring: |-
-    The 3 MAPS-EASI Irritability Scale items (items `001`_ - _`003`) are answered on a scale of 0-5. Possible responses include:_ 0 = Never, 1 = Rarely (Less than once per week), 2 = Some (1-3) days of the week, 3 = Most (4-6) days of the week, 4 = Every day of the week, 5 = Many times each day, Prefer not to answer._
+  scoring: 'The 3 MAPS-EASI Irritability Scale items (items `001`_ - _`003`) are answered on a scale of 0-5. Possible responses include:_ 0 = Never, 1 = Rarely (Less than once per week), 2 = Some (1-3) days of the week, 3 = Most (4-6) days of the week, 4 = Every day of the week, 5 = Many times each day, Prefer not to answer._
+
 
     The 2 MAPS-EASI Impact Rating items (items `004`_ & _`005`) are answered on a scale of 0-3. Possible responses include: _0 = No problems, 1 = Minimal problems, 2 = A lot of problems, 3 = Severe problems, Prefer not to answer._
 
-    A sum score is calculated for all Irritability Scale items (`001`_ - _`003`). If any of the 3 Irritability Scale items are left unanswered (NA/Decline to answer/etc.), the sum score will be set to NA/missing (strict missingness rule).
+
+    A sum score is calculated for all Irritability Scale items (`001`_ - _`003`). If any of the 3 Irritability Scale items are left unanswered (NA/Decline to answer/etc.), the sum score will be set to NA/missing (strict missingness rule).'
   changelog: This is a new form for the MAPS-EASI at V07.
   resources: null
   supp1_text: null
@@ -2576,6 +2632,7 @@ fam_mh:
     url: https://form.fillout.com/t/qaNxHYsnPBus?id=reccNy5uO2cUQ9g9b
   hbcd_mods1_title: FHAM
   measure: Personal and Family Psychiatric History
+  data_warning_URL: https://docs.hbcdstudy.org/3.0-readmes/instruments/pregexp/mh/fam-mh/#data-warning
   construct: Personal and Family Mental Health
 lab_tab:
   status: Work in progress
@@ -2664,6 +2721,7 @@ fad:
   acronym: FAD (GF6+)
   Form Link: https://form.fillout.com/t/qaNxHYsnPBus?id=recddpUNuTIEK10X6
   description: The **General Functioning (GF) subscale of the Family Assessment Device (FAD)** measures global functioning of the family unit, aiming to capture the quality of communication, emotional climate, problem-solving, and closeness among members the family unit. The original 12-item (GF12) subscale is one of seven subscales of The McMaster Family Assessment Device ([Epstein et al., 1983](https://doi.org/10.1111/j.1752-0606.1983.tb01497.x)). A shorter, validated 6-item (GF6+) subscale includes the six positively worded items from the GF12 ([Boterhoven de Haan et al., 2015](https://doi.org/10.1111/famp.12113)). The GF6+ is used in HBCD.
+  data_alert_URL: https://docs.hbcdstudy.org/3.0-readmes/instruments/bcgi/fad/#data-alert
   domain: Behavior & Caregiver-Child Interactions
   release: '3.0'
   qc: |-
@@ -2718,6 +2776,7 @@ spm_2:
     url: https://form.fillout.com/t/qaNxHYsnPBus?id=recdoZxc5Ra1IClFR
   scoring: The proprietary reference sample tables from which the SPM-2 summary scores were derived are available from Western Psychological Services (Parham et al. 2021). These items contain imputed scores based on tables from the publisher. At this time, released data does not specify the exact items that have been imputed.
   measure: Sensory Processing Measure-2
+  data_warning_URL: https://docs.hbcdstudy.org/3.0-readmes/instruments/neurocog/spm2/#data-warning
   construct: Sensory Processing/Integration
 bfh:
   status: Complete / Stable
@@ -2746,6 +2805,7 @@ bfh:
     label: Form Link
     url: https://form.fillout.com/t/qaNxHYsnPBus?id=recdpOrKKpofN0NgL
   measure: Breast Feeding History
+  data_warning_URL: https://docs.hbcdstudy.org/3.0-readmes/instruments/physhealth/bf/#data-warning
   construct: Nutrition
 nbhsaf:
   status: Complete / Stable
@@ -2867,6 +2927,7 @@ nsc:
   warning1: null
   description: The Incarceration History Questionnaire is designed to capture maternal, paternal, and other household member's involvement with the criminal justice system in the prenatal and postnatal periods. It asks about arrest, incarceration, and community supervision. The questionnaire is completed by the adult participant in HBCD, usually the child's parent or caregiver. It is based on the Family History of Incarceration Survey, with questions added regarding the specific times in the child's life that involvement with the criminal justice system occurred, and if the justice involvement was related to substances. If incarceration occurred, the measure asks about the length of the incarceration.
   supp3_text: null
+  data_alert_URL: https://docs.hbcdstudy.org/3.0-readmes/instruments/SED/incarceration/#data-alert
   domain: Social & Environmental Determinants
   release: unsure
   qc: |-
@@ -2931,6 +2992,7 @@ ecpromis:
     The **ecPROMIS** (Early Childhood Patient-Reported Outcome Measurement Information System) is a set of primary caregiver report questionnaires that offer clinicians and researchers a brief, efficient, and precise way to evaluate young children’s well-being. One of its key components is the **Child–Caregiver Relationship Scale**, which evaluates the degree to which young children develop close, satisfying relationships with caregivers.
 
     For the HBCD study, the ecPROMIS Child–Caregiver Relationship Form was developed based on the ecPROMIS Parent-Report Short Form v1.0 – Social Relationships: Child–Caregiver Interactions 5a. Because the original measure was designed for children aged **1–5 years**, an adapted version was created for **infants under 1 year** (i.e. 3-9 month old infants from visit V03), replacing the term ‘my child’ with 'my baby' per the guidance of ecPROMIS developers.
+  data_alert_URL: https://docs.hbcdstudy.org/3.0-readmes/instruments/bcgi/ecpromis/#data-alert
   domain: Behavior & Caregiver-Child Interactions
   release: '3.0'
   qc: |-
@@ -2947,6 +3009,7 @@ ecpromis:
     **_Prorated Score = _**_(Sum of answered items ÷ Number of answered items) × 5_
   resources: null
   measure: ecPROMIS Caregiver-Child Relationship Scale
+  data_warning_URL: https://docs.hbcdstudy.org/3.0-readmes/instruments/bcgi/ecpromis/#data-warning
   construct: Relationships
 ecpromis_pags:
   status: Complete / Stable
@@ -3041,6 +3104,7 @@ mchat:
 
     The M-CHAT-R/F is available as a free download for clinical, research, and educational purposes. It is available in English and Spanish.
   supp3_text: null
+  data_alert_URL: https://docs.hbcdstudy.org/3.0-readmes/instruments/bcgi/mchat/#data-alert
   domain: Behavior & Caregiver-Child Interactions
   release: 3.0 (new instrument/info required)
   resource2_description: |-
@@ -3066,6 +3130,7 @@ mchat:
   hbcd_mods1_title: Modifications Associated with HBCD Electronic Administration
   supp1_text: null
   measure: MCHAT
+  data_warning_URL: https://docs.hbcdstudy.org/3.0-readmes/instruments/bcgi/mchat/#data-warning
   construct: Autism
 vineland_3:
   status: Complete / Stable
@@ -3090,6 +3155,7 @@ vineland_3:
 
     In addition, at V05, note that a small number of participants (N=5) were administered the Vineland-3 at 18-22 months of age, outside of the V05 visit window of 10-17 months of age.
   description: The **Vineland-3** is a measure of adaptive behavior and the things that people do to function in their everyday lives. While ability measures focus on what someone can do in a testing situation, the Vineland-3 focuses on what they do in daily life. This caregiver report questionnaire provides information about the child's communication skills, activities of daily living, social functioning, and motor skills that are appropriate for age.
+  data_alert_URL: https://docs.hbcdstudy.org/3.0-readmes/instruments/neurocog/vineland/#data-alert
   domain: Neurocognition & Language
   release: '3.0'
   qc: |-
@@ -3108,6 +3174,7 @@ vineland_3:
 
     Three more complex Vineland-3 subdomains (Written, Domestic, Community) are unavailable for very young children because they are designed for children age 3.0 years and older. All Domain scores (Communication, Daily Living, Socialization) are available. The Motor Skills Domain scores are available for children under age 10.0 years.
   measure: Vineland-3
+  data_warning_URL: https://docs.hbcdstudy.org/3.0-readmes/instruments/neurocog/vineland/#data-warning
   construct: Adaptive Behavior
 gled:
   status: Complete / Stable
@@ -3134,6 +3201,7 @@ gled:
     GLED datasets serve as proxy measures of cumulative social, economic, and environmental contexts that may help explain individual differences in development ([Fan et al. 2021](https://doi.org/10.1016/j.dcn.2021.101030)). At each study visit, the Birth Parent or Primary Caregiver reports the child’s residential address history. Study staff collect this information in person or remotely (completion time: 5–15 minutes).
 
     Geocoded linkage measures were deliberately designed to be compatible with the ABCD Study data, with appropriate updates for year (i.e. many of ABCD variables trace back to 2010 Census data, whereas HBCD is updated to 2020 Census data). The table below lists the geocoded measures included in the release for HBCD with links to supplemental documentation.  See [Fan et al. 2021](https://doi.org/10.1016/j.dcn.2021.101030) for additional details regarding each domain/measure.
+  data_alert_URL: https://docs.hbcdstudy.org/3.0-readmes/instruments/SED/geocoded-linkage/#data-alert
   domain: Social & Environmental Determinants
   release: '3.0'
   qc: |-
@@ -3145,6 +3213,7 @@ gled:
     label: Form Link
     url: https://form.fillout.com/t/qaNxHYsnPBus?id=reco7qGzxT8T1BBOZ
   measure: Geocoded Linked External Data
+  data_warning_URL: https://docs.hbcdstudy.org/3.0-readmes/instruments/SED/geocoded-linkage/#data-warning
   construct: Neighborhood Measures
 promis:
   status: Complete / Stable
@@ -3221,9 +3290,8 @@ echo:
   construct: School
 illumina:
   supp2_text: null
-  status: Work in progress
+  status: Complete / Stable
   alert1: Data users are prohibited from using HBCD data, including genomic data, to identify participants or their relatives. You accessed these data under a Data Use Certification (DUC) agreement in which you and your institution agreed that you would not attempt to establish the individual identity of any study participants or their relatives. You also agreed to adhere to a minimum cell threshold of 10 in any public reporting of data (i.e., publications, posters, or other presentations). Protecting participants’ anonymity demonstrates respect for them and minimizes their research-related risks.
-  Date submitted: '2026-09-02'
   hbcd_mods1: null
   alert1_title: Anonymity
   duration: null
@@ -3248,9 +3316,10 @@ illumina:
     Meyer, M. N., Appelbaum, P. S., Benjamin, D. J., Callier, S. L., Comfort, N., Conley, D., Freese, J., Garrison, N. A., Hammonds, E. M., Harden, K. P., Lee, S. S.-J., Martin, A. R., Martschenko, D. O., Neale, B. M., Palmer, R. H. C., Tabery, J., Turkheimer, E., Turley, P., & Parens, E. (2023). Wrestling with social and behavioral genomics: Risks, potential benefits, and ethical responsibility. _The Hastings Center Report_, 53 Suppl 1, S2–S49. <https://doi.org/10.1002/hast.1477>
   alert2_title: Population Descriptors
   respondent_category: null
-  admin_notes: Using google docs for Illumina for now in place of forms - https://docs.google.com/document/d/14Bbyr4kwqwM91AGKwi1_Im31e-mkZd1s6wWfCsHMMrA/edit?tab=t.gi9ky13h9emu
+  admin_notes: |-
+    Luci note 12/8/2026:
+    Marking as complete for now- updated page based on google docs for Illumina that we used in place of this form for now- https://docs.google.com/document/d/14Bbyr4kwqwM91AGKwi1_Im31e-mkZd1s6wWfCsHMMrA/edit?tab=t.gi9ky13h9emu
   README URL: https://docs.hbcdstudy.org/3.0-readmes/instruments/biospec/illumina-gda-gwas/
-  email: lmoore@umn.edu
   visits: Samples are assayed from one sample (from parent and child), but may come from any visit (V01-V06) based on DNA yields.
   hbcd_mods3: null
   primary_data_type: Concatenated data
@@ -3270,6 +3339,7 @@ illumina:
 
     Raw intensity data (`.idat` files) for each of the six plate batches (Plates 1-2, 3-6, 7-8, 9-14, 15-18, and 19) were processed in separate Illumina GenomeStudio genotyping projects. For each plate batch, a new genotyping project was created with **GenomeStudio Project Wizard**, and sample intensities were loaded from the `.idat` files using the batch’s sample sheet, which links each sample to its array barcode and position.  The Illumina Global Diversity Array (**GDA-8v1**) manifest (`.bpm`) was loaded at the same time. Cluster positions were imported from the batch-specific cluster file (`.egt`), and SNPs were not re-clustered. Genotypes were called with the _GenCall_ algorithm using a _GenCall _score threshold of 0.15, where calls scoring below the threshold were set to missing.  Genotype calls for each batch were exported with the _GenomeStudio PLINK Input Report_ plug-in as PLINK text files (`.ped `and `.map`).
   supp3_text: null
+  data_alert_URL: https://docs.hbcdstudy.org/3.0-readmes/instruments/biospec/illumina-gda-gwas/#data-alert
   domain: Biospecimen & Omics
   release: 3.0 (new instrument/info required)
   alert3_title: Ethical Obligations to Minimize Risks
@@ -3302,6 +3372,7 @@ illumina:
     - `pcrelate_relatedness.tsv`
     - `family_clusters.txt`
   measure: Illumina Global Diversity GWAS Array (3.0)
+  data_warning_URL: https://docs.hbcdstudy.org/3.0-readmes/instruments/biospec/illumina-gda-gwas/#data-warning
   construct: GWAS, EWAS, Transcriptome
 shs:
   status: Complete / Stable
@@ -3349,6 +3420,7 @@ shs:
   scoring: null
   resources: null
   measure: Second Hand Smoke Exposure
+  data_warning_URL: https://docs.hbcdstudy.org/3.0-readmes/instruments/SED/second-hand-smoke-exposure/#data-warning
   construct: Second Hand Smoke
 paces:
   status: Complete / Stable
@@ -3436,6 +3508,7 @@ inf_sensor_q:
   scoring: null
   resources: null
   measure: Infant Sensor Questionnaire 1/2/3
+  data_warning_URL: https://docs.hbcdstudy.org/3.0-readmes/instruments/sensors/questionnaire/#data-warning
   construct: Motor Development, Regulation (Sleep/Wake)
 employment:
   status: Complete / Stable
@@ -3529,6 +3602,7 @@ static:
     ## Race & Ethnicity - All of US
 
     A second set of race and ethnicity variables are computed from a single All of Us ([AOU](https://support.researchallofus.org/hc/en-us/articles/360039299632-Race-and-ethnicity-generalizations)) race/ethnicity item collected as part of the [Demographics](https://docs.hbcdstudy.org/3.0/instruments/SED/demo-cg/) instrument. For AOU-derived variables, combined race and ethnicity variables are constructed following [OMB](https://www.federalregister.gov/documents/2023/01/27/2023-01635/initial-proposals-for-updating-ombs-race-and-ethnicity-statistical-standards) standards: Participants who identify as Hispanic/Latino (alone or with another group) are categorized as _Hispanic or Latino_; all others are categorized as non-Hispanic (_Non-Hispanic {Asian|Black|White}_).
+  data_alert_URL: https://docs.hbcdstudy.org/3.0-readmes/instruments/demo/static/#data-alert
   domain: HBCD General
   release: 3.0 (new instrument/info required)
   alert3_title: Use of Constructed Race and Ethnicity Variables
@@ -3552,6 +3626,7 @@ static:
 
     Static Participant Information also includes a baseline residential Area Deprivation Index (ADI) measure derived using the residential address available at screening. This measure represents neighborhood context at that designated time point and should not be interpreted as a longitudinal measure of residential context.
   measure: Static Participant Information
+  data_warning_URL: https://docs.hbcdstudy.org/3.0-readmes/instruments/demo/static/#data-warning
   construct: Demographics
 ehits:
   status: Complete / Stable
@@ -3646,6 +3721,7 @@ subst:
   Form Link: https://form.fillout.com/t/qaNxHYsnPBus?id=recsdUdR7l6lsI4RH
   warning1: The SU Patterns in Pregnancy measure is administered only to participants who endorsed substance use on the V1 or V2 ASSIST. Because the measure was added one year after study enrollment began, its availability varies across participants. Most participants completed the measure at V2; however, early enrollees (~1,200 participants) who had already finished V2 before its introduction instead received it at their next available visit, which was as late as Visit 5.
   description: If individuals endorse one of 5 substances on the V1 Assist (3 months before or during pregnancy) or the V2 Assist (end of pregnancy), they will complete the questionnaire only for those endorsed substances. For each substance endorsed, they are asked the type of use (e.g. cannabis- smoked flower, vaped, edibles, etc). They then report, on average for each trimester, on average how many weeks they had use, and for each week, the average number of days they had use. See [Additional Exposure Questions PDF](http://127.0.0.1:8000/instruments/pregexp/su/additional-exp-V2.pdf) for example.
+  data_alert_URL: https://docs.hbcdstudy.org/3.0-readmes/instruments/pregexp/su/su-patterns/#data-alert
   domain: Pregnancy & Exposure, Including Substance Use
   release: '3.0'
   qc: Response distributions are reviewed for outliers and additionally cross-checked with ASSIST V1/V2 to ensure consistency in reported substances.
@@ -3656,28 +3732,22 @@ subst:
   scoring: null
   resources: null
   measure: Substance Use Patterns in Pregnancy
+  data_warning_URL: https://docs.hbcdstudy.org/3.0-readmes/instruments/pregexp/su/su-patterns/#data-warning
   construct: Substance Use in Pregnancy
 mbcdi_2:
   status: Not started
-  alert1: The CDI forms are well-documented and widely used assessments. We note that percentile scores were calculated based on the norms described in MacArthur-Bates User's Guide and Technical Manual, 3rd Edition (Marchman, Dale, and Fenson, 2023), see additional references below. See [HBCD Modifications](#hbcd-mod) for a description of how the CDI-WG is administered to children with exposure to different languages; users may want to consider the [Multilingual Language Development](../mlds) questionnaire in conjunction with the CDI.
-  warning3_title: Benchmark Age
-  hbcd_mods1: "Administration of the CDI-WG in English or Spanish is decided based on the results of the Multilingual Language Development questionnaire. \n\n- If the caregiver reports that the child has 30% or greater exposure to English and/or Spanish, they are prompted to complete the CDI in that language.\n- Children who are exposed to both English and Spanish at a greater than 30% level are prompted to complete both forms.\n- If caregivers report less than 30% exposure to either language, administration defaults to English."
-  duration: 20-60 min
+  alert1: null
+  hbcd_mods1: null
   hbcd_mods2: null
-  warning1_title: Provided Scores
   full_name: 'MacArthur-Bates Communicative Development Inventory: Words and Sentences (Toddler)'
   warning4: null
   alert2: null
   assessment_type: Questionnaire
   table_name: ncl_ch_cdiwsen; ncl_ch_cdiwses
-  warning2: Note that in some cases, the caregiver endorsed all items in certain sections of the Web-CDI form. These cases are included in the released data as completed by the caregiver, but users may take caution in interpretation.
-  warning2_title: Cases Where All Items Endorsed
-  references: |-
-    deMayo, B., Kellier, D., Braginsky, M., Bergmann, C., Hendriks, C., Rowland, C., et al. (2021). Web-CDI: A system for online administration of the MacArthur-Bates Communicative Development Inventories. _Language Development Research_, 1, 55–98. <https://doi.org/10.31234/osf.io/8mjx9>
-    Marchman, V. A., Dale, P. S., & Fenson, L. (2023). _The MacArthur-Bates Communicative Development Inventories: User's Guide and Technical Manual_ (V. A. Marchman, P. S. Dale, & L. Fenson, Eds.; 3rd ed.). Baltimore, MD: Brookes Publishing Co.
-    Marchman, V. A., & Dale, P. S. (2023). The MacArthur-Bates Communicative Development Inventories: Updates from the CDI advisory board. _Frontiers in Psychology_, 14, 1170303. <https://doi.org/10.3389/fpsyg.2023.1170303>
+  warning2: null
+  references: Fenson Larry; Marchman Virginia A.; Thal Donna J.; Dale Philip S.; Reznick J. Steven; Bates Elizabeth  (2007) MacArthur-Bates Communicative Development Inventories (2nd ed.) Paul H. Brookes Publishing Co.
   respondent_category: Parent on Child
-  admin_notes: The content here is copied from the **Words and Gestures form**
+  admin_notes: null
   README URL: https://docs.hbcdstudy.org/3.0-readmes/instruments/neurocog/mbcdi-2/
   visits: V06, V07
   hbcd_mods3: null
@@ -3687,23 +3757,20 @@ mbcdi_2:
     url: https://docs.hbcdstudy.org/3.0-readmes/instruments/neurocog/mbcdi-2/
   alert4: null
   acronym: MBCDI-2
-  warning3: The CDI includes a benchmark age that is based on entry by the caregiver. Note that the CDI is not administered until 9 months of age and data entry errors may occur. Users may want to use this in conjunction with other data on the child's age included elsewhere in HBCD.
+  warning3: null
   alert4_title: null
   Form Link: https://form.fillout.com/t/qaNxHYsnPBus?id=rect66sWwFnTWbtmz
-  warning1: The CDI-WG provides percentiles score, but does not provide standard scores.
-  description: The **MacArthur-Bates Communicative Development Inventories, Words and Gestures**, Web Version, English and Spanish is a caregiver -report assessment of children’s early language development, including expressive and receptive vocabulary and gesture. In HBCD, the Words and Gestures form is administered up to 16 months of age. Beginning at 16 months of age, the Words and Gestures form the Words and Sentences form. See details about both forms at <https://mb-cdi.stanford.edu/>.
+  warning1: null
+  description: null
   domain: Neurocognition & Language
   release: 3.0 (new instrument/info required)
-  qc: |-
-    - HBCD SOPs instruct RAs to present instructions exactly as shown in the existing [https://webcdi.org/static/webcdi/pdf/webCDIManual.pdf](http://127.0.0.1:8000/instruments/neurocog/macarthur-bates/%3Ca%20href=).
-    - All data collection, calculation of summary scores, and percentile scores are completed within Web-CDI and then imported into the HBCD database. Data were reviewed to verify that fields are appropriately labeled upon import, and range checks of all summary variables were performed.
+  qc: null
   administration: In-person
   Form:
     label: Form Link
     url: https://form.fillout.com/t/qaNxHYsnPBus?id=rect66sWwFnTWbtmz
-  scoring: This instrument is proprietary. All summary scores (e.g. Total Gestures, Words Understood, Words Produced) and associated percentiles (with and without adjustment for child sex) were computed within Web-CDI using the most updated norms within that software and described in MacArthur-Bates User's Guide and Technical Manual, 3rd Edition (Marchman, Dale, and Fenson, 2023).  The child’s age at administration for purposes of scoring the CDI is entered by the caregiver as part of the Web-CDI form. The caregiver also notes on this form if the child was born prematurely and if so, by how many weeks. The Web-CDI then provides percentile scores both unadjusted and adjusted for prematurity. See <https://webcdi.org/static/webcdi/pdf/webCDIManual.pdf>.
-  resources: <https://mb-cdi.stanford.edu/>
-  hbcd_mods1_title: English vs. Spanish Administration
+  scoring: null
+  resources: null
   measure: MacArthur-Bates CDI-2 Language
   construct: Language Development
 nbtb:
@@ -3756,6 +3823,7 @@ nbtb:
   warning1: HBCD implemented the beta version of the NIH Baby Toolbox that was used for collecting the standardization sample. In December of 2025, HBCD transitioned to the final standardized version that was made available to the public. Some subtests in the original version were not retained in the standardized version.  These subtests will have raw performance metrics but will not have standardized scores.
   description: "The National Institute of Health (NIH) Infant and Toddler Toolbox (NBT) is a new nationally-normed assessment. HBCD administered modules to measure cognition, language, early mathematics/numeracy, and executive function in children between 1- and 42-months of age. Assessments include direct child assessment and observations supplemented as needed by reporting from parents or legal guardians. In addition, gaze-based measures were used to assess aspects of cognitive functioning in children under 24 months of age and touch screen measures were used for children who were 24 months or older.  The NIH Baby Toolbox Cognition Domain provides individual performance measures or scores and composite scores. \n\nAdditional supplemental tests were also used that do not contribute to the composites but can be used to better understand the child's cognitive skills.  Please see the NBT instructional manual for details. These are available from [NIH Baby Toolbox® Manuals & Test Materials](https://resources.nihtoolbox.org/manuals-and-test-materials/nih-baby-toolbox-documentation/)."
   supp3_text: null
+  data_alert_URL: https://docs.hbcdstudy.org/3.0-readmes/instruments/neurocog/nbtb/#data-alert
   domain: Neurocognition & Language
   release: 3.0 (new instrument/info required)
   qc: |-
@@ -3772,6 +3840,7 @@ nbtb:
   resources: null
   supp1_text: null
   measure: NIH BTB
+  data_warning_URL: https://docs.hbcdstudy.org/3.0-readmes/instruments/neurocog/nbtb/#data-warning
   construct: Cognition/Executive Function/Memory, Language
 eeg:
   supp2_text: |-
@@ -3830,6 +3899,7 @@ eeg:
     In addition to exclusions based on quality control, 91 sessions are missing derivatives in the 3.0 release due to pipeline or data issues that prevent complete processing. Derivatives are only produced if all task files successfully process, so no derivatives are produced for a given session if at least one task file fails during preprocessing. Pipeline issues are under active review, and these data might be made available in future releases as issues are resolved.
   description: 'The HBCD study includes four electroencephalography (EEG) tasks collected during visits V03, V04, and V06: Auditory Mismatch Negativity (MMN), Faces (FACE), Video Resting State (RS), and Visual Evoked Potential (VEP). See [HBCD EEG Tasks](http://127.0.0.1:8000/instruments/eeg/tasks/) for detailed descriptions of each task. **EEG protocols** are described in detail in [Fox et al. 2024](https://doi.org/10.1016/j.dcn.2024.101447) and fully documented in [HBCD EEG Acquisition Protocol](https://zenodo.org/records/14795030).'
   supp3_text: null
+  data_alert_URL: https://docs.hbcdstudy.org/3.0-readmes/instruments/eeg/#data-alert
   domain: EEG
   release: '3.0'
   qc: '[DO NOT USE THIS FIELD- QC page is hardcoded - reach out to luci directly to make changes to this page]'
@@ -3842,6 +3912,7 @@ eeg:
   resources: null
   supp1_text: EEG data were processed using **[HBCD-MADE](https://docs-hbcd-made.readthedocs.io/)**, an adaptation of the Maryland Analysis of Developmental EEG (MADE) pipeline ([Debnath et al., 2020](https://doi.org/10.1111/psyp.13580)) developed specifically for the HBCD Study. HBCD-MADE is implemented as a containerized BIDS App that adheres to HBCD [Processing & Derivative Standards](../../standards/pipelines.md). Full documentation of processing parameters, pipeline configuration, and file selection logic is available at the official [HBCD-MADE documentation site](https://docs-hbcd-made.readthedocs.io/) and external [HBCD Processing website](https://hbcd-cbrain-processing.readthedocs.io/release_2.0/tools/made.html).
   measure: EEG Main
+  data_warning_URL: https://docs.hbcdstudy.org/3.0-readmes/instruments/eeg/#data-warning
   construct: null
 screenq:
   status: Complete / Stable
@@ -3923,6 +3994,7 @@ fmri:
     Functional MRI (fMRI) measures brain activity via the blood oxygen level–dependent (BOLD) signal. The HBCD Study includes resting-state fMRI (rs-fMRI), with head motion monitored in real time using [FIRMM](https://firmm.readthedocs.io/) to estimate usable data during acquisition as quantified by framewise displacement (FD) ([Dosenbach et al., 2017](https://doi.org/10.1016/j.neuroimage.2017.08.025)).
 
     A minimum of 2 runs are collected (during sleep for infants <30 months old), each lasting 7.5 minutes. A target of 7.5 minutes of usable low-motion data (FD<0.3 mm) is acquired across runs per session, with additional runs acquired as needed/possible to reach the target. Each run includes forward and reverse phase-encoding spin-echo EPI images for distortion correction. Data are acquired at 2 mm isotropic resolution with a repetition time (TR) of 1725 ms and multiband (MB) factor of 4.
+  data_alert_URL: https://docs.hbcdstudy.org/3.0-readmes/instruments/mri/fmri/#data-alert
   domain: Imaging/Tabular Imaging
   release: '3.0'
   administration: In-person
@@ -3930,6 +4002,7 @@ fmri:
     label: Form Link
     url: https://form.fillout.com/t/qaNxHYsnPBus?id=recuUGVjvp50fU2Z4
   measure: Functional MRI
+  data_warning_URL: https://docs.hbcdstudy.org/3.0-readmes/instruments/mri/fmri/#data-warning
 tlfb:
   status: Complete / Stable
   alert1: |-
@@ -3974,6 +4047,7 @@ tlfb:
         - Period 4: Last Two Weeks Before Delivery (Weeks 8–9)
     - **Version 3 - Only administered to Postnatal Recruits**
         - The adapted V3 collects Periods 1-4 in a single administration, with Period 3 (Week 7) adapted to capture the week spanning LMP+19 to LMP+20 weeks
+  data_alert_URL: https://docs.hbcdstudy.org/3.0-readmes/instruments/pregexp/su/tlfb/#data-alert
   domain: Pregnancy & Exposure, Including Substance Use
   release: '3.0'
   qc: Response distributions are reviewed for outliers and additionally cross-checked with ASSIST V1/V2 to ensure consistency in reported substances.
@@ -3982,6 +4056,7 @@ tlfb:
     label: Form Link
     url: https://form.fillout.com/t/qaNxHYsnPBus?id=recx1DsRfW9TRpyOV
   measure: Timeline Follow Back
+  data_warning_URL: https://docs.hbcdstudy.org/3.0-readmes/instruments/pregexp/su/tlfb/#data-warning
   construct: Substance Use Before and During Pregnancy
 bisq:
   status: Complete / Stable
@@ -4029,6 +4104,7 @@ bisq:
     **From <http://babysleep.com>:** Scores on each subscale and the total score are scaled from 0 to 100, with higher scores denoting better sleep quality, more positive perception of infant sleep, and parent behaviors that promote healthy and independent sleep. The Total score (T) is computed from the average of the 3 subscale scores.
   resources: null
   measure: Brief Infant Sleep Questionnaire
+  data_warning_URL: https://docs.hbcdstudy.org/3.0-readmes/instruments/physhealth/bisq-sf/#data-warning
   construct: Sleep
 ecpromis_peer:
   status: Complete / Stable
@@ -4055,6 +4131,7 @@ ecpromis_peer:
   acronym: ecPROMIS-Peer
   Form Link: https://form.fillout.com/t/qaNxHYsnPBus?id=recyUAdg2SfTBqTwp
   description: The **ecPROMIS** (Early Childhood Patient-Reported Outcome Measurement Information System) is a set of primary caregiver report questionnaires that offer clinicians and researchers a brief, efficient, and precise way to evaluate young children’s well-being. The **Peer Relationships Scale **assesses young children’s positive peer interactions, sociability (getting along well with others), and empathic behaviors.
+  data_alert_URL: https://docs.hbcdstudy.org/3.0-readmes/instruments/bcgi/ecpromis-pr/#data-alert
   domain: Behavior & Caregiver-Child Interactions
   release: '3.0'
   qc: |-
@@ -4126,6 +4203,7 @@ blood:
   resources: null
   supp1_text: null
   measure: USDTL Blood Toxicology
+  data_warning_URL: https://docs.hbcdstudy.org/3.0-readmes/instruments/biospec/blood#data-warning
   construct: Drug, Environmental Exposure (metals, nutrition, toxins, proteins)
 vs100:
   status: Complete / Stable
