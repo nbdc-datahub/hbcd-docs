@@ -19,6 +19,10 @@
 
 {{ instrument_description(instruments.static) }}
 
+## General ID Variables
+
+A `FamilyPregnancyID` field is included in all instruments to identify sibling relationships, i.e. provide mapping between Main Child and Sibling IDs. Note that there are cases where the profile will not have a ‘FamilyPregnancyID’. This will be the case for participants where birth has not occurred yet (no DoB or V02 onwards available). This is because it may be unknown until birth if a family is carrying multiples or not.
+
 <!-- ## Age, Sex, & Other Variables  -->
 {{ suppx(instruments.static, "1") }}
 
