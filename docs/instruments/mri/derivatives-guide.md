@@ -125,16 +125,6 @@ Use the Infant fMRIPrep hash to distinguish derivatives generated with M-CRIB-S 
   <img src="../images/proc-hashes.svg" alt="MRI processing workflows and derivative folder names for the M-CRIB-S and Infant FreeSurfer configurations" width="100%">
 </figure>
 
-<!-- ## Reading the File Patterns
-
-The patterns below show paths relative to a participant/session derivative directory:
-
-- `anat/` contains anatomical derivatives; `func/` contains functional derivatives.
-- `*` represents the filename prefix, including participant/session identifiers and any additional entities.
-- `{PARC}` represents a [parcellation identifier](#parc).
-- Braces containing alternatives, such as `{curv|sulc|thickness}`, indicate separate files for each listed measure.
-- `{L|R}` identifies the left or right hemisphere; `{X}` represents a run number. -->
-
 ## Structural MRI Derivatives
 ##### Cortical Metrics
 CIFTI scalar files contain curvature, sulcal depth, and cortical thickness values derived from reconstructed cortical surfaces and aligned to fsLR space.   
@@ -156,7 +146,7 @@ GIFTI files provide midthickness, pial, and white matter surface models for each
 **File pattern:** `anat/*_hemi-{L|R}_space-fsLR_den-32k_{midthickness|pial|white}.surf.gii`
 
 ##### Parcellated Structural Measures
-TSV files contain regional averages of curvature, sulcal depth, and cortical thickness within regions defined by a [parcellation atlas](#parc).   
+TSV files contain regional averages of curvature, sulcal depth, and cortical thickness within regions defined by a [parcellation atlas](#parcellations-atlases).   
 **Recommended for:** ROI-level group comparisons, developmental modeling, and other analyses of regional cortical morphology.     
 **File pattern:** `anat/*_space-fsLR_seg-{PARC}_stat-mean_desc-{curv|sulc|thickness}_morph.tsv`
 

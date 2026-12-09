@@ -165,14 +165,17 @@ This page lists all instruments included in the current release, organized by do
     <td><code>mh_cg_chaos</code></td>
   </tr>
   <tr>
-    <td>
-      <a href="bcgi/ecpromis">ecPROMIS Caregiver-Child</a> <span class="subtle">(&lt;1/1-5 yrs)</span>
-      </td>
+    <td><a href="bcgi/ecpromis">ecPROMIS Caregiver-Child &lt;1</a></td>
     <td>Caregiver-Child Interactions</td>
-    <td><code>mh_cg_pms__cc__inf</code> / <code>mh_cg_pms__cc__1to5</code> </td>
+    <td><code>mh_cg_pms__cc__inf</code></td>
   </tr>
   <tr>
-    <td><a href="bcgi/ecpromis-pr">ecPROMIS Peer</a></td>
+    <td><a href="bcgi/ecpromis">ecPROMIS Caregiver-Child 1-5 yrs</a></td>
+    <td>Caregiver-Child Interactions</td>
+    <td><code>mh_cg_pms__cc__1to5</code> </td>
+  </tr>
+  <tr>
+    <td><a href="bcgi/ecpromis-pr">ecPROMIS Peer Relationships</a></td>
     <td>Peer Relationships</td>
     <td><code>mh_cg_pms__peer</code></td>
   </tr>
@@ -206,15 +209,19 @@ This page lists all instruments included in the current release, organized by do
     <td><code>mh_cg_ecbq</code></td>
   </tr>
     <tr>
-    <td><a href="bcgi/maps">MAPS-EASI</a> <span class="subtle">(Toddler)</span></td>
+    <td><a href="bcgi/maps">MAPS-EASI, Toddlerhood</a></td>
     <td>Irritability</td>
     <td><code>mh_cg_mapstl__easi</code></td>
   </tr>
   <tr>
-    <td><a href="bcgi/maps">MAPS-TL</a> <span class="subtle">(Infant/Toddler)</span>
-    </td>
+    <td><a href="bcgi/maps">MAPS-TL, Infancy (&lt;1 year old)</a></td>
     <td>Irritability</td>
-    <td><code>mh_cg_mapdb__inf</code> / <code>mh_cg_mapstl__tod</code></td>
+    <td><code>mh_cg_mapdb__inf</code></td>
+  </tr>
+  <tr>
+    <td><a href="bcgi/maps">MAPS-TL, Toddlerhood & & Preschool</a></td>
+    <td>Irritability</td>
+    <td><code>mh_cg_mapstl__tod</code></td>
   </tr>
   <tr>
     <td><a href="bcgi/mchat">MCHAT</a>
@@ -409,13 +416,6 @@ Imaging includes Magnetic Resonance Imaging (structural, functional, quantitativ
 
 ### <i class="fa-solid fa-puzzle-piece header-icon"></i> Neurocognition & Language
 
-<div class="table-legend">
-  <span class="legend-item">
-    <i class="fa-solid fa-language legend-icon"></i>
-    Spanish version available
-  </span>
-</div>
-
 <table class="compact-table-no-vertical-lines">
 <thead>
 <tr>
@@ -438,15 +438,25 @@ Imaging includes Magnetic Resonance Imaging (structural, functional, quantitativ
 </tr>
 
 <tr>
-  <td><a href="neurocog/mbcdi">CDI Words & Gestures</a><i class="fa-solid fa-language table-icon"></i></td>
+  <td><a href="neurocog/mbcdi">CDI Words & Gestures (English)</a></td>
   <td>Language Development</td>
-  <td><code>ncl_ch_cdiwgen</code> / <code>ncl_ch_cdiwges</code></td>
+  <td><code>ncl_ch_cdiwgen</code></td>
+</tr>
+<tr>
+  <td><a href="neurocog/mbcdi">CDI Words & Gestures (Spanish)</a></td>
+  <td>Language Development</td>
+  <td><code>ncl_ch_cdiwges</code></td>
 </tr>
 
 <tr>
-  <td><a href="neurocog/mbcdi-2">CDI Words & Sentences</a><i class="fa-solid fa-language table-icon"></i></td>
+  <td><a href="neurocog/mbcdi-2">CDI Words & Sentences (English)</a></td>
   <td>Language Development</td>
-  <td><code>ncl_ch_cdiwsen</code> / <code>ncl_ch_cdiwses</code></td>
+  <td><code>ncl_ch_cdiwsen</code></td>
+</tr>
+<tr>
+  <td><a href="neurocog/mbcdi-2">CDI Words & Sentences (Spanish)</a></td>
+  <td>Language Development</td>
+  <td><code>ncl_ch_cdiwses</code></td>
 </tr>
 
 <tr>
@@ -462,11 +472,16 @@ Imaging includes Magnetic Resonance Imaging (structural, functional, quantitativ
 </tr>
 
 <tr>
-  <td><a href="neurocog/spm2">SPM-2</a> <span class="subtle">(Infant/Toddler)</span>
-  </td>
+  <td><a href="neurocog/spm2">SPM-2 - Infant</a></td>
   <td>Sensory Processing/Integration</td>
-  <td><code>ncl_cg_spm2__inf</code> / <code>ncl_cg_spm2__tod</code></td>
+  <td><code>ncl_cg_spm2__inf</code></td>
 </tr>
+<tr>
+  <td><a href="neurocog/spm2">SPM-2 - Toddler</a></td>
+  <td>Sensory Processing/Integration</td>
+  <td><code>ncl_cg_spm2__tod</code></td>
+</tr>
+
 <tr>
   <td><a href="neurocog/vineland">Vineland</a></td>
   <td>Adaptive Behavior</td>
@@ -587,7 +602,7 @@ Wearable sensor data includes raw BIDS and processed <a href="sensors/wearsensor
   <td><code>ph_cg_bisq</code></td>
 </tr>
 <tr>
-  <td><a href="physhealth/ecpromis-pags">ecPROMIS Physical Activity</a></td>
+  <td><a href="physhealth/ecpromis-pags">ecPROMIS Physical Activit/Greenspace</a></td>
   <td>Physical Activity / Greenspace</td>
   <td><code>ph_cg_pms__pags</code></td>
 </tr> 
@@ -703,11 +718,28 @@ Wearable sensor data includes raw BIDS and processed <a href="sensors/wearsensor
 <tr class="table-group-row">
   <td colspan="3"> [ Substance Use ] </td>
 </tr>
+
 <tr class="section-su">
-  <td><a href="pregexp/su/assist">ASSIST V1/2/3/4</a></td>
-  <td>Substance Use Pre-, During, and Post-Pregnancy</td>
-  <td><code>pex_bm_assistv<span class="blue-text">{1|2|3|4}</span></code></td>
+  <td><a href="pregexp/su/assist">ASSIST V1</a></td>
+  <td>Substance Use Pre-Pregnancy</td>
+  <td><code>pex_bm_assistv1</code></td>
 </tr>
+<tr class="section-su">
+  <td><a href="pregexp/su/assist">ASSIST V2</a></td>
+  <td>Substance Use During Pregnancy</td>
+  <td><code>pex_bm_assistv2</code></td>
+</tr>
+<tr class="section-su">
+  <td><a href="pregexp/su/assist">ASSIST V3</a></td>
+  <td>Substance Use Post-Pregnancy</td>
+  <td><code>pex_bm_assistv3</code></td>
+</tr>
+<tr class="section-su">
+  <td><a href="pregexp/su/assist">ASSIST V4</a></td>
+  <td>Substance Use Post-Pregnancy</td>
+  <td><code>pex_bm_assistv4</code></td>
+</tr>
+
 <tr class="section-su">
   <td><a href="pregexp/su/su-patterns">Substance Use Patterns</a></td>
   <td>Substance Use in Pregnancy</td>
@@ -732,11 +764,18 @@ Wearable sensor data includes raw BIDS and processed <a href="sensors/wearsensor
 </thead>
 <tbody>
 <tr>
-  <td><a href="SED/aces">ACES</a>  <span class="subtle">(Adult/Pediatric)</td>
+  <td><a href="SED/aces">ACES</a></td>
   <td>Adverse Childhood Experiences</td>
-  <td><code>sed_cg_ace</code> / <code>sed_cg_pedaces</code></span>
+  <td><code>sed_cg_ace</code></span>
   </td>
 </tr>  
+<tr>
+  <td><a href="SED/aces">Pediatric ACES</a></td>
+  <td>Adverse Childhood Experiences</td>
+  <td><code>sed_cg_pedaces</code></span>
+  </td>
+</tr>  
+
 <tr>
   <td><a href="SED/bfy">Baby's First Years (BFY)</a></td>
   <td>Benefits/Services/Economic Stress</td>
@@ -797,12 +836,20 @@ Wearable sensor data includes raw BIDS and processed <a href="sensors/wearsensor
   <td>Neighborhood Safety</td>
   <td><code>sed_bm_nbhsaf</code></td>
 </tr> 
+
 <tr>
-  <td><a href="SED/paces">PACEs</a></td>
+  <td><a href="SED/paces">PACES (Current)</a></td>
   <td>Protective Factors</td>
-  <td><code>sed_bm_paces</code> / <code>sed_cg_paces</code><br>
+  <td><code>sed_bm_paces</code><br>
   </td>
 </tr>
+<tr>
+  <td><a href="SED/paces">PACES &lt;18</a></td>
+  <td>Protective Factors</td>
+  <td><code>sed_cg_paces</code><br>
+  </td>
+</tr>
+
 <tr>
   <td><a href="SED/promis">PROMIS</a></td>
   <td>Perceived Stress/Social Support</td>
