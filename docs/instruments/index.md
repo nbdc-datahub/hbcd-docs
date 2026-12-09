@@ -348,7 +348,7 @@ Imaging includes Magnetic Resonance Imaging (structural, functional, quantitativ
 <tr>
   <th>Table</th>
   <th>Construct</th>
-  <th>Table Name</th>
+<th style="white-space: nowrap;">Table Name</th>
 </tr>
 </thead>
 <tbody>
@@ -361,9 +361,9 @@ Imaging includes Magnetic Resonance Imaging (structural, functional, quantitativ
 <tr>
   <td><a href="mri/qc/#brainswipes">BrainSwipes</a></td>
   <td>Manual QC</td>
-  <td><code>img_brainswipes_xcpd_hash-<span class="blue-text">{HASH}</span>_<span class="blue-text">{T1w/T2w|bold}</span></code><br>
-    <!-- <code>img_brainswipes_xcpd_hash-d902942d+7a4c379b_<span class="blue-text">{T2w|bold}</span></code><br>
-    <code>img_brainswipes_xcpd_hash-364caa63+7a4c379b_<span class="blue-text">{T1w|bold}</span></code> -->
+  <td>
+    <code>img_brainswipes_xcpd_hash-d902942d+7a4c379b_<span class="blue-text">{T2w|bold}</span></code><br>
+    <code>img_brainswipes_xcpd_hash-364caa63+7a4c379b_<span class="blue-text">{T1w|bold}</span></code>
   </td>
 </tr>
 <tr>
@@ -489,6 +489,118 @@ Imaging includes Magnetic Resonance Imaging (structural, functional, quantitativ
 </tr>
 </tbody>
 </table>
+
+
+
+<!-- 
+
+### <i class="fa fa-microchip header-icon"></i> NEW Novel Technologies & Wearable Sensors
+Wearable sensor data includes raw BIDS and processed <a href="sensors/wearsensors/#derivatives">HBCD-Motion</a> pipeline derivatives - see [Release Data](sensors/wearsensors.md#release-data) for details. Tabulated data includes questionnaires and sensor checklists:
+
+#### Infant Sensor Questionnaires 
+
+<table class="compact-table-no-vertical-lines wide-name-col"> 
+<thead>
+<tr>
+<th>Table</th>
+<th>Construct</th>
+<th style="white-space: nowrap;">Table Name</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="sensors/questionnaire">Infant Sensor Questionnaire 1/2/3</a></td>
+<td>Motor Development, Regulation</td>
+<td><code>nt_ch_sens__qtn_<span class="blue-text">{1|2|3}</span></code></td>
+</tr>
+
+</tbody>
+</table>
+
+
+#### Infant Leg Motion
+
+<table class="compact-table-no-vertical-lines wide-name-col"> 
+<thead>
+<tr>
+<th>Table</th>
+<th>Construct</th>
+<th style="white-space: nowrap;">Table Name</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="sensors/wearsensors/">Biosensor Receipt</a></td>
+<td>Administrative</td>
+<td><code>nt_ch_sens_rcpt</code></td>
+</tr>
+<tr>
+<td><a href="sensors/wearsensors/">Biosensor Setup</a></td>
+<td>Administrative</td>
+<td><code>nt_ch_sens_setup</code></td>
+</tr>
+
+<tr>
+<td rowspan="6"><a href="sensors/wearsensors/">HBCD-Motion</a> (tabulated pipeline derivatives)</td>
+<td>Acceleration PA (Left Leg)</td>
+<td><code>nt_ch_biosensor_leg-left_desc-accelerationpa_summary</code></td>
+</tr>
+<tr>
+<td>Acceleration PA (Right Leg)</td>
+<td><code>nt_ch_biosensor_leg-right_desc-accelerationpa_summary</code></td>
+</tr>
+
+<tr>
+<td>Jerk PA (Left Leg)</td>
+<td><code>nt_ch_biosensor_leg-left_desc-jerkpa_summary</code></td>
+</tr>
+<tr>
+<td>Jerk PA (Right Leg)</td>
+<td><code>nt_ch_biosensor_leg-right_desc-jerkpa_summary</code></td>
+</tr>
+
+<tr>
+<td>Kinematics-20Hz</td>
+<td style="white-space: nowrap;"><code>nt_ch_biosensor_desc-kinematics_recording-20_motion</code></td>
+</tr>
+<tr>
+<td>Kinematics-25Hz</td>
+<td><code>nt_ch_biosensor_desc-kinematics_recording-25_motion</code></td>
+</tr>
+
+</tbody>
+</table>
+
+#### Infant Heart Rate
+
+<table class="compact-table-no-vertical-lines wide-name-col"> 
+<thead>
+<tr>
+<th>Table</th>
+<th>Construct</th>
+<th style="white-space: nowrap;">Table Name</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="sensors/gabi/">GABI Receipt</a></td>
+<td>Administrative</td>
+<td><code>nt_pa_gabi_rcpt</code></td>
+</tr>
+<tr>
+<td><a href="sensors/gabi/">GABI Setup</a></td>
+<td>Administrative</td>
+<td><code>nt_pa_gabi_setup</code></td>
+</tr>
+
+</tbody>
+</table> -->
+
+
+
+
+
+
 
 ### <i class="fa fa-microchip header-icon"></i> Novel Technologies & Wearable Sensors
 Wearable sensor data includes raw BIDS and processed <a href="sensors/wearsensors/#derivatives">HBCD-Motion</a> pipeline derivatives - see [Release Data](sensors/wearsensors.md#release-data) for details. Tabulated data includes questionnaires and sensor checklists:
