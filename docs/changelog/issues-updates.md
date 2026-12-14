@@ -8,19 +8,14 @@
 /* Consistent column widths across every section */
 .compact-table-no-vertical-lines th:nth-child(1),
 .compact-table-no-vertical-lines td:nth-child(1) {
-  width: 4%;
-  text-align: center;
+  width: 20%;
 }
 .compact-table-no-vertical-lines th:nth-child(2),
 .compact-table-no-vertical-lines td:nth-child(2) {
-  width: 18%;
+  width: 70%;
 }
 .compact-table-no-vertical-lines th:nth-child(3),
 .compact-table-no-vertical-lines td:nth-child(3) {
-  width: 68%;
-}
-.compact-table-no-vertical-lines th:nth-child(4),
-.compact-table-no-vertical-lines td:nth-child(4) {
   width: 10%;
   text-align: center;
 }
@@ -126,10 +121,10 @@ The tables below summarize known issues affecting the current data release and p
 </p>
 
 ---
-<p style="font-size: 1.2em; color: #555; text-align: center; line-height: 2;">
+<!-- <p style="font-size: 1.2em; color: #555; text-align: center; line-height: 2;">
 <i class="fas fa-bug" style="color: #f97316; font-size: 1em;"></i> = Known Issue &nbsp;&nbsp;&nbsp;
 <i class="fa-solid fa-rotate" style="color: #199bd6; font-size: 1em;"></i> = Pending Update
-</p>
+</p> -->
 
 <div class="archive-controls">
   <div class="archive-controls-row">
@@ -144,11 +139,6 @@ The tables below summarize known issues affecting the current data release and p
     <select id="ki-target">
       <option value="">All targets</option>
     </select>
-    <select id="ki-type">
-      <option value="">All types</option>
-      <option value="issue">Known Issues</option>
-      <option value="update">Pending Updates</option>
-    </select>
     <button id="ki-reset" type="button">Clear filters</button>
   </div>
   <div id="ki-status" class="archive-status"></div>
@@ -157,27 +147,23 @@ The tables below summarize known issues affecting the current data release and p
 <div id="ki-empty" class="archive-empty">No matching issues or updates found.</div>
 
 <!-- BEGIN KNOWN_ISSUES_TABLE -->
-### All Data / General
+### All Data
 
 <table class="compact-table-no-vertical-lines">
 <thead>
-<tr>
-<th></th><th>Table/Topic</th><th>Summary</th>
-<th>Target</th></tr>
+<tr><th>Table/Topic</th><th>Summary</th><th>Target</th></tr>
 </thead>
 <tbody>
 
 <tr>
-<td><i class="fas fa-bug icon-bug"></i></td>
 <td>Instruction</td>
-<td>The 'instruction' data dictionary element is currently blank.</td>
-<td><span class='pill'>TBD</span></td>
+<td>Instruction text in each form's metadata is automatically extracted from the most recent <code>instruction</code> field in the REDCap Data Dictionary (based on field order). Because this process is automated, it may produce the following issues: (1) If an instruction spans multiple fields, only the last portion will be captured and/or (2) Some fields may display text intended for a previous section. Until this is corrected, please refer to original forms for accurate instruction text.</td>
+<td><span class='pill'></span></td>
 </tr>
 <tr>
-<td><i class="fa-solid fa-rotate icon-rotate"></i></td>
-<td>Sequence Field</td>
-<td>The currently included Sequence field is blank across all instruments and will be removed.</td>
-<td><span class='pill'>TBD</span></td>
+<td>Instruction</td>
+<td>The 'instruction' data dictionary element is currently blank.</td>
+<td><span class='pill'></span></td>
 </tr>
 </tbody></table>
 
@@ -186,17 +172,14 @@ The tables below summarize known issues affecting the current data release and p
 
 <table class="compact-table-no-vertical-lines">
 <thead>
-<tr>
-<th></th><th>Table/Topic</th><th>Summary</th>
-<th>Target</th></tr>
+<tr><th>Table/Topic</th><th>Summary</th><th>Target</th></tr>
 </thead>
 <tbody>
 
 <tr>
-<td><i class="fa-solid fa-rotate icon-rotate"></i></td>
-<td>ECHO</td>
-<td>Addition of the Early Child Care and Education</td>
-<td><span class='pill'>TBD</span></td>
+<td>MAPS-TL (Tod)</td>
+<td>The data dictionary description for <code>mh_cg_mapstl__tod_036</code> is currently a duplicate of <code>037</code> and should instead read: "Have a “short fuse” (become angry quickly)”.</td>
+<td><span class='pill'></span></td>
 </tr>
 </tbody></table>
 
@@ -205,17 +188,35 @@ The tables below summarize known issues affecting the current data release and p
 
 <table class="compact-table-no-vertical-lines">
 <thead>
-<tr>
-<th></th><th>Table/Topic</th><th>Summary</th>
-<th>Target</th></tr>
+<tr><th>Table/Topic</th><th>Summary</th><th>Target</th></tr>
 </thead>
 <tbody>
 
 <tr>
-<td><i class="fas fa-bug icon-bug"></i></td>
 <td>Age fields</td>
 <td>Chronological and adjusted age fall outside of 3-9 months in N=74 V03 sessions (site entry errors); exclude age values prior to analysis.</td>
 <td><span class='pill'>3.1</span></td>
+</tr>
+</tbody></table>
+
+
+### HBCD General
+
+<table class="compact-table-no-vertical-lines">
+<thead>
+<tr><th>Table/Topic</th><th>Summary</th><th>Target</th></tr>
+</thead>
+<tbody>
+
+<tr>
+<td>Visit Info</td>
+<td>Harmonize participant status and withdrawal fields</td>
+<td><span class='pill'>3.1</span></td>
+</tr>
+<tr>
+<td>TLFB</td>
+<td>PNR data were incorrectly reported using TLFB versions 1/2 and will be updated to <a href="https://docs.hbcdstudy.org/latest/instruments/pregexp/su/tlfb/#v3">version 3 specific to PNR</a></td>
+<td><span class='pill'></span></td>
 </tr>
 </tbody></table>
 
@@ -224,29 +225,19 @@ The tables below summarize known issues affecting the current data release and p
 
 <table class="compact-table-no-vertical-lines">
 <thead>
-<tr>
-<th></th><th>Table/Topic</th><th>Summary</th>
-<th>Target</th></tr>
+<tr><th>Table/Topic</th><th>Summary</th><th>Target</th></tr>
 </thead>
 <tbody>
 
 <tr>
-<td><i class="fas fa-bug icon-bug"></i></td>
 <td>Run ID</td>
 <td>The <code>run-{X}</code> field may not reflect chronological acquisition order. While this affects both <strong>raw BIDS and derivatives</strong>, data remain internally consistent (i.e. run IDs match between raw and processed datasets).</td>
-<td><span class='pill'>TBD</span></td>
+<td><span class='pill'></span></td>
 </tr>
 <tr>
-<td><i class="fas fa-bug icon-bug"></i></td>
 <td>dMRI metadata</td>
 <td><code>LargeDelta</code> and <code>SmallDelta</code> in the sidecars currently are set to vendor-specific values (which aren't always correct because the models have their own values) and will be updated to reflect accurate values.</td>
-<td><span class='pill'>TBD</span></td>
-</tr>
-<tr>
-<td><i class="fa-solid fa-rotate icon-rotate"></i></td>
-<td>Raw QC Metrics</td>
-<td>Raw MR data QC metrics provided in the raw BIDS SCANS TSV files will be combined into a single table across participants/sessions.</td>
-<td><span class='pill'>TBD</span></td>
+<td><span class='pill'></span></td>
 </tr>
 </tbody></table>
 
@@ -255,17 +246,19 @@ The tables below summarize known issues affecting the current data release and p
 
 <table class="compact-table-no-vertical-lines">
 <thead>
-<tr>
-<th></th><th>Table/Topic</th><th>Summary</th>
-<th>Target</th></tr>
+<tr><th>Table/Topic</th><th>Summary</th><th>Target</th></tr>
 </thead>
 <tbody>
 
 <tr>
-<td><i class="fas fa-bug icon-bug"></i></td>
+<td>Bayley</td>
+<td>Remove invalid scores of <code>-9999</code>; until resolved, users should remove this participant data prior to analysis.</td>
+<td><span class='pill'>3.1</span></td>
+</tr>
+<tr>
 <td>MLDS</td>
 <td>Total non-parental hours/week (<code>ncl_ch_mlds_arr_hr_wk</code>) includes implausible values due to data entry errors. Exclude values &gt;168 hours from analysis.</td>
-<td><span class='pill'>TBD</span></td>
+<td><span class='pill'></span></td>
 </tr>
 </tbody></table>
 
@@ -274,23 +267,14 @@ The tables below summarize known issues affecting the current data release and p
 
 <table class="compact-table-no-vertical-lines">
 <thead>
-<tr>
-<th></th><th>Table/Topic</th><th>Summary</th>
-<th>Target</th></tr>
+<tr><th>Table/Topic</th><th>Summary</th><th>Target</th></tr>
 </thead>
 <tbody>
 
 <tr>
-<td><i class="fa-solid fa-rotate icon-rotate"></i></td>
-<td>BISQ-SF</td>
-<td>Add Infant Sleep (IS) sub-scale score to <code>ph_cg_bisq</code>.</td>
-<td><span class='pill'>TBD</span></td>
-</tr>
-<tr>
-<td><i class="fa-solid fa-rotate icon-rotate"></i></td>
-<td>Vision Screener</td>
-<td>Add more fields to <code>ph_ch_vs</code> (current release only includes completion status and overall screening results).</td>
-<td><span class='pill'>TBD</span></td>
+<td>Anthropometrics</td>
+<td>Adjusted age contains N=303 "unknown missing" values that are also missing 'Date of Administration'.</td>
+<td><span class='pill'>3.1</span></td>
 </tr>
 </tbody></table>
 
@@ -299,23 +283,24 @@ The tables below summarize known issues affecting the current data release and p
 
 <table class="compact-table-no-vertical-lines">
 <thead>
-<tr>
-<th></th><th>Table/Topic</th><th>Summary</th>
-<th>Target</th></tr>
+<tr><th>Table/Topic</th><th>Summary</th><th>Target</th></tr>
 </thead>
 <tbody>
 
 <tr>
-<td><i class="fas fa-bug icon-bug"></i></td>
 <td>Healthv2 Preg</td>
 <td>The field for the date when PNV was stopped (<code>pex_bm_healthv2_preg__exp__pnv_007__01</code>) is blank, despite participants having reported stopping.</td>
-<td><span class='pill'>TBD</span></td>
+<td><span class='pill'></span></td>
 </tr>
 <tr>
-<td><i class="fas fa-bug icon-bug"></i></td>
 <td>Healthv2 Preg</td>
 <td>Note that items about aspirin use (<code>pex_bm_healthv2_preg__exp__pnv_{011|012}</code>) are largely blank.</td>
-<td><span class='pill'>TBD</span></td>
+<td><span class='pill'></span></td>
+</tr>
+<tr>
+<td>TLFB</td>
+<td>Select participants (N=8) were recruited postnatally, but not administered the V1 portion of the TLFB. When this was recognized, the participants were administered the TLFB at the next in-person visit, resulting in a longer recall period than specified in the protocol.</td>
+<td><span class='pill'></span></td>
 </tr>
 </tbody></table><!-- END KNOWN_ISSUES_TABLE -->
 
@@ -326,7 +311,6 @@ document.addEventListener("DOMContentLoaded", function () {
   const searchInput = document.getElementById("ki-search");
   const domainSelect = document.getElementById("ki-domain");
   const targetSelect = document.getElementById("ki-target");
-  const typeSelect = document.getElementById("ki-type");
   const resetButton = document.getElementById("ki-reset");
   const status = document.getElementById("ki-status");
   const emptyMessage = document.getElementById("ki-empty");
@@ -374,15 +358,10 @@ document.addEventListener("DOMContentLoaded", function () {
     return value.toLowerCase().replace(/\s+/g, " ").trim();
   }
 
-  function rowType(row) {
-    return row.querySelector(".icon-bug") ? "issue" : "update";
-  }
-
   function applyFilters() {
     const search = normalize(searchInput.value);
     const domain = domainSelect.value;
     const target = targetSelect.value;
-    const type = typeSelect.value;
 
     let totalVisible = 0;
     let sectionsVisible = 0;
@@ -408,9 +387,8 @@ document.addEventListener("DOMContentLoaded", function () {
           normalize(section.domain).includes(search);
 
         const matchesTarget = !target || targetValue === target;
-        const matchesType = !type || rowType(row) === type;
 
-        const show = matchesSearch && matchesTarget && matchesType;
+        const show = matchesSearch && matchesTarget;
         row.style.display = show ? "" : "none";
         if (show) visibleInSection++;
       });
@@ -428,7 +406,7 @@ document.addEventListener("DOMContentLoaded", function () {
     emptyMessage.style.display = totalVisible === 0 ? "block" : "none";
   }
 
-  [searchInput, domainSelect, targetSelect, typeSelect].forEach(control => {
+  [searchInput, domainSelect, targetSelect].forEach(control => {
     control.addEventListener("input", applyFilters);
     control.addEventListener("change", applyFilters);
   });
@@ -437,7 +415,6 @@ document.addEventListener("DOMContentLoaded", function () {
     searchInput.value = "";
     domainSelect.value = "";
     targetSelect.value = "";
-    typeSelect.value = "";
     applyFilters();
   });
 
