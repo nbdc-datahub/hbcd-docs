@@ -8,15 +8,15 @@
 /* Consistent column widths across every section */
 .compact-table-no-vertical-lines th:nth-child(1),
 .compact-table-no-vertical-lines td:nth-child(1) {
-  width: 20%;
+  width: 15%;
 }
 .compact-table-no-vertical-lines th:nth-child(2),
 .compact-table-no-vertical-lines td:nth-child(2) {
-  width: 70%;
+  width: 80%;
 }
 .compact-table-no-vertical-lines th:nth-child(3),
 .compact-table-no-vertical-lines td:nth-child(3) {
-  width: 10%;
+  width: 5%;
   text-align: center;
 }
 /* Keep long content from forcing columns wider */
@@ -158,12 +158,12 @@ The tables below summarize known issues affecting the current data release and p
 <tr>
 <td>Instruction</td>
 <td>Instruction text in each form's metadata is automatically extracted from the most recent <code>instruction</code> field in the REDCap Data Dictionary (based on field order). Because this process is automated, it may produce the following issues: (1) If an instruction spans multiple fields, only the last portion will be captured and/or (2) Some fields may display text intended for a previous section. Until this is corrected, please refer to original forms for accurate instruction text.</td>
-<td><span class='pill'></span></td>
+<td><span class='pill'>TBD</span></td>
 </tr>
 <tr>
 <td>Instruction</td>
 <td>The 'instruction' data dictionary element is currently blank.</td>
-<td><span class='pill'></span></td>
+<td><span class='pill'>TBD</span></td>
 </tr>
 </tbody></table>
 
@@ -179,7 +179,7 @@ The tables below summarize known issues affecting the current data release and p
 <tr>
 <td>MAPS-TL (Tod)</td>
 <td>The data dictionary description for <code>mh_cg_mapstl__tod_036</code> is currently a duplicate of <code>037</code> and should instead read: "Have a “short fuse” (become angry quickly)”.</td>
-<td><span class='pill'></span></td>
+<td><span class='pill'>TBD</span></td>
 </tr>
 </tbody></table>
 
@@ -209,14 +209,14 @@ The tables below summarize known issues affecting the current data release and p
 <tbody>
 
 <tr>
+<td>TLFB</td>
+<td>PNR data were incorrectly reported using TLFB versions 1/2 and will be updated to <a href="https://docs.hbcdstudy.org/latest/instruments/pregexp/su/tlfb/#v3">version 3 specific to PNR</a></td>
+<td><span class='pill'>TBD</span></td>
+</tr>
+<tr>
 <td>Visit Info</td>
 <td>Harmonize participant status and withdrawal fields</td>
 <td><span class='pill'>3.1</span></td>
-</tr>
-<tr>
-<td>TLFB</td>
-<td>PNR data were incorrectly reported using TLFB versions 1/2 and will be updated to <a href="https://docs.hbcdstudy.org/latest/instruments/pregexp/su/tlfb/#v3">version 3 specific to PNR</a></td>
-<td><span class='pill'></span></td>
 </tr>
 </tbody></table>
 
@@ -232,12 +232,12 @@ The tables below summarize known issues affecting the current data release and p
 <tr>
 <td>Run ID</td>
 <td>The <code>run-{X}</code> field may not reflect chronological acquisition order. While this affects both <strong>raw BIDS and derivatives</strong>, data remain internally consistent (i.e. run IDs match between raw and processed datasets).</td>
-<td><span class='pill'></span></td>
+<td><span class='pill'>TBD</span></td>
 </tr>
 <tr>
 <td>dMRI metadata</td>
 <td><code>LargeDelta</code> and <code>SmallDelta</code> in the sidecars currently are set to vendor-specific values (which aren't always correct because the models have their own values) and will be updated to reflect accurate values.</td>
-<td><span class='pill'></span></td>
+<td><span class='pill'>TBD</span></td>
 </tr>
 </tbody></table>
 
@@ -258,7 +258,7 @@ The tables below summarize known issues affecting the current data release and p
 <tr>
 <td>MLDS</td>
 <td>Total non-parental hours/week (<code>ncl_ch_mlds_arr_hr_wk</code>) includes implausible values due to data entry errors. Exclude values &gt;168 hours from analysis.</td>
-<td><span class='pill'></span></td>
+<td><span class='pill'>TBD</span></td>
 </tr>
 </tbody></table>
 
@@ -290,17 +290,17 @@ The tables below summarize known issues affecting the current data release and p
 <tr>
 <td>Healthv2 Preg</td>
 <td>The field for the date when PNV was stopped (<code>pex_bm_healthv2_preg__exp__pnv_007__01</code>) is blank, despite participants having reported stopping.</td>
-<td><span class='pill'></span></td>
+<td><span class='pill'>TBD</span></td>
 </tr>
 <tr>
 <td>Healthv2 Preg</td>
 <td>Note that items about aspirin use (<code>pex_bm_healthv2_preg__exp__pnv_{011|012}</code>) are largely blank.</td>
-<td><span class='pill'></span></td>
+<td><span class='pill'>TBD</span></td>
 </tr>
 <tr>
 <td>TLFB</td>
 <td>Select participants (N=8) were recruited postnatally, but not administered the V1 portion of the TLFB. When this was recognized, the participants were administered the TLFB at the next in-person visit, resulting in a longer recall period than specified in the protocol.</td>
-<td><span class='pill'></span></td>
+<td><span class='pill'>TBD</span></td>
 </tr>
 </tbody></table><!-- END KNOWN_ISSUES_TABLE -->
 

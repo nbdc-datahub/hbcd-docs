@@ -1,3 +1,6 @@
+# sort by PR only
+# Sort within domain by Target PR then Table/Topic
+
 import html
 import os
 import markdown
@@ -21,17 +24,6 @@ def map_type(value):
     elif value == "pending":
         return "Pending Update"
     return None
-
-def target_sort_key(br):
-    """Sort Target (BR) values numerically ascending, with TBD sorted last."""
-    br = str(br)
-    if br.upper() == "TBD":
-        return (1, 0, 0.0)
-    numeric_part = br[1:] if br.upper().startswith("R") else br
-    try:
-        return (0, 0, float(numeric_part))
-    except ValueError:
-        return (0, 1, numeric_part)
 
 def insert_into_markdown(md_path, combined_html):
     START_MARKER = "<!-- BEGIN KNOWN_ISSUES_TABLE -->"
@@ -68,12 +60,12 @@ def build_table(domain, rows):
 <tbody>
 """)
 
-    for table, summary_html, br in rows:
+    for table, summary_html, pr in rows:
         table_parts.append("<tr>")
         table_parts.append(f"<td>{html.escape(str(table))}</td>")
         table_parts.append(f"<td>{summary_html}</td>")
         table_parts.append(
-            f"<td><span class='pill'>{html.escape(str(br))}</span></td>"
+            f"<td><span class='pill'>{html.escape(str(pr))}</span></td>"
         )
         table_parts.append("</tr>")
     table_parts.append("</tbody></table>")
@@ -82,7 +74,7 @@ def build_table(domain, rows):
 
 # WORK
 df = pd.read_csv(f"https://docs.google.com/spreadsheets/d/{sheet_id}/gviz/tq?tqx=out:csv&sheet={sheet_gid}&headers=1", dtype=str) 
-df = df.fillna('')
+df = df.fillna('TBD')
 df = df.apply(lambda col: col.str.strip() if col.dtype == "object" else col)
 
 # CLEANUP - varies by release
@@ -101,7 +93,7 @@ for _, row in df.iterrows():
     issue_type = row["MappedType"]
     table = row["Table/Topic"]
     summary_md = row["Text"]
-    br = row["PR"]
+    pr = row["PR"]
 
     # Convert Markdown → HTML & strip outer <p>
     summary_html = markdown.markdown(
@@ -111,7 +103,7 @@ for _, row in df.iterrows():
     summary_html = re.sub(r'^<p>(.*)</p>$', r'\1', summary_html, flags=re.DOTALL)
 
     grouped_by_domain.setdefault(domain, []).append(
-        (table, summary_html, br)
+        (table, summary_html, pr)
     )
 
 # Generate known issues and pending tables for internal page
@@ -127,8 +119,6 @@ def build_combined_tables():
 
     for domain in sorted(grouped_by_domain.keys()):
         rows = grouped_by_domain[domain]
-        # Sort within domain by Target (PR), then type, then Table/Topic
-        rows = sorted(rows, key=lambda x: (target_sort_key(x[2]), x[0]))
         tables.append(build_table(domain, rows))
 
     return "\n\n".join(tables)
