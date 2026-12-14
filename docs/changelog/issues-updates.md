@@ -157,11 +157,6 @@ The tables below summarize known issues affecting the current data release and p
 
 <tr>
 <td>Instruction</td>
-<td>Instruction text in each form's metadata is automatically extracted from the most recent <code>instruction</code> field in the REDCap Data Dictionary (based on field order). Because this process is automated, it may produce the following issues: (1) If an instruction spans multiple fields, only the last portion will be captured and/or (2) Some fields may display text intended for a previous section. Until this is corrected, please refer to original forms for accurate instruction text.</td>
-<td><span class='pill'>TBD</span></td>
-</tr>
-<tr>
-<td>Instruction</td>
 <td>The 'instruction' data dictionary element is currently blank.</td>
 <td><span class='pill'>TBD</span></td>
 </tr>
@@ -295,11 +290,6 @@ The tables below summarize known issues affecting the current data release and p
 <tr>
 <td>Healthv2 Preg</td>
 <td>Note that items about aspirin use (<code>pex_bm_healthv2_preg__exp__pnv_{011|012}</code>) are largely blank.</td>
-<td><span class='pill'>TBD</span></td>
-</tr>
-<tr>
-<td>TLFB</td>
-<td>Select participants (N=8) were recruited postnatally, but not administered the V1 portion of the TLFB. When this was recognized, the participants were administered the TLFB at the next in-person visit, resulting in a longer recall period than specified in the protocol.</td>
 <td><span class='pill'>TBD</span></td>
 </tr>
 </tbody></table><!-- END KNOWN_ISSUES_TABLE -->

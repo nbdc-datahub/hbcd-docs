@@ -79,6 +79,7 @@ df = df.apply(lambda col: col.str.strip() if col.dtype == "object" else col)
 
 # CLEANUP - varies by release
 df = df[df['PR'] != '3'] 
+df = df[df['Status on RTDs'] != 'Stuck/Excluded'] 
 
 # Type mapping and sort by (1) domain, (2) table/topic
 df["MappedType"] = df["Type"].apply(map_type)
