@@ -79,14 +79,6 @@
 
 # Release Notes & History
 
-<div class="admin-note" markdown="1">
-LUCI NOTES: 
-
-- 3.0 release notes are under construction - please contact Luci directly to request updates
-- update Release Date
-</div>
-
-
 ## Release 3.0
 
 <div class="release-banner">
@@ -251,10 +243,6 @@ In addition to the inclusion of more participant data, Release 3.0 also includes
 </table>
 
 ### 3.0 Resolved Known Issues & Updates
-
-<p style="font-size: 1.1em; color: #555; text-align: center;">
-<i class="fas fa-bug" style="color: #f97316; font-size: 1em;"></i> = Resolved Known Issue &nbsp;&nbsp;&nbsp;
-<i class="fa-solid fa-rotate" style="color: #199bd6; font-size: 1em;"></i> = Completed Pending Update</p>
 
 ##### All Data / General
 

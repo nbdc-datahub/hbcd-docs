@@ -160,6 +160,16 @@ The tables below summarize known issues affecting the current data release and p
 <td>The 'instruction' data dictionary element is currently blank.</td>
 <td><span class='pill'>TBD</span></td>
 </tr>
+<tr>
+<td>Sequence Field</td>
+<td>The currently included Sequence field is blank across all instruments and will be removed.</td>
+<td><span class='pill'>4</span></td>
+</tr>
+<tr>
+<td>Sibling cohort</td>
+<td>Family-level (i.e., non-child-specific) instrument fields are currently populated only for the Main Child, not sibling records (e.g., HBCD Multiple Birth – Sibling). Until resolved, users should obtain family-level values for sibling participants from the corresponding Main Child record. See the participant ID mapping in the <a href="https://hbcd-docs-private.lassoinformatics.com/#download">HBCD Private Release Notes</a>.</td>
+<td><span class='pill'>TBD</span></td>
+</tr>
 </tbody></table>
 
 
@@ -171,6 +181,16 @@ The tables below summarize known issues affecting the current data release and p
 </thead>
 <tbody>
 
+<tr>
+<td>ECHO</td>
+<td>Addition of the Early Child Care and Education</td>
+<td><span class='pill'>TBD</span></td>
+</tr>
+<tr>
+<td>MAPS-EASI</td>
+<td>Addition of "impaired irritability" indicator/scoring.</td>
+<td><span class='pill'>TBD</span></td>
+</tr>
 <tr>
 <td>MAPS-TL (Tod)</td>
 <td>The data dictionary description for <code>mh_cg_mapstl__tod_036</code> is currently a duplicate of <code>037</code> and should instead read: "Have a “short fuse” (become angry quickly)”.</td>
@@ -225,9 +245,34 @@ The tables below summarize known issues affecting the current data release and p
 <tbody>
 
 <tr>
+<td>BME-X</td>
+<td>Provide BME-X outputs for all available T1w/T2w images regardless of raw data QC (release currently only includes outputs for passing scans).</td>
+<td><span class='pill'>3.1</span></td>
+</tr>
+<tr>
+<td>Cook&#x27;s Distance</td>
+<td>Addition Cook's distance values computed for fMRI.</td>
+<td><span class='pill'>TBD</span></td>
+</tr>
+<tr>
+<td>Raw QC Metrics</td>
+<td>Raw MR data QC metrics provided in the raw BIDS SCANS TSV files will be combined into a single table across participants/sessions.</td>
+<td><span class='pill'>3.1</span></td>
+</tr>
+<tr>
+<td>ReproTM</td>
+<td>Addition of individual functional network maps generated with template matching via ReproTM pipeline.</td>
+<td><span class='pill'>3.1</span></td>
+</tr>
+<tr>
 <td>Run ID</td>
 <td>The <code>run-{X}</code> field may not reflect chronological acquisition order. While this affects both <strong>raw BIDS and derivatives</strong>, data remain internally consistent (i.e. run IDs match between raw and processed datasets).</td>
 <td><span class='pill'>TBD</span></td>
+</tr>
+<tr>
+<td>T1w/T2w</td>
+<td>Provide information on whether a T1w, T2w, or both T1w and T2w were used for MRI processing in tabulated form.</td>
+<td><span class='pill'>3.1</span></td>
 </tr>
 <tr>
 <td>dMRI metadata</td>
@@ -251,9 +296,35 @@ The tables below summarize known issues affecting the current data release and p
 <td><span class='pill'>3.1</span></td>
 </tr>
 <tr>
+<td>Deferred Imitation</td>
+<td>Fields <code>fev2_007</code> and <code>sev_007</code> were added on October 23, 2025, after data collection had begun. As a result, unchecked checkboxes were not captured in the data. The Shadow Matrix will be updated to include the note "Field not available at time of administration" when the form is marked "Complete/All," was administered before October 23, 2025, and the field is blank.</td>
+<td><span class='pill'>3.1</span></td>
+</tr>
+<tr>
 <td>MLDS</td>
 <td>Total non-parental hours/week (<code>ncl_ch_mlds_arr_hr_wk</code>) includes implausible values due to data entry errors. Exclude values &gt;168 hours from analysis.</td>
 <td><span class='pill'>TBD</span></td>
+</tr>
+<tr>
+<td>VABS</td>
+<td>Include item-level data/scores.</td>
+<td><span class='pill'>3.1</span></td>
+</tr>
+</tbody></table>
+
+
+### Novel Tech &amp; Wearable Sensors
+
+<table class="compact-table-no-vertical-lines">
+<thead>
+<tr><th>Table/Topic</th><th>Summary</th><th>Target</th></tr>
+</thead>
+<tbody>
+
+<tr>
+<td>GABI</td>
+<td>Change <code>nt_pa_gabi_rcpt</code> to <code>nt_ch_gabi_rcpt</code> to accurately label source/respondent.</td>
+<td><span class='pill'>3.1</span></td>
 </tr>
 </tbody></table>
 
@@ -268,8 +339,23 @@ The tables below summarize known issues affecting the current data release and p
 
 <tr>
 <td>Anthropometrics</td>
+<td>Add sex-specific birth weight to <code>ph_ch_anthro</code> (see <a href="https://docs.hbcdstudy.org/latest/instruments/physhealth/growth/#warning">Sex-Specific Birthweight for GA</a>).</td>
+<td><span class='pill'>3.1</span></td>
+</tr>
+<tr>
+<td>Anthropometrics</td>
 <td>Adjusted age contains N=303 "unknown missing" values that are also missing 'Date of Administration'.</td>
 <td><span class='pill'>3.1</span></td>
+</tr>
+<tr>
+<td>BISQ-SF</td>
+<td>Add Infant Sleep (IS) sub-scale score to <code>ph_cg_bisq</code>.</td>
+<td><span class='pill'>TBD</span></td>
+</tr>
+<tr>
+<td>Vision Screener</td>
+<td>Add more fields to <code>ph_ch_vs</code> (current release only includes completion status and overall screening results).</td>
+<td><span class='pill'>TBD</span></td>
 </tr>
 </tbody></table>
 
@@ -283,6 +369,11 @@ The tables below summarize known issues affecting the current data release and p
 <tbody>
 
 <tr>
+<td>ASSIST V1</td>
+<td>Change data type for fields <code>pre_during__use__amount_{002 - 009}</code> from categorical to numeric.</td>
+<td><span class='pill'>3.1</span></td>
+</tr>
+<tr>
 <td>Healthv2 Preg</td>
 <td>The field for the date when PNV was stopped (<code>pex_bm_healthv2_preg__exp__pnv_007__01</code>) is blank, despite participants having reported stopping.</td>
 <td><span class='pill'>TBD</span></td>
@@ -291,6 +382,16 @@ The tables below summarize known issues affecting the current data release and p
 <td>Healthv2 Preg</td>
 <td>Note that items about aspirin use (<code>pex_bm_healthv2_preg__exp__pnv_{011|012}</code>) are largely blank.</td>
 <td><span class='pill'>TBD</span></td>
+</tr>
+<tr>
+<td>LMP Calculation</td>
+<td>Review calculation of LMP and pregnancy recognition: using gestational weeks results in values that are too early.</td>
+<td><span class='pill'>3.1</span></td>
+</tr>
+<tr>
+<td>PEX Health</td>
+<td>ICD codes for the <code>pex_bm_health*</code> tables are inconsistently provided, sometimes missing corresponding names/labels. For example, medication names are present for the <em>Health V1- Medications</em>, while the <em>Health V2- Pregnancy</em> instrument only has medication codes without corresponding labels. Until resolved, users can use external packages to merge ICD labels if needed: <a href="https://www.stata.com/features/overview/icd/">Stata</a>, <a href="https://hcup-us.ahrq.gov/toolssoftware/ccsr/dxccsr.jsp">SAS</a>, <a href="https://www.rdocumentation.org/packages/icd/versions/3.3">R</a></td>
+<td><span class='pill'>3.1</span></td>
 </tr>
 </tbody></table><!-- END KNOWN_ISSUES_TABLE -->
 

@@ -1,30 +1,19 @@
-# sort by PR only
-# Sort within domain by Target PR then Table/Topic
-
 import html
 import os
 import markdown
 import pandas as pd
 import re
-import numpy as np
 
-# NEW VERSION OF parse-by-domains.py that parses text documenting issues from a separate google sheet and matches issue based on ID#
-os.chdir(os.path.dirname(os.path.abspath(__file__)))   
+os.chdir(os.path.dirname(os.path.abspath(__file__)))  
+
+# HARDCODED
+release="3"
 
 sheet_id = "1P6QFJaZjb-F5roWkzQXkoGFW1E95t9rge6RfNmmKozc"
 sheet_gid = "0"
 ISSUES_MD = "../docs/changelog/issues-updates.md"
 
 # FUNCTIONS
-
-# map_type is different for public docs, doesn't include issues/updates that only exist internally 
-def map_type(value):
-    if value == "known_issue":
-        return "Issue"
-    elif value == "pending":
-        return "Pending Update"
-    return None
-
 def insert_into_markdown(md_path, combined_html):
     START_MARKER = "<!-- BEGIN KNOWN_ISSUES_TABLE -->"
     END_MARKER = "<!-- END KNOWN_ISSUES_TABLE -->"
@@ -74,16 +63,15 @@ def build_table(domain, rows):
 
 # WORK
 df = pd.read_csv(f"https://docs.google.com/spreadsheets/d/{sheet_id}/gviz/tq?tqx=out:csv&sheet={sheet_gid}&headers=1", dtype=str) 
-df = df.fillna('TBD')
+df['PR'] = df['PR'].fillna('TBD')
 df = df.apply(lambda col: col.str.strip() if col.dtype == "object" else col)
 
-# CLEANUP - varies by release
-df = df[df['PR'] != '3'] 
+# CLEANUP - varies by release, for public documentation, also remove internal issues 
+df = df[df['PR'] != release] 
 df = df[df['Status on RTDs'] != 'Stuck/Excluded'] 
+df = df[~df['Type'].str.contains('internal', na=False)]
 
-# Type mapping and sort by (1) domain, (2) table/topic
-df["MappedType"] = df["Type"].apply(map_type)
-df = df[df["MappedType"].notna()]
+# Sort by (1) domain, (2) table/topic
 df = df.sort_values(by=['Domain', 'Table/Topic'])
 
 # Build grouped structure (by domain only)
@@ -91,7 +79,6 @@ grouped_by_domain = {}
 
 for _, row in df.iterrows():
     domain = row["Domain"]
-    issue_type = row["MappedType"]
     table = row["Table/Topic"]
     summary_md = row["Text"]
     pr = row["PR"]
@@ -106,14 +93,6 @@ for _, row in df.iterrows():
     grouped_by_domain.setdefault(domain, []).append(
         (table, summary_html, pr)
     )
-
-# Generate known issues and pending tables for internal page
-table_configs = [
-    ("Issue",
-     '<i class="fas fa-bug icon-bug"></i> Known Issues'),
-    ("Pending Update",
-     '<i class="fa-solid fa-rotate icon-rotate"></i> Pending Updates'),
-]
 
 def build_combined_tables():
     tables = []
