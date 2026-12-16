@@ -71,8 +71,8 @@ df = df[df['PR'] != release]
 df = df[df['Status on RTDs'] != 'Stuck/Excluded'] 
 df = df[~df['Type'].str.contains('internal', na=False)]
 
-# Sort by (1) domain, (2) table/topic
-df = df.sort_values(by=['Domain', 'Table/Topic'])
+# Sort by (1) target, (2) table/topic
+df = df.sort_values(by=['PR', 'Table/Topic'])
 
 # Build grouped structure (by domain only)
 grouped_by_domain = {}

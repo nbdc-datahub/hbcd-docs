@@ -156,14 +156,14 @@ The tables below summarize known issues affecting the current data release and p
 <tbody>
 
 <tr>
-<td>Instruction</td>
-<td>The 'instruction' data dictionary element is currently blank.</td>
-<td><span class='pill'>TBD</span></td>
-</tr>
-<tr>
 <td>Sequence Field</td>
 <td>The currently included Sequence field is blank across all instruments and will be removed.</td>
 <td><span class='pill'>4</span></td>
+</tr>
+<tr>
+<td>Instruction</td>
+<td>The 'instruction' data dictionary element is currently blank.</td>
+<td><span class='pill'>TBD</span></td>
 </tr>
 <tr>
 <td>Sibling cohort</td>
@@ -224,14 +224,14 @@ The tables below summarize known issues affecting the current data release and p
 <tbody>
 
 <tr>
-<td>TLFB</td>
-<td>PNR data were incorrectly reported using TLFB versions 1/2 and will be updated to <a href="https://docs.hbcdstudy.org/latest/instruments/pregexp/su/tlfb/#v3">version 3 specific to PNR</a></td>
-<td><span class='pill'>TBD</span></td>
-</tr>
-<tr>
 <td>Visit Info</td>
 <td>Harmonize participant status and withdrawal fields</td>
 <td><span class='pill'>3.1</span></td>
+</tr>
+<tr>
+<td>TLFB</td>
+<td>PNR data were incorrectly reported using TLFB versions 1/2 and will be updated to <a href="https://docs.hbcdstudy.org/latest/instruments/pregexp/su/tlfb/#v3">version 3 specific to PNR</a></td>
+<td><span class='pill'>TBD</span></td>
 </tr>
 </tbody></table>
 
@@ -250,11 +250,6 @@ The tables below summarize known issues affecting the current data release and p
 <td><span class='pill'>3.1</span></td>
 </tr>
 <tr>
-<td>Cook&#x27;s Distance</td>
-<td>Addition Cook's distance values computed for fMRI.</td>
-<td><span class='pill'>TBD</span></td>
-</tr>
-<tr>
 <td>Excluded data</td>
 <td>A subset of MRI data was excluded from release 3.0 due to source data errors, including: 84 sessions associated with visits that were never marked <code>LaunchPad Complete</code>; 7 sessions with MRI scan session forms marked complete with no data entered; and 3 functional runs from a single participant’s V06 visit that were mislabeled.</td>
 <td><span class='pill'>3.1</span></td>
@@ -270,14 +265,19 @@ The tables below summarize known issues affecting the current data release and p
 <td><span class='pill'>3.1</span></td>
 </tr>
 <tr>
-<td>Run ID</td>
-<td>The <code>run-{X}</code> field may not reflect chronological acquisition order. While this affects both <strong>raw BIDS and derivatives</strong>, data remain internally consistent (i.e. run IDs match between raw and processed datasets).</td>
-<td><span class='pill'>TBD</span></td>
-</tr>
-<tr>
 <td>T1w/T2w</td>
 <td>Provide information on whether a T1w, T2w, or both T1w and T2w were used for MRI processing in tabulated form.</td>
 <td><span class='pill'>3.1</span></td>
+</tr>
+<tr>
+<td>Cook&#x27;s Distance</td>
+<td>Addition Cook's distance values computed for fMRI.</td>
+<td><span class='pill'>TBD</span></td>
+</tr>
+<tr>
+<td>Run ID</td>
+<td>The <code>run-{X}</code> field may not reflect chronological acquisition order. While this affects both <strong>raw BIDS and derivatives</strong>, data remain internally consistent (i.e. run IDs match between raw and processed datasets).</td>
+<td><span class='pill'>TBD</span></td>
 </tr>
 <tr>
 <td>dMRI metadata</td>
@@ -301,14 +301,14 @@ The tables below summarize known issues affecting the current data release and p
 <td><span class='pill'>3.1</span></td>
 </tr>
 <tr>
-<td>MLDS</td>
-<td>Total non-parental hours/week (<code>ncl_ch_mlds_arr_hr_wk</code>) includes implausible values due to data entry errors. Exclude values &gt;168 hours from analysis.</td>
-<td><span class='pill'>TBD</span></td>
-</tr>
-<tr>
 <td>VABS</td>
 <td>Include item-level data/scores.</td>
 <td><span class='pill'>3.1</span></td>
+</tr>
+<tr>
+<td>MLDS</td>
+<td>Total non-parental hours/week (<code>ncl_ch_mlds_arr_hr_wk</code>) includes implausible values due to data entry errors. Exclude values &gt;168 hours from analysis.</td>
+<td><span class='pill'>TBD</span></td>
 </tr>
 </tbody></table>
 
@@ -374,16 +374,6 @@ The tables below summarize known issues affecting the current data release and p
 <td><span class='pill'>3.1</span></td>
 </tr>
 <tr>
-<td>Healthv2 Preg</td>
-<td>The field for the date when PNV was stopped (<code>pex_bm_healthv2_preg__exp__pnv_007__01</code>) is blank, despite participants having reported stopping.</td>
-<td><span class='pill'>TBD</span></td>
-</tr>
-<tr>
-<td>Healthv2 Preg</td>
-<td>Note that items about aspirin use (<code>pex_bm_healthv2_preg__exp__pnv_{011|012}</code>) are largely blank.</td>
-<td><span class='pill'>TBD</span></td>
-</tr>
-<tr>
 <td>LMP Calculation</td>
 <td>Review calculation of LMP and pregnancy recognition: using gestational weeks results in values that are too early.</td>
 <td><span class='pill'>3.1</span></td>
@@ -392,6 +382,16 @@ The tables below summarize known issues affecting the current data release and p
 <td>PEX Health</td>
 <td>ICD codes for the <code>pex_bm_health*</code> tables are inconsistently provided, sometimes missing corresponding names/labels. For example, medication names are present for the <em>Health V1- Medications</em>, while the <em>Health V2- Pregnancy</em> instrument only has medication codes without corresponding labels. Until resolved, users can use external packages to merge ICD labels if needed: <a href="https://www.stata.com/features/overview/icd/">Stata</a>, <a href="https://hcup-us.ahrq.gov/toolssoftware/ccsr/dxccsr.jsp">SAS</a>, <a href="https://www.rdocumentation.org/packages/icd/versions/3.3">R</a></td>
 <td><span class='pill'>3.1</span></td>
+</tr>
+<tr>
+<td>Healthv2 Preg</td>
+<td>The field for the date when PNV was stopped (<code>pex_bm_healthv2_preg__exp__pnv_007__01</code>) is blank, despite participants having reported stopping.</td>
+<td><span class='pill'>TBD</span></td>
+</tr>
+<tr>
+<td>Healthv2 Preg</td>
+<td>Note that items about aspirin use (<code>pex_bm_healthv2_preg__exp__pnv_{011|012}</code>) are largely blank.</td>
+<td><span class='pill'>TBD</span></td>
 </tr>
 </tbody></table><!-- END KNOWN_ISSUES_TABLE -->
 
