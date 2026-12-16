@@ -121,10 +121,6 @@ The tables below summarize known issues affecting the current data release and p
 </p>
 
 ---
-<!-- <p style="font-size: 1.2em; color: #555; text-align: center; line-height: 2;">
-<i class="fas fa-bug" style="color: #f97316; font-size: 1em;"></i> = Known Issue &nbsp;&nbsp;&nbsp;
-<i class="fa-solid fa-rotate" style="color: #199bd6; font-size: 1em;"></i> = Pending Update
-</p> -->
 
 <div class="archive-controls">
   <div class="archive-controls-row">
@@ -158,7 +154,7 @@ The tables below summarize known issues affecting the current data release and p
 <tr>
 <td>Sequence Field</td>
 <td>The currently included Sequence field is blank across all instruments and will be removed.</td>
-<td><span class='pill'>4</span></td>
+<td><span class='pill'>4.0</span></td>
 </tr>
 <tr>
 <td>Instruction</td>
@@ -408,19 +404,19 @@ document.addEventListener("DOMContentLoaded", function () {
 
   if (!searchInput) return;
 
-  // Each domain section is an <h3> heading immediately followed (in document
-  // order) by its known-issues table.
+  // Match each heading to its table, including tables inside theme wrappers.
+  const tableSelector = "table.compact-table-no-vertical-lines";
   const sections = Array.from(container.querySelectorAll("h3"))
     .map(heading => {
-      let table = heading.nextElementSibling;
-      while (table && table.tagName !== "TABLE") {
-        table = table.nextElementSibling;
-      }
+      const block = heading.nextElementSibling;
+      const table = block?.matches(tableSelector)
+        ? block
+        : block?.querySelector(tableSelector);
       const clone = heading.cloneNode(true);
       clone.querySelectorAll(".headerlink").forEach(link => link.remove());
       return { heading, table, domain: clone.textContent.trim() };
     })
-    .filter(section => section.table && section.table.classList.contains("compact-table-no-vertical-lines"));
+    .filter(section => section.table);
 
   sections.forEach(section => {
     domainSelect.add(new Option(section.domain, section.domain));
@@ -449,6 +445,19 @@ document.addEventListener("DOMContentLoaded", function () {
     return value.toLowerCase().replace(/\s+/g, " ").trim();
   }
 
+  function setSectionVisibility(section, show) {
+    // The theme can wrap the table after the filter initializes.
+    let tableBlock = section.table;
+    while (tableBlock.parentElement !== section.heading.parentElement) {
+      tableBlock = tableBlock.parentElement;
+    }
+
+    const display = show ? "" : "none";
+    section.heading.style.display = display;
+    section.table.style.display = display;
+    tableBlock.style.display = display;
+  }
+
   function applyFilters() {
     const search = normalize(searchInput.value);
     const domain = domainSelect.value;
@@ -459,8 +468,7 @@ document.addEventListener("DOMContentLoaded", function () {
 
     sections.forEach(section => {
       if (domain && section.domain !== domain) {
-        section.heading.style.display = "none";
-        section.table.style.display = "none";
+        setSectionVisibility(section, false);
         return;
       }
 
@@ -485,8 +493,7 @@ document.addEventListener("DOMContentLoaded", function () {
       });
 
       const showSection = visibleInSection > 0;
-      section.heading.style.display = showSection ? "" : "none";
-      section.table.style.display = showSection ? "" : "none";
+      setSectionVisibility(section, showSection);
 
       if (showSection) sectionsVisible++;
       totalVisible += visibleInSection;

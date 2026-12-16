@@ -50,6 +50,8 @@ def build_table(domain, rows):
 """)
 
     for table, summary_html, pr in rows:
+        if str(pr) == "4":
+            pr = "4.0"
         table_parts.append("<tr>")
         table_parts.append(f"<td>{html.escape(str(table))}</td>")
         table_parts.append(f"<td>{summary_html}</td>")

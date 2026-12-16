@@ -1156,6 +1156,15 @@ document.addEventListener("DOMContentLoaded", function () {
       totalVisible += visible;
     });
 
+    // Drop the heading's top margin on the first visible section so there is
+    // no extra gap beneath the filter box (e.g. when filtering by domain).
+    let firstVisible = true;
+    sections.forEach(section => {
+      const shown = section.heading.style.display !== "none";
+      section.heading.style.marginTop = shown && firstVisible ? "0" : "";
+      if (shown) firstVisible = false;
+    });
+
     status.textContent =
       `Showing ${totalVisible} instrument${totalVisible === 1 ? "" : "s"} across ${domainsVisible} domain${domainsVisible === 1 ? "" : "s"}.`;
     emptyMessage.style.display = totalVisible === 0 ? "block" : "none";
