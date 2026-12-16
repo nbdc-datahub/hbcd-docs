@@ -193,7 +193,7 @@ The tables below summarize known issues affecting the current data release and p
 </tr>
 <tr>
 <td>MAPS-TL (Tod)</td>
-<td>The data dictionary description for <code>mh_cg_mapstl__tod_036</code> is currently a duplicate of <code>037</code> and should instead read: "Have a “short fuse” (become angry quickly)”.</td>
+<td>Correction of <code>mh_cg_mapstl__tod_036</code> data dictionary description to: "Have a “short fuse” (become angry quickly)”.</td>
 <td><span class='pill'>TBD</span></td>
 </tr>
 </tbody></table>
@@ -236,7 +236,7 @@ The tables below summarize known issues affecting the current data release and p
 </tbody></table>
 
 
-### MRI
+### Imaging
 
 <table class="compact-table-no-vertical-lines">
 <thead>
@@ -253,6 +253,11 @@ The tables below summarize known issues affecting the current data release and p
 <td>Cook&#x27;s Distance</td>
 <td>Addition Cook's distance values computed for fMRI.</td>
 <td><span class='pill'>TBD</span></td>
+</tr>
+<tr>
+<td>Excluded data</td>
+<td>A subset of MRI data was excluded from release 3.0 due to source data errors, including: 84 sessions associated with visits that were never marked <code>LaunchPad Complete</code>; 7 sessions with MRI scan session forms marked complete with no data entered; and 3 functional runs from a single participant’s V06 visit that were mislabeled.</td>
+<td><span class='pill'>3.1</span></td>
 </tr>
 <tr>
 <td>Raw QC Metrics</td>
@@ -293,11 +298,6 @@ The tables below summarize known issues affecting the current data release and p
 <tr>
 <td>Bayley</td>
 <td>Remove invalid scores of <code>-9999</code>; until resolved, users should remove this participant data prior to analysis.</td>
-<td><span class='pill'>3.1</span></td>
-</tr>
-<tr>
-<td>Deferred Imitation</td>
-<td>Fields <code>fev2_007</code> and <code>sev_007</code> were added on October 23, 2025, after data collection had begun. As a result, unchecked checkboxes were not captured in the data. The Shadow Matrix will be updated to include the note "Field not available at time of administration" when the form is marked "Complete/All," was administered before October 23, 2025, and the field is blank.</td>
 <td><span class='pill'>3.1</span></td>
 </tr>
 <tr>
