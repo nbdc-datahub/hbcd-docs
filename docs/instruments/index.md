@@ -29,6 +29,25 @@
   white-space: nowrap;
 }
 
+/* Table sorting */
+.compact-table-no-vertical-lines .instr-sort-button {
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  text-align: inherit;
+  cursor: pointer;
+}
+.instr-sort-button:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 2px;
+}
+.instr-sort-arrow {
+  margin-inline-start: 0.3em;
+  color: #2563eb;
+}
+
 /* INSTRUMENTS FILTER */
 .archive-controls {
   margin: 1.5rem 0 1rem;
@@ -1017,10 +1036,12 @@ document.addEventListener("DOMContentLoaded", function () {
     return clone.textContent.replace(/ /g, " ").replace(/\s+/g, " ").trim();
   }
 
+  const tableSelector = "table.compact-table-no-vertical-lines";
+
   // Walk the page in document order, pairing each h3 domain heading with the
   // table that follows it.
   const flow = Array.from(
-    container.querySelectorAll("h3, table.compact-table-no-vertical-lines")
+    container.querySelectorAll(`h3, ${tableSelector}`)
   );
 
   const sections = [];
@@ -1071,8 +1092,7 @@ document.addEventListener("DOMContentLoaded", function () {
 
   // Group table rows so that rowspan blocks and "table-group-row" sub-headers
   // stay intact and are shown/hidden as a unit rather than row-by-row.
-  function buildRowGroups(table) {
-    const rows = Array.from(table.querySelectorAll("tbody > tr"));
+  function buildRowGroups(rows) {
     const groups = [];
     let i = 0;
     while (i < rows.length) {
@@ -1093,8 +1113,74 @@ document.addEventListener("DOMContentLoaded", function () {
     return groups;
   }
 
+  const sortCollator = new Intl.Collator(undefined, {
+    numeric: true,
+    sensitivity: "base",
+  });
+
+  function sortTableBody(body, column, direction) {
+    const groups = buildRowGroups(Array.from(body.rows));
+    let pending = [];
+
+    function appendSortedGroups() {
+      pending.sort((a, b) => {
+        if (!a.value || !b.value) return Number(!a.value) - Number(!b.value);
+        return direction * sortCollator.compare(a.value, b.value);
+      });
+      pending.forEach(({ rows }) => rows.forEach(row => body.append(row)));
+      pending = [];
+    }
+
+    groups.forEach(({ type, rows }) => {
+      if (type === "header") {
+        appendSortedGroups();
+        body.append(rows[0]);
+        return;
+      }
+
+      // The first row of a rowspan block has a cell for each column.
+      const value = rows[0].cells[column]?.textContent.trim().replace(/\s+/g, " ") || "";
+      pending.push({ rows, value });
+    });
+    appendSortedGroups();
+  }
+
+  function addTableSorting(table) {
+    const headers = Array.from(table.tHead.rows[0].cells);
+
+    headers.forEach((header, column) => {
+      const button = document.createElement("button");
+      button.type = "button";
+      button.className = "instr-sort-button";
+      button.textContent = header.textContent.trim();
+
+      const arrow = document.createElement("span");
+      arrow.className = "instr-sort-arrow";
+      arrow.setAttribute("aria-hidden", "true");
+      arrow.textContent = "↕";
+      button.append(arrow);
+      header.replaceChildren(button);
+
+      button.addEventListener("click", () => {
+        const ascending = header.getAttribute("aria-sort") !== "ascending";
+        headers.forEach(cell => {
+          cell.removeAttribute("aria-sort");
+          cell.querySelector(".instr-sort-arrow").textContent = "↕";
+        });
+        header.setAttribute("aria-sort", ascending ? "ascending" : "descending");
+        arrow.textContent = ascending ? "↑" : "↓";
+
+        for (const body of table.tBodies) {
+          sortTableBody(body, column, ascending ? 1 : -1);
+        }
+      });
+    });
+  }
+
+  container.querySelectorAll(tableSelector).forEach(addTableSorting);
+
   function filterTable(table, search) {
-    const groups = buildRowGroups(table);
+    const groups = buildRowGroups(Array.from(table.querySelectorAll("tbody > tr")));
     let visibleCount = 0;
     let pendingHeader = null;
     let headerHasVisible = false;
