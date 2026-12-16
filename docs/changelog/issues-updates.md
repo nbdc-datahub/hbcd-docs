@@ -429,7 +429,7 @@ document.addEventListener("DOMContentLoaded", function () {
   const targets = new Set();
   sections.forEach(section => {
     section.table.querySelectorAll("tbody tr").forEach(row => {
-      const value = row.cells[3]?.textContent.trim();
+      const value = row.cells[2]?.textContent.trim();
       if (value) targets.add(value);
     });
   });
@@ -467,9 +467,9 @@ document.addEventListener("DOMContentLoaded", function () {
       let visibleInSection = 0;
 
       section.table.querySelectorAll("tbody tr").forEach(row => {
-        const topicValue = row.cells[1]?.textContent.trim() || "";
-        const summaryValue = row.cells[2]?.textContent.trim() || "";
-        const targetValue = row.cells[3]?.textContent.trim() || "";
+        const topicValue = row.cells[0]?.textContent.trim() || "";
+        const summaryValue = row.cells[1]?.textContent.trim() || "";
+        const targetValue = row.cells[2]?.textContent.trim() || "";
 
         const matchesSearch =
           !search ||
