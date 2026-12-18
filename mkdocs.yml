@@ -18,6 +18,7 @@ extra_javascript:
   - js/extra.js
   - js/ga.js
   - js/gridsearch.js
+  - js/knownissues-filter.js
   - https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js
   - https://www.googletagmanager.com/gtag/js?id=G-BY0EH2K1YQ
 
@@ -48,6 +49,9 @@ nav:
     - Responsible Data Use: access/resp_data_use.md
     - Data Use Acknowledgment: access/dua.md
     - Tools: access/tools.md
+  - Release Notes: 
+    - Release Notes & History: changelog/release-notes.md
+    - Known Issues: changelog/issues-updates.md
   - Study Standards & Conventions:
     - Study Protocol: standards/protocol.md
     - Data Dictionary: standards/metadata.md
@@ -59,7 +63,7 @@ nav:
     - Tabulated Data: datacuration/phenotypes.md
     - File-Based Data: datacuration/file-based-data.md
   - Study Instruments:
-    - List of Instruments: instruments/index.md
+    - Search All: instruments/index.md
     - Age Variables: instruments/agevariables.md
     - Behavior, Biology, & Environment:
         - Administrative:
@@ -130,18 +134,16 @@ nav:
             - Vancouver Index: instruments/SED/vi.md
     - Brain Activity & Biosensors:
         - Electroencephalography:
-            - EEG Protocols: instruments/eeg/index.md
-            - Release Data: instruments/eeg/release-data.md
-            - Quality Control Procedures: instruments/eeg/qc.md
+            - EEG Protocols & Release Data: instruments/eeg/index.md
+            - Quality Control: instruments/eeg/qc.md
             - Tasks:
                 - Auditory Mismatch Negativity: instruments/eeg/tasks/mmn.md
                 - Faces: instruments/eeg/tasks/faces.md
                 - Visual Evoked Potential: instruments/eeg/tasks/vep.md
                 - Video Resting State: instruments/eeg/tasks/rs.md
         - Magnetic Resonance Imaging:
-            - MR Protocols: instruments/mri/index.md
-            - Release Data: instruments/mri/release-data.md
-            - Quality Control Procedures: instruments/mri/qc.md
+            - MR Protocols & Release Data: instruments/mri/index.md
+            - Quality Control: instruments/mri/qc.md
             - Pre-Scan Questionnaire & Forms: instruments/mri/mri-forms.md
             - Structural & Functional MRI:
                 - Structural MRI: instruments/mri/smri.md
@@ -153,9 +155,6 @@ nav:
         - Novel Tech & Wearable Sensors:
             - Infant Leg Motion Sensors: instruments/sensors/wearsensors.md
             - Infant Sensor Questionnaire: instruments/sensors/questionnaire.md
-  - Release Notes: 
-    - Release Notes & History: changelog/release-notes.md
-    - Known Issues & Pending Updates: changelog/issues-updates.md
   - Help & Support:
     - FAQs: help/faq.md
     - Report Issues: help/reportissue.md

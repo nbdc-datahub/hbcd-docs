@@ -22,6 +22,31 @@ Each table is available as:
 
 ### TSV/CSV vs. Parquet
 
+<div class="infobox" style="background-color: #fff8e1; border-left: 4px solid #ffa500;">
+  <i class="fas fa-exclamation-triangle" style="color: #ffa500;"></i>
+    &nbsp;<b>WARNING: Incorrect Data Types Inferred for CSV/TSV</b>
+<br>
+<br>
+<p>
+  CSV and TSV files do not contain an embedded data schema. Because column
+  metadata are provided separately, import tools in Python and R may infer
+  some column types incorrectly. For example:
+</p>
+<ul>
+  <li>
+    Categorical codes stored as strings, such as <code>"0"</code> and
+    <code>"1"</code> for “No” and “Yes,” may be imported as numbers.
+  </li>
+  <li>
+    Numeric columns may be imported as text when missing values are represented
+    as <code>n/a</code>, as required for TSV files by the BIDS specification.
+  </li>
+</ul>
+<p>
+  <b>It is therefore critical that you specify column types during import</b>, particularly data type (<code>type_data</code>), using the accompanying metadata. See <a href="../../access/tools/#nbdctools">NBDCtools</a> for available functions to automate this process (e.g. <a href="https://software.nbdc-datahub.org/NBDCtools/reference/read_dsv_formatted.html"><code>read_dsv_formatted()</code></a> for R users).
+</p>
+</div>
+
 One of the key difference between these file types is that TSV/CSV file types store metadata in accompanying `.json` files, whereas Parquet stores metadata directly in the file, reducing import errors and improving performance for large datasets. Review the table below to choose the optimal format for your needs:
 
 <table class="table-no-vertical-lines">
@@ -71,8 +96,6 @@ One of the key difference between these file types is that TSV/CSV file types st
     </tr>
   </tbody>
 </table>
-
-**NOTE:** Because TSV/CSV metadata are stored separately, analysis software may infer data types incorrectly. For example, categorical `0`/`1` values representing “Yes/No” may be interpreted as numeric. When using TSV/CSV files for analysis, be sure to define column types during import using the accompanying JSON metadata. We recommend using [NBDCtools](../access/tools.md#nbdctools) to automate these types of processes (e.g. [`read_dsv_formatted()`](https://software.nbdc-datahub.org/NBDCtools/reference/read_dsv_formatted.html)).
 
 <p>
 <div id="load-parquet" class="banner" onclick="toggleCollapse(this)">

@@ -7,15 +7,52 @@ import re
 
 os.chdir(os.path.dirname(os.path.abspath(__file__)))   
 
-XLSX= "latest.xlsx"
-HBCD_DOCS_MD = "../../docs/changelog/issues-updates.md"
+XLSX= "docs/data/latest.xlsx"
+HBCD_DOCS_MD = "docs/changelog/issues-updates.md"
 
 # FUNCTIONS
+def clean_raw_export(xlsx_path):
+    """
+    Load the raw Monday.com XLSX export and strip out the extra/odd rows it
+    contains: the leading title row, per-group label rows (e.g. "After 3.0
+    release (2027)"), repeated header rows (one per group), group
+    summary/footer rows ("undefined" placeholders), and blank separator rows.
+    Returns a DataFrame with the real header row as its columns.
+    """
+    raw = pd.read_excel(xlsx_path, header=None, dtype=str)
+
+    # Locate the real header row (first row starting with "Name", "PR")
+    header_mask = (raw[0] == "Name") & (raw[1] == "PR")
+    header_rows = raw.index[header_mask].tolist()
+    if not header_rows:
+        raise ValueError(f"Could not locate header row in {xlsx_path}")
+
+    header = raw.loc[header_rows[0]].tolist()
+    df = raw.iloc[header_rows[0] + 1:].copy()
+    df.columns = header
+
+    # Drop rows that are entirely blank (group separator rows)
+    df = df.dropna(how="all")
+
+    # Drop repeated header rows (one per Monday.com group)
+    df = df[~((df["Name"] == "Name") & (df["PR"] == "PR"))]
+
+    # Drop group summary/footer rows ("undefined" placeholders)
+    df = df[~df.apply(lambda row: (row == "undefined").any(), axis=1)]
+
+    # Drop group label rows (only "Name" populated, every other column blank)
+    other_cols = [c for c in df.columns if c != "Name"]
+    df = df[~df[other_cols].isna().all(axis=1)]
+
+    return df.reset_index(drop=True)
+
+
 def load_and_filter_xlsx(xlsx_path):
     """
-    Load XLSX file, rename columns, filter rows, fill missing values, and strip whitespace.
+    Load XLSX file, clean up extra/odd rows, rename columns, filter rows,
+    fill missing values, and strip whitespace.
     """
-    df = pd.read_excel(xlsx_path, dtype=str)
+    df = clean_raw_export(xlsx_path)
     df = df.rename(columns={
     "RTDs": "Type",
     "RTDs Text (markdown format)": "Text"})
@@ -38,6 +75,21 @@ def map_type(value):
     elif value == "pending":
         return "Pending Update"
     return None
+
+# Domain-specific notes inserted after the heading and before the table
+DOMAIN_NOTES = {
+    "Demographics": """
+<div id="infobox" class="infobox" markdown="1">
+
+<i class="fa-solid fa-rotate icon-rotate"></i> **Major update in Release 3.0: Demographics → Participant Derived**
+
+Through Release 2.1, the **Demographics** domain included two tables containing derived participant information, **[Visit Info](../instruments/demo/visitinfo.md)** (visit-specific information) and **[Basic Demographics](../instruments/demo/basicdemo.md)** (general participant information derived from SED Demographics and administrative records). For **Release 3.0**, the Demographics domain will be renamed **Participant Derived**, with information organized into static and dynamic tables:
+
+* **Static Participant Information**: information that remains constant across visits, such as sex assigned at birth and race/ethnicity
+* **Dynamic Participant Information**: information that may change over time and is therefore represented longitudinally
+</div>
+""",
+}
 
 
 def insert_into_markdown(md_path, combined_html):
@@ -62,25 +114,26 @@ def insert_into_markdown(md_path, combined_html):
         f.write(new_content)
     print("Known issues table successfully updated.")
 
-# Generate HTML tables 
+# Generate HTML tables
 def build_table(domain, rows):
     table_parts = []
+    domain_escaped = html.escape(domain)
 
-    table_parts.append(f"\n### {html.escape(domain)}")
+    table_parts.append(f'\n<div class="ki-domain-section" data-domain="{domain_escaped}" markdown="1">')
+    table_parts.append(f"\n### {domain_escaped}")
+
+    if domain in DOMAIN_NOTES:
+        table_parts.append(DOMAIN_NOTES[domain])
+
     table_parts.append("""
-<table class="compact-table-no-vertical-lines issues">
-<thead>
-<tr>
-<th></th><th>Table/Topic</th><th>Summary</th>
-<th style='text-align: center;'>
-  <i class="fa-solid fa-location-crosshairs" style="color: #489000; font-size: 1.2em;"></i>
-</th></tr>
-</thead>
+<table class="compact-table-no-vertical-lines">
+<thead><tr><th></th><th>Table/Topic</th><th>Summary</th><th>Target</th></tr></thead>
 <tbody>
 """)
 
     for issue_type, table, summary_html, pr in rows:
-        table_parts.append("<tr>")
+        row_type = "issue" if issue_type == "Issue" else "pending"
+        table_parts.append(f'<tr data-type="{row_type}">')
         if issue_type == "Issue":
             type_label = '<i class="fas fa-bug icon-bug"></i>'
         else:
@@ -100,6 +153,7 @@ def build_table(domain, rows):
             )
         table_parts.append("</tr>")
     table_parts.append("</tbody></table>")
+    table_parts.append("</div>")
 
     return "\n".join(table_parts)
 
@@ -108,8 +162,6 @@ df = load_and_filter_xlsx(XLSX)
 
 # Drop unecessary columns (for troubleshooting purposes)
 df = df.drop(['Name'], axis=1)
-df = df.drop(['Status'], axis=1)
-df = df.drop(['BR'], axis=1)
 
 # Replace empty PR cells with 'TBD'
 df['PR'] = df['PR'].replace('', 'TBD') 
@@ -158,8 +210,8 @@ def build_combined_tables():
 
     for domain in sorted(grouped_by_domain.keys()):
         rows = grouped_by_domain[domain]
-        # Sort within domain
-        rows = sorted(rows, key=lambda x: (x[0], x[1]))  # (type, table)
+        # Sort within domain: by type (Issue before Pending Update), then alphabetically by Table/Topic
+        rows = sorted(rows, key=lambda x: (x[0], x[1].lower()))  # (type, table)
         tables.append(build_table(domain, rows))
 
     return "\n\n".join(tables)
