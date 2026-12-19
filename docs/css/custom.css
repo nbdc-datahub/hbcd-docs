@@ -359,3 +359,15 @@ h6 {
     color: rgb(0, 207, 207);
     border-bottom: 1px dotted #0056b3;
 }
+/* Visually hidden text for screen readers */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
