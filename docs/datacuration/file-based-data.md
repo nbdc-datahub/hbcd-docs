@@ -58,18 +58,6 @@ The `derivatives/` folder contains derivatives, which are file outputs from <a h
 <pre class="folder-tree">
 hbcd/
 └── derivatives/
-    <span class="section"># Structural and/or Functional MRI</span>
-    ├── bibsnet/
-    ├── bme_x/
-    ├── freesurfer-0f306a2f/
-    ├── freesurfer-2afa9081/    
-    ├── mcribs-0f306a2f/
-    ├── mriqc/
-    ├── nibabies-0f306a2f/
-    ├── nibabies-2afa9081/
-    ├── xcp_d-0f306a2f+0ef9c88a/
-    ├── xcp_d-2afa9081+0ef9c88a/
-
     <span class="section"># Diffusion MRI</span>
     ├── qsiprep/
     ├── qsirecon/
@@ -82,13 +70,24 @@ hbcd/
     ├── qmri_postproc/
     ├── symri/
 
+    <span class="section"># Structural and/or Functional</span>
+    ├── bibsnet/
+    ├── bme_x/
+    ├── freesurfer-0f306a2f/
+    ├── freesurfer-2afa9081/    
+    ├── mcribs-0f306a2f/
+    ├── mriqc/
+    ├── nibabies-0f306a2f/
+    ├── nibabies-2afa9081/
+    ├── xcp_d-0f306a2f+0ef9c88a/
+    ├── xcp_d-2afa9081+0ef9c88a/
+
     <span class="section"># Other Modalities</span>
     ├── hbcd_motion/  <span class="hashtag"># Biosensor Recordings</span>
     ├── made/         <span class="hashtag"># EEG</span> 
     └── osprey/       <span class="hashtag"># MRS</span>
 </pre>
 <p></p>
-
 
 
 ## Concatenated Data

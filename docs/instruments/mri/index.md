@@ -1,9 +1,10 @@
+<!-- 3.0 NOTES: remove "(V06 data will be included in future releases)" -->
+
 # Imaging Release Data & Protocols
 
-HBCD includes magnetic resonance imaging (**MRI**) and spectroscopy (**MRS**) data acquired as part of a comprehensive pediatric neuroimaging protocol, meticulously designed to overcome technical challenges of imaging early in life. All modalities are acquired during visits V02, V03, V04, and V06. 
+HBCD includes magnetic resonance imaging (**MRI**) and spectroscopy (**MRS**) data acquired as part of a comprehensive pediatric neuroimaging protocol, meticulously designed to overcome technical challenges of imaging early in life. All modalities are acquired during visits V02, V03, V04, and V06 (V06 data will be included in future releases). 
 
-**HBCD Imaging protocols** and acquisition parameters are described in <a href="https://doi.org/10.1016/j.dcn.2024.101452">Dean et al. 2024</a>. See the external [HBCD Study MRI Protocols](https://hbcdsequences.readthedocs.io) documentation for full protocols, sequence installation, and operation instructions.
-
+**HBCD imaging protocols** and acquisition parameters are described in [Dean et al. 2024](https://doi.org/10.1016/j.dcn.2024.101452). The external [HBCD Study MRI Protocols](https://hbcdsequences.readthedocs.io) documentation provides full protocols, sequence installation, and operation instructions.
 
 **Click the links below to view high-level summaries for each modality:**
 
@@ -13,12 +14,20 @@ HBCD includes magnetic resonance imaging (**MRI**) and spectroscopy (**MRS**) da
 - [**dMRI** — Diffusion MRI](dmri.md)
 - [**MRS** — MR Spectroscopy](mrs.md)
 
+**Related pages:**
+
+- [**Quality Control**](qc.md) — HBCD MR quality control procedures
+- [**Processing & Derivatives**](sfmri-processing.md) — structural and functional processing workflow
+- [**Pre-Scan Questionnaire & Forms**](mri-forms.md)
+
 ## Release Data
 MRI and MRS release data includes:
 
 - **[Raw BIDS](#raw-mr-bids)**: Raw imaging/spectroscopy data in the standardized BIDS format
 - **[Derivatives](#derivatives)**: Processed, analysis-ready imaging/spectroscopy pipeline outputs
 - **[Tabular Imaging](../index.md#imaging-tabular-imaging)**: Questionnaires, technician forms from scan session, and tabulated pipeline derivatives
+
+---
 
 ## Raw BIDS
 
@@ -50,23 +59,60 @@ MRI and MRS release data includes:
   <tbody>
     <tr>
       <td><code>PhaseEncodingDirection</code></td>
-      <td style="text-align:center;"><i class="fa-solid fa-check" style="color:green;"></i></td>
-      <td style="text-align:center;"><i class="fa-solid fa-check" style="color:green;"></i></td>
-      <td style="text-align:center;"><i class="fa-solid fa-check" style="color:green;"></i></td>
-      <td></td> <td></td>
+      <td style="text-align:center;"><i class="fa-solid fa-check" style="color:green;" aria-hidden="true"></i><span class="sr-only">Yes</span></td>
+      <td style="text-align:center;"><i class="fa-solid fa-check" style="color:green;" aria-hidden="true"></i><span class="sr-only">Yes</span></td>
+      <td style="text-align:center;"><i class="fa-solid fa-check" style="color:green;" aria-hidden="true"></i><span class="sr-only">Yes</span></td>
+      <td style="text-align:center;">–</td>
+      <td style="text-align:center;">–</td>
     </tr>
     <tr>
       <td><code>TotalReadoutTime</code></td>
-      <td style="text-align:center;"><i class="fa-solid fa-check" style="color:green;"></i></td>
-      <td style="text-align:center;"><i class="fa-solid fa-check" style="color:green;"></i></td>
-      <td style="text-align:center;"><i class="fa-solid fa-check" style="color:green;"></i></td>
-      <td></td> <td></td>
+      <td style="text-align:center;"><i class="fa-solid fa-check" style="color:green;" aria-hidden="true"></i><span class="sr-only">Yes</span></td>
+      <td style="text-align:center;"><i class="fa-solid fa-check" style="color:green;" aria-hidden="true"></i><span class="sr-only">Yes</span></td>
+      <td style="text-align:center;"><i class="fa-solid fa-check" style="color:green;" aria-hidden="true"></i><span class="sr-only">Yes</span></td>
+      <td style="text-align:center;">–</td>
+      <td style="text-align:center;">–</td>
     </tr>
-    <tr><td><code>SliceTiming</code></td><td style="text-align:center;"><i class="fa-solid fa-check" style="color:green;"></i></td><td></td><td style="text-align:center;"><i class="fa-solid fa-check" style="color:green;"></i></td><td></td> <td></td></tr>
-    <tr><td><code>{Small|Large}Delta</code></td><td style="text-align:center;"><i class="fa-solid fa-check" style="color:green;"></i></td><td></td> <td></td><td></td><td></td></tr>
-    <tr><td><code>RepetitionTime</code></td> <td></td> <td></td> <td></td><td style="text-align:center;"><i class="fa-solid fa-check" style="color:green;"></i></td><td></td>    </tr>
-      <tr>      <td><code>T2Prep</code></td><td></td> <td></td> <td></td> <td></td> <td style="text-align:center;"><i class="fa-solid fa-check" style="color:green;"></i></td>
-    </tr>      <tr><td><code>InversionTime</code></td><td></td><td></td><td></td><td></td><td style="text-align:center;"><i class="fa-solid fa-check" style="color:green;"></i></td>    </tr>
+    <tr>
+      <td><code>SliceTiming</code></td>
+      <td style="text-align:center;"><i class="fa-solid fa-check" style="color:green;" aria-hidden="true"></i><span class="sr-only">Yes</span></td>
+      <td style="text-align:center;">–</td>
+      <td style="text-align:center;"><i class="fa-solid fa-check" style="color:green;" aria-hidden="true"></i><span class="sr-only">Yes</span></td>
+      <td style="text-align:center;">–</td>
+      <td style="text-align:center;">–</td>
+    </tr>
+    <tr>
+      <td><code>{Small|Large}Delta</code></td>
+      <td style="text-align:center;"><i class="fa-solid fa-check" style="color:green;" aria-hidden="true"></i><span class="sr-only">Yes</span></td>
+      <td style="text-align:center;">–</td>
+      <td style="text-align:center;">–</td>
+      <td style="text-align:center;">–</td>
+      <td style="text-align:center;">–</td>
+    </tr>
+    <tr>
+      <td><code>RepetitionTime</code></td>
+      <td style="text-align:center;">–</td>
+      <td style="text-align:center;">–</td>
+      <td style="text-align:center;">–</td>
+      <td style="text-align:center;"><i class="fa-solid fa-check" style="color:green;" aria-hidden="true"></i><span class="sr-only">Yes</span></td>
+      <td style="text-align:center;">–</td>
+    </tr>
+    <tr>
+      <td><code>T2Prep</code></td>
+      <td style="text-align:center;">–</td>
+      <td style="text-align:center;">–</td>
+      <td style="text-align:center;">–</td>
+      <td style="text-align:center;">–</td>
+      <td style="text-align:center;"><i class="fa-solid fa-check" style="color:green;" aria-hidden="true"></i><span class="sr-only">Yes</span></td>
+    </tr>
+    <tr>
+      <td><code>InversionTime</code></td>
+      <td style="text-align:center;">–</td>
+      <td style="text-align:center;">–</td>
+      <td style="text-align:center;">–</td>
+      <td style="text-align:center;">–</td>
+      <td style="text-align:center;"><i class="fa-solid fa-check" style="color:green;" aria-hidden="true"></i><span class="sr-only">Yes</span></td>
+    </tr>
   </tbody>
 </table>
 </div>
@@ -98,6 +144,7 @@ MRI and MRS release data includes:
 </tbody>
 </table>
 </div>
+
 <p></p>
 
 Each participant/session folder within `rawdata/` contains raw imaging data organized into modality-specific subfolders (`anat/`, `func/`, etc.), with filenames encoding acquisition details (task, direction, run, etc.).
@@ -128,38 +175,40 @@ hbcd/
             │   ├── *_dir-<span class="var">{AP|PA}</span>_run-{X}_dwi.bvec
             │   └── *_dir-<span class="var">{AP|PA}</span>_run-{X}_sbref.nii.gz
             │
-            └── mrs/ <span class="hashtag"># Acquired via shortTE and HERCULES</span>
+            └── mrs/ <span class="hashtag"># MRS raw data (acquired via shortTE and HERCULES)</span>
                 ├── *_acq-<span class="var">{shortTE|hercules}</span>_run-{X}_svs.nii.gz    <span class="hashtag"># Spectroscopy (SVS)</span>
                 └── *_acq-<span class="var">{shortTE|hercules}</span>_run-{X}_ref.nii.gz    <span class="hashtag"># Reference scans</span>
 </pre>
 
----
 
 ## Derivatives
 
-Processed pipeline outputs are organized under specific folders named by processing pipeline as follows. See modality-specific subpages for details.
+Processed pipeline outputs are organized under specific folders named by processing pipeline as follows. See modality-specific subpages for details. Hash suffixes in folder names (e.g., `0f306a2f`) distinguish separate processing runs of the same pipeline; where two exist, check the exclusion note below before choosing which data to use for analyses.
 
 <pre class="folder-tree">
 hbcd/
 └── derivatives/
     │ <span class="hashtag"># Structural & functional pipelines</span>
-    ├── mriqc/
-    ├── bme_x/
     ├── bibsnet/
-    ├── nibabies/
-    ├── freesurfer/
-    ├── mcribs/
-    ├── xcp_d/
+    ├── bme_x/
+    ├── freesurfer-0f306a2f/
+    ├── freesurfer-2afa9081/    
+    ├── mcribs-0f306a2f/
+    ├── mriqc/
+    ├── nibabies-0f306a2f/
+    ├── nibabies-2afa9081/
+    ├── xcp_d-0f306a2f+0ef9c88a/
+    ├── xcp_d-2afa9081+0ef9c88a/
     │   
     │ <span class="hashtag"># Quantitative MRI</span>
-    ├── symri/
     ├── qmri_postproc/
+    ├── symri/
     │
     │ <span class="hashtag"># Diffusion MRI</span>
     ├── qsiprep/
     ├── qsirecon/
-    ├── qsirecon-DSIStudio/
     ├── qsirecon-DIPYDKI/
+    ├── qsirecon-DSIStudio/
     ├── qsirecon-TORTOISE_model-MAPMRI/
     ├── qsirecon-TORTOISE_model-tensor/
     │
@@ -167,7 +216,192 @@ hbcd/
     └── osprey/
 </pre>
 
-<div id="deriv-exclusions" class="banner" onclick="toggleCollapse(this)">
+### Derivatives Available Per Visit
+
+Below are the number of participants available per visit/session, by pipeline.
+
+<table class="compact-table-no-vertical-lines" width="100%">
+<thead>
+<tr>
+  <th>Modality</th>
+  <th>Pipeline</th>
+  <th>Derivatives Folder</th>
+  <th>V02</th>
+  <th>V03</th>
+  <th>V04</th>
+  <th>Total</th>
+</tr>
+</thead>
+<tbody>
+
+<!-- Structural MRI -->
+<tr>
+  <td rowspan="5"><strong>Structural MRI</strong></td>
+  <td>BIBSNet</td>
+  <td><code>bibsnet</code></td>
+  <td>1902</td>
+  <td>889</td>
+  <td>382</td>
+  <td>3173</td>
+</tr>
+<tr>
+  <td>BME-X</td>
+  <td><code>bme_x</code></td>
+  <td>1987</td>
+  <td>884</td>
+  <td>374</td>
+  <td>3245</td>
+</tr>
+<tr>
+  <td rowspan="2">FreeSurfer</td>
+  <td><code>freesurfer-0f306a2f</code></td>
+  <td>1576</td>
+  <td>NA</td>
+  <td>NA</td>
+  <td>1576</td>
+</tr>
+<tr>
+  <td><code>freesurfer-2afa9081</code></td>
+  <td>598</td>
+  <td>366</td>
+  <td>138</td>
+  <td>1102</td>
+</tr>
+<tr>
+  <td>M-CRIB-S</td>
+  <td><code>mcribs-0f306a2f</code></td>
+  <td>1576</td>
+  <td>NA</td>
+  <td>NA</td>
+  <td>1576</td>
+</tr>
+
+<!-- Quantitative MRI -->
+<tr>
+  <td rowspan="2"><strong>Quantitative MRI</strong></td>
+  <td>qMRI-PostProc</td>
+  <td><code>qmri_postproc</code></td>
+  <td>948</td>
+  <td>422</td>
+  <td>948</td>
+  <td>2318</td>
+</tr>
+<tr>
+  <td>SyMRI</td>
+  <td><code>symri</code></td>
+  <td>1030</td>
+  <td>432</td>
+  <td>135</td>
+  <td>1597</td>
+</tr>
+
+<!-- Structural & Functional MRI -->
+<tr>
+  <td rowspan="3"><strong>Structural &amp; Functional MRI</strong></td>
+  <td>MRIQC</td>
+  <td><code>mriqc</code></td>
+  <td>2036</td>
+  <td>909</td>
+  <td>387</td>
+  <td>3332</td>
+</tr>
+<tr>
+  <td rowspan="2">Infant fMRIPrep</td>
+  <td><code>nibabies-0f306a2f</code></td>
+  <td>1483</td>
+  <td>NA</td>
+  <td>NA</td>
+  <td>1483</td>
+</tr>
+<tr>
+  <td><code>nibabies-2afa9081</code></td>
+  <td>454</td>
+  <td>359</td>
+  <td>134</td>
+  <td>947</td>
+</tr>
+
+<!-- Functional MRI -->
+<tr>
+  <td rowspan="2"><strong>Functional MRI</strong></td>
+  <td rowspan="2">XCP-D</td>
+  <td><code>xcp_d-0f306a2f+0ef9c88a</code></td>
+  <td>1442</td>
+  <td>NA</td>
+  <td>NA</td>
+  <td>1442</td>
+</tr>
+<tr>
+  <td><code>xcp_d-2afa9081+0ef9c88a</code></td>
+  <td>442</td>
+  <td>355</td>
+  <td>124</td>
+  <td>921</td>
+</tr>
+
+<!-- Diffusion MRI -->
+<tr>
+  <td rowspan="6"><strong>Diffusion MRI</strong></td>
+  <td>QSIPrep</td>
+  <td><code>qsiprep</code></td>
+  <td>1595</td>
+  <td>729</td>
+  <td>140</td>
+  <td>2464</td>
+</tr>
+<tr>
+  <td rowspan="5">QSIRecon</td>
+  <td><code>qsirecon</code></td>
+  <td>1595</td>
+  <td>729</td>
+  <td>139</td>
+  <td>2463</td>
+</tr>
+<tr>
+  <td><code>qsirecon-DIPYDKI</code></td>
+  <td>1595</td>
+  <td>729</td>
+  <td>139</td>
+  <td>2463</td>
+</tr>
+<tr>
+  <td><code>qsirecon-DSIStudio</code></td>
+  <td>1595</td>
+  <td>729</td>
+  <td>139</td>
+  <td>2463</td>
+</tr>
+<tr>
+  <td><code>qsirecon-TORTOISE_model-MAPMRI</code></td>
+  <td>1595</td>
+  <td>729</td>
+  <td>139</td>
+  <td>2463</td>
+</tr>
+<tr>
+  <td><code>qsirecon-TORTOISE_model-tensor</code></td>
+  <td>1595</td>
+  <td>728</td>
+  <td>139</td>
+  <td>2462</td>
+</tr>
+
+<!-- Magnetic Resonance Spectroscopy -->
+<tr>
+  <td><strong>MRS</strong></td>
+  <td>Osprey</td>
+  <td><code>osprey</code></td>
+  <td>926</td>
+  <td>405</td>
+  <td>118</td>
+  <td>1449</td>
+</tr>
+</tbody>
+</table>
+
+### Processed Data Exclusion/Removal
+
+<!-- <div id="deriv-exclusions" class="banner" onclick="toggleCollapse(this)">
   <span class="emoji"><i class="fa-solid fa-circle-info"></i></span>
   <span class="text-with-link">
   <span class="text">Processed Data Exclusion/Removal</span>
@@ -177,12 +411,12 @@ hbcd/
   </span>
   <span class="arrow">▸</span>
 </div>
-<div class="collapsible-content">
+<div class="collapsible-content"> -->
 <p>
-Structural and functional MRI derivatives with an average BrainSwipes QC score < 0.5 were flagged for expert manual review. Session data with confirmed severe structural issues were excluded from the release, including structural/functional pipelines outlined <a href="../sfmri-processing/#multistep-processing-workflow">here</a>, Osprey (MRS), and qMRI-PostProc. Sessions flagged for functional issues ONLY (at least one severely failing BOLD run) were only removed from Infant fMRIPrep and XCP-D derivatives. </p>
-<p><b>Note that V02 sessions processed using Infant FreeSurfer (<code>hash-2afa9081</code>) for surface reconstruction should not be used for analysis - <a href="../fmri/#data-warning">see Data Warning</a>.</b></p>
+Structural and functional MRI derivatives with an average BrainSwipes QC score < 0.5 were flagged for expert manual review. Session data with confirmed severe structural issues were excluded from the release, including structural/functional pipelines outlined <a href="sfmri-processing/#multistep-processing-workflow">here</a>, Osprey (MRS), and qMRI-PostProc. Sessions flagged for functional issues ONLY (at least one severely failing BOLD run) were only removed from Infant fMRIPrep and XCP-D derivatives. </p>
+<p><b>Note that V02 sessions processed using Infant FreeSurfer (<code>hash-2afa9081</code>) for surface reconstruction should not be used for analysis - <a href="fmri/#data-warning">see Data Warning</a>.</b></p>
 <p>
-The table below reports the percentage of session folders removed due to QC failures for each visit.
+The table below reports the percentage of session folders removed due to QC failures for each visit. Total is the sum of the structural and functional exclusions.
 </p>
 <table class="table-no-vertical-lines">
 <tfoot><tr><td colspan="5"><b>*</b> Structural QC passed; one or more BOLD runs failed QC</td></tr></tfoot>
@@ -192,4 +426,4 @@ The table below reports the percentage of session folders removed due to QC fail
 <tbody>
 <tr><td>V02</td><td>M-CRIB-S</td><td>3%</td><td>16%</td><td>19%</td></tr><tr><td>V02</td><td>Infant FreeSurfer</td><td>19%</td><td>30%</td><td>49%</td></tr><tr><td>V03</td><td>Infant FreeSurfer</td><td>3%</td><td>3%</td><td>6%</td></tr><tr><td>V04</td><td>Infant FreeSurfer</td><td>0%</td><td>3%</td><td>3%</td></tr>
 </tbody></table>
-</div>
+<!-- </div> -->
