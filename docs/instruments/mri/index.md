@@ -1,7 +1,9 @@
-# MR Protocols & Release Data
+# Imaging Release Data & Protocols
 
-## MR Protocols
-HBCD includes magnetic resonance imaging (**MRI**) and spectroscopy (**MRS**) data acquired as part of a comprehensive pediatric neuroimaging protocol, meticulously designed to overcome technical challenges of imaging early in life. All modalities are acquired during visits V02, V03, V04, and V06. HBCD Study MRI protocols and acquisition parameters are described in <a href="https://doi.org/10.1016/j.dcn.2024.101452">Dean et al. 2024</a>. See the external [HBCD Study MRI Protocols](https://hbcdsequences.readthedocs.io) documentation for full protocols, sequence installation, and operation instructions.
+HBCD includes magnetic resonance imaging (**MRI**) and spectroscopy (**MRS**) data acquired as part of a comprehensive pediatric neuroimaging protocol, meticulously designed to overcome technical challenges of imaging early in life. All modalities are acquired during visits V02, V03, V04, and V06. 
+
+**HBCD Imaging protocols** and acquisition parameters are described in <a href="https://doi.org/10.1016/j.dcn.2024.101452">Dean et al. 2024</a>. See the external [HBCD Study MRI Protocols](https://hbcdsequences.readthedocs.io) documentation for full protocols, sequence installation, and operation instructions.
+
 
 **Click the links below to view high-level summaries for each modality:**
 
@@ -11,14 +13,14 @@ HBCD includes magnetic resonance imaging (**MRI**) and spectroscopy (**MRS**) da
 - [**dMRI** — Diffusion MRI](dmri.md)
 - [**MRS** — MR Spectroscopy](mrs.md)
 
-## MR Release Data
+## Release Data
 MRI and MRS release data includes:
 
 - **[Raw BIDS](#raw-mr-bids)**: Raw imaging/spectroscopy data in the standardized BIDS format
 - **[Derivatives](#derivatives)**: Processed, analysis-ready imaging/spectroscopy pipeline outputs
 - **[Tabular Imaging](../index.md#imaging-tabular-imaging)**: Questionnaires, technician forms from scan session, and tabulated pipeline derivatives
 
-## Raw MR BIDS
+## Raw BIDS
 
 <div id="bids-conversion" class="banner" onclick="toggleCollapse(this)">
 <span class="emoji">

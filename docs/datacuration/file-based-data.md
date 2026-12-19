@@ -49,7 +49,7 @@ hbcd/
 **Scan-Level Data** - `sub-[ID]_ses-[V0X]_scans.tsv`   
 <span class="subtle" style="font-size: 1em;">Per-scan information, including key fields of interest such as <a href="../../instruments/mri/qc/#location-in-release-data"><b>raw data QC metrics</b></a> and <b>scanner information</b>
 
----
+
 
 ## Derivatives
 
@@ -58,18 +58,17 @@ The `derivatives/` folder contains derivatives, which are file outputs from <a h
 <pre class="folder-tree">
 hbcd/
 └── derivatives/
-    <span class="section"># Structural & Functional MRI</span>
-    ├── mriqc/
-    ├── bme_x/
+    <span class="section"># Structural and/or Functional MRI</span>
     ├── bibsnet/
-    ├── nibabies/
-    ├── freesurfer/
-    ├── mcribs/
-    ├── xcp_d/
-
-    <span class="section"># Quantitative MRI</span>
-    ├── symri/
-    ├── qmri_postproc/
+    ├── bme_x/
+    ├── freesurfer-0f306a2f/
+    ├── freesurfer-2afa9081/    
+    ├── mcribs-0f306a2f/
+    ├── mriqc/
+    ├── nibabies-0f306a2f/
+    ├── nibabies-2afa9081/
+    ├── xcp_d-0f306a2f+0ef9c88a/
+    ├── xcp_d-2afa9081+0ef9c88a/
 
     <span class="section"># Diffusion MRI</span>
     ├── qsiprep/
@@ -79,14 +78,18 @@ hbcd/
     ├── qsirecon-TORTOISE_model-MAPMRI/
     └── qsirecon-TORTOISE_model-tensor/
 
+    <span class="section"># Quantitative MRI</span>
+    ├── qmri_postproc/
+    ├── symri/
+
     <span class="section"># Other Modalities</span>
-    ├── osprey/       <span class="hashtag"># MRS</span>
-    ├── made/         <span class="hashtag"># EEG</span>
-    └── hbcd_motion/  <span class="hashtag"># Biosensor Recordings</span>
+    ├── hbcd_motion/  <span class="hashtag"># Biosensor Recordings</span>
+    ├── made/         <span class="hashtag"># EEG</span> 
+    └── osprey/       <span class="hashtag"># MRS</span>
 </pre>
 <p></p>
 
----
+
 
 ## Concatenated Data
 
