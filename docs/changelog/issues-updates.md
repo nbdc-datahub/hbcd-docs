@@ -209,7 +209,7 @@ The tables below summarize known issues affecting the current data release and p
 </tr>
 <tr>
 <td>ERICA</td>
-<td>Restore data available in release 2.1, but now missing, for ERICA Codes (3-9M) (n=51) and ERICA Codes (3-9M)-Reliability (n=66).</td>
+<td>A subset of participant data present in 2.1 are missing from release 3.0: ERICA Codes (3-9M) n=51; ERICA Codes (3-9M)-Reliability n=66.</td>
 <td><span class='pill'>TBD</span></td>
 </tr>
 <tr>
@@ -266,8 +266,8 @@ The tables below summarize known issues affecting the current data release and p
 <tbody>
 
 <tr>
-<td>ADI</td>
-<td>ADI in Static table (<code>par_gd_stc_adi_national_prcn</code>) is present, but completely unpopulated.</td>
+<td>Static Participant Information</td>
+<td>Add ADI (<code>adi_national_prcn</code>) (currently missing source data).</td>
 <td><span class='pill'>3.1</span></td>
 </tr>
 <tr>

@@ -992,8 +992,13 @@ Wearable sensor data includes raw BIDS and processed <a href="sensors/wearsensor
   <td><code>sed_cg_shs</code></td>
 </tr>    
 <tr>
+  <td><a href="SED/transitions-in-care">Transitions in Care Questionnaire</a></td>
+  <td>Transitions in Care</td>
+  <td><code>sed_cg_tic</code></td>
+</tr>
+<tr>
   <td><a href="SED/transitions-in-care">Transitions in Care Screener</a></td>
-  <td>Recruitment/Retention</td>
+  <td>Transitions in Care</td>
   <td><code>sed_cg_tic_screener</code></td>
 </tr>
 <tr>
