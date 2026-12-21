@@ -147,6 +147,22 @@ The tables below summarize known issues affecting the current data release and p
 <div id="ki-empty" class="archive-empty">No matching issues or updates found.</div>
 
 <!-- BEGIN KNOWN_ISSUES_TABLE -->
+### Administrative
+
+<table class="compact-table-no-vertical-lines">
+<thead>
+<tr><th>Table/Topic</th><th>Summary</th><th>Target</th></tr>
+</thead>
+<tbody>
+
+<tr>
+<td>Study Navigator</td>
+<td>Make age-related variables more user-friendly (anchoring to EDD makes them difficult to interpret and potentially inaccurate).</td>
+<td><span class='pill'>3.1</span></td>
+</tr>
+</tbody></table>
+
+
 ### All Data
 
 <table class="compact-table-no-vertical-lines">
@@ -159,6 +175,11 @@ The tables below summarize known issues affecting the current data release and p
 <td>Instruction</td>
 <td>The 'instruction' data dictionary element is currently blank.</td>
 <td><span class='pill'>TBD</span></td>
+</tr>
+<tr>
+<td>Language field</td>
+<td>Back-populate <code>Language</code> field with default value of <code>English</code> for instances administered prior to 2026-10-31 (leadership approval required).</td>
+<td><span class='pill'>3.1</span></td>
 </tr>
 <tr>
 <td>Sequence Field</td>
@@ -187,6 +208,11 @@ The tables below summarize known issues affecting the current data release and p
 <td><span class='pill'>TBD</span></td>
 </tr>
 <tr>
+<td>ERICA</td>
+<td>Restore data available in release 2.1, but now missing, for ERICA Codes (3-9M) (n=51) and ERICA Codes (3-9M)-Reliability (n=66).</td>
+<td><span class='pill'>TBD</span></td>
+</tr>
+<tr>
 <td>MAPS-EASI</td>
 <td>Addition of "impaired irritability" indicator/scoring.</td>
 <td><span class='pill'>TBD</span></td>
@@ -194,6 +220,22 @@ The tables below summarize known issues affecting the current data release and p
 <tr>
 <td>MAPS-TL (Tod)</td>
 <td>Correction of <code>mh_cg_mapstl__tod_036</code> data dictionary description to: "Have a “short fuse” (become angry quickly)”.</td>
+<td><span class='pill'>TBD</span></td>
+</tr>
+</tbody></table>
+
+
+### Biospecimens &amp; Omics
+
+<table class="compact-table-no-vertical-lines">
+<thead>
+<tr><th>Table/Topic</th><th>Summary</th><th>Target</th></tr>
+</thead>
+<tbody>
+
+<tr>
+<td>Nails</td>
+<td>Update ethanol coding to discriminate 'Screen negative' from QNS <em>(Workgroup)</em>.</td>
 <td><span class='pill'>TBD</span></td>
 </tr>
 </tbody></table>
@@ -223,6 +265,11 @@ The tables below summarize known issues affecting the current data release and p
 </thead>
 <tbody>
 
+<tr>
+<td>ADI</td>
+<td>ADI in Static table (<code>par_gd_stc_adi_national_prcn</code>) is present, but completely unpopulated.</td>
+<td><span class='pill'>3.1</span></td>
+</tr>
 <tr>
 <td>TLFB</td>
 <td>PNR data were incorrectly reported using TLFB versions 1/2 and will be updated to <a href="https://docs.hbcdstudy.org/latest/instruments/pregexp/su/tlfb/#v3">version 3 specific to PNR</a></td>
@@ -275,6 +322,11 @@ The tables below summarize known issues affecting the current data release and p
 <td><span class='pill'>TBD</span></td>
 </tr>
 <tr>
+<td>Scan Summary</td>
+<td>Ensure that all variable descriptions in DD provide contextual information.</td>
+<td><span class='pill'>TBD</span></td>
+</tr>
+<tr>
 <td>T1w/T2w</td>
 <td>Provide information on whether a T1w, T2w, or both T1w and T2w were used for MRI processing in tabulated form.</td>
 <td><span class='pill'>3.1</span></td>
@@ -301,6 +353,16 @@ The tables below summarize known issues affecting the current data release and p
 <td><span class='pill'>3.1</span></td>
 </tr>
 <tr>
+<td>Deferred Imitation</td>
+<td>Some instances appear as ‘Complete/All’, but contain no data. Under review to address for 3.1.</td>
+<td><span class='pill'>3.1</span></td>
+</tr>
+<tr>
+<td>Deferred Imitation</td>
+<td>Fields <code>fev2_007</code> and <code>sev_007</code> were added on October 23, 2025, after data collection had begun. As a result, unchecked checkboxes were not captured in the data. The Shadow Matrix will be updated to include the note "Field not available at time of administration" when the form is marked "Complete/All," was administered before October 23, 2025, and the field is blank.</td>
+<td><span class='pill'>3.1</span></td>
+</tr>
+<tr>
 <td>MLDS</td>
 <td>Total non-parental hours/week (<code>ncl_ch_mlds_arr_hr_wk</code>) includes implausible values due to data entry errors. Exclude values &gt;168 hours from analysis.</td>
 <td><span class='pill'>TBD</span></td>
@@ -308,6 +370,11 @@ The tables below summarize known issues affecting the current data release and p
 <tr>
 <td>VABS</td>
 <td>Include item-level data/scores.</td>
+<td><span class='pill'>3.1</span></td>
+</tr>
+<tr>
+<td>VIA</td>
+<td>Correct shadow matrix (all values currently null).</td>
 <td><span class='pill'>3.1</span></td>
 </tr>
 </tbody></table>
@@ -375,12 +442,12 @@ The tables below summarize known issues affecting the current data release and p
 </tr>
 <tr>
 <td>Healthv2 Preg</td>
-<td>The field for the date when PNV was stopped (<code>pex_bm_healthv2_preg__exp__pnv_007__01</code>) is blank, despite participants having reported stopping.</td>
+<td>Note that items about aspirin use (<code>pex_bm_healthv2_preg__exp__pnv_{011|012}</code>) are largely blank.</td>
 <td><span class='pill'>TBD</span></td>
 </tr>
 <tr>
 <td>Healthv2 Preg</td>
-<td>Note that items about aspirin use (<code>pex_bm_healthv2_preg__exp__pnv_{011|012}</code>) are largely blank.</td>
+<td>The field for the date when PNV was stopped (<code>pex_bm_healthv2_preg__exp__pnv_007__01</code>) is blank, despite participants having reported stopping.</td>
 <td><span class='pill'>TBD</span></td>
 </tr>
 <tr>
@@ -392,6 +459,63 @@ The tables below summarize known issues affecting the current data release and p
 <td>PEX Health</td>
 <td>ICD codes for the <code>pex_bm_health*</code> tables are inconsistently provided, sometimes missing corresponding names/labels. For example, medication names are present for the <em>Health V1- Medications</em>, while the <em>Health V2- Pregnancy</em> instrument only has medication codes without corresponding labels. Until resolved, users can use external packages to merge ICD labels if needed: <a href="https://www.stata.com/features/overview/icd/">Stata</a>, <a href="https://hcup-us.ahrq.gov/toolssoftware/ccsr/dxccsr.jsp">SAS</a>, <a href="https://www.rdocumentation.org/packages/icd/versions/3.3">R</a></td>
 <td><span class='pill'>3.1</span></td>
+</tr>
+</tbody></table>
+
+
+### Social &amp; Environmental Determinants
+
+<table class="compact-table-no-vertical-lines">
+<thead>
+<tr><th>Table/Topic</th><th>Summary</th><th>Target</th></tr>
+</thead>
+<tbody>
+
+<tr>
+<td>HOME-21</td>
+<td>The physical discipline frequency item (<code>sed_cg_home_it_008</code>) skips Data Dictionary level 2. This does not impact scoring, but will be adjusted in the future for standardization.</td>
+<td><span class='pill'>TBD</span></td>
+</tr>
+<tr>
+<td>TIC</td>
+<td>Add Transition in Care flags.</td>
+<td><span class='pill'>3.1</span></td>
+</tr>
+</tbody></table>
+
+
+### UNSURE
+
+<table class="compact-table-no-vertical-lines">
+<thead>
+<tr><th>Table/Topic</th><th>Summary</th><th>Target</th></tr>
+</thead>
+<tbody>
+
+<tr>
+<td></td>
+<td></td>
+<td><span class='pill'>TBD</span></td>
+</tr>
+<tr>
+<td></td>
+<td></td>
+<td><span class='pill'>TBD</span></td>
+</tr>
+<tr>
+<td></td>
+<td></td>
+<td><span class='pill'>TBD</span></td>
+</tr>
+<tr>
+<td></td>
+<td></td>
+<td><span class='pill'>TBD</span></td>
+</tr>
+<tr>
+<td></td>
+<td></td>
+<td><span class='pill'>TBD</span></td>
 </tr>
 </tbody></table><!-- END KNOWN_ISSUES_TABLE -->
 

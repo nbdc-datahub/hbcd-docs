@@ -23,6 +23,8 @@ def insert_into_markdown(md_path, combined_html):
 
     start_index = content.find(START_MARKER)
     end_index = content.find(END_MARKER)
+    if start_index == -1 or end_index == -1:
+        raise SystemExit(f"Markers not found in {md_path}")
     end_index += len(END_MARKER)
 
     new_content = (
@@ -66,12 +68,14 @@ def build_table(domain, rows):
 # WORK
 df = pd.read_csv(f"https://docs.google.com/spreadsheets/d/{sheet_id}/gviz/tq?tqx=out:csv&sheet={sheet_gid}&headers=1", dtype=str) 
 df['PR'] = df['PR'].fillna('TBD')
+for col in ['Domain', 'Table/Topic', 'Text']:
+    df[col] = df[col].fillna('')
 df = df.apply(lambda col: col.str.strip() if col.dtype == "object" else col)
 
 # CLEANUP - varies by release, for public documentation, also remove internal issues 
 df = df[df['PR'] != release] 
 df = df[df['Status on RTDs'] != 'Stuck/Excluded'] 
-df = df[~df['Type'].str.contains('internal', na=False)]
+df = df[~df['Public or Internal RTDs'].str.contains('internal', na=False)]
 
 # Sort alphabetically by table/topic
 df = df.sort_values(by=['Table/Topic'])
