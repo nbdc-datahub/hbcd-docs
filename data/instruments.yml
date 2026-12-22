@@ -225,10 +225,7 @@ mbcdi:
     Marchman, V. A., Dale, P. S., & Fenson, L. (2023). _The MacArthur-Bates Communicative Development Inventories: User's Guide and Technical Manual_ (V. A. Marchman, P. S. Dale, & L. Fenson, Eds.; 3rd ed.). Baltimore, MD: Brookes Publishing Co.
     Marchman, V. A., & Dale, P. S. (2023). The MacArthur-Bates Communicative Development Inventories: Updates from the CDI advisory board. _Frontiers in Psychology_, 14, 1170303. <https://doi.org/10.3389/fpsyg.2023.1170303>
   respondent_category: Parent on Child
-  admin_notes: |-
-    STABLE
-
-    Luci note 9/14: copied from 2.1 README info in case SMEs would like to make changes - currently marking as Stable however in case this is not needed
+  admin_notes: null
   README URL: https://docs.hbcdstudy.org/3.0-readmes/instruments/neurocog/mbcdi/
   visits: V04, V06, V07
   hbcd_mods3: null
@@ -618,7 +615,7 @@ dit:
   warning4: _Delays shorter than 9 or 10min should not be used and longer than 59min should be used with caution._ Maximum Delay possible for RAs to enter was 59:59 Any delays longer than 1 hour were coded using the maximum 59:59 and the actual delay and reason for deviation noted in RA NOTES/FEEDBACK. _Users are encouraged to look at RA Feedback to understand the delay discrepancy.  If significant variation exists in the delay variable, it should be examined as a possible covariate in analyses._
   alert2: null
   assessment_type: Cognitive testing
-  table_name: ncl_ch_di_v06
+  table_name: ncl_ch_di__v06
   warning2: "An Error code is used to indicate when the task administration included a major experimenter error that may have impacted the child’s score (e.g., task administered out of order, child's intent not assisted during recall, child's intent assisted during baseline).  Recommendation is to not use these data.  *_However, users may interrogate the RA Feedback notes for DI to understand the nature of the errors and determine whether to include data on a case-by-case basis._ \n\nAn Error code is used to indicate when the parent provided assistance. Recommendation is to not use these data."
   warning2_title: Experimenter or Parent Error
   references: |-
@@ -1226,8 +1223,14 @@ gabi:
   alert4_title: null
   Form Link: https://form.fillout.com/t/qaNxHYsnPBus?id=recHy0XkXvVr66UC9
   warning1: Note that infant heart rate sensor data may contain non-consecutive samples. The most likely reason is an inconsistent connection between the sensor and the receiver tablet, which can result in missing samples. Always refer to the timestamps embedded in the files to reconstruct the temporal sequence of the data. Infant heart rate sensor recordings may also be shorter than the planned 72 hours, which can occur due to human error, technical issues, or a parent/legal guardian deciding to discontinue data collection.
-  description: "**Infant Heart Rate Wearable Sensor data** captures information related to the infant's physiology and sleep. The device is fastened to the infant's upper arm with a soft-textile band by HBCD Study staff and worn for 72 hours, during which time data is collected across the child's typical activities in their natural environment. The photoplethysmography (PPG) sensors (one emitting green light PPG and one emitting red light PPG) embedded in the device allow for the collection of three biosignal estimates sampled at 1 Hz:\n\n- **Rulse rate** (beats per minute)\n- **Blood oxygen saturation** (SpO2, percentage)\n- **Respiratory rate** (breaths per minute)\n\nIn addition, sleep states are derived from these vital sign data. Data collection is planned for 72 continuous hours. Caregivers followed typical routines, removing the sensor only for water exposure (e.g., baths) and repositioning it afterward. See [Pini et al. 2024](https://www.sciencedirect.com/science/article/pii/S1878929324001075?via%3Dihub)\
-    \ for a full measure description.\n\n##### Raw BIDS\n\nThe current release includes the raw BIDS data for infant HR data, including HR, SpO2, and RR along with their respective measures of reliability, timestamps, and metadata.\n\n```\nhbcd/\n└── rawdata/ \n    └── sub-[ID]\n        └── ses-[V0X]\n            └── beh/\n                ├── *_task-rest_acq-HeartRateSensor_recording-plx_beh.json\n                ├── *_task-rest_acq-HeartRateSensor_recording-plx_beh.tsv.gz\n                ├── *_task-rest_acq-HeartRateSensor_recording-temperature_beh.json\n                └── *_task-rest_acq-HeartRateSensor_recording-temperature_beh.tsv.gz\n```"
+  description: |-
+    **Infant Heart Rate Wearable Sensor data** captures information related to the infant's physiology and sleep. The device is fastened to the infant's upper arm with a soft-textile band by HBCD Study staff and worn for 72 hours, during which time data is collected across the child's typical activities in their natural environment. The photoplethysmography (PPG) sensors (one emitting green light PPG and one emitting red light PPG) embedded in the device allow for the collection of three biosignal estimates sampled at 1 Hz:
+
+    - **Rulse rate** (beats per minute)
+    - **Blood oxygen saturation** (SpO2, percentage)
+    - **Respiratory rate** (breaths per minute)
+
+    In addition, sleep states are derived from these vital sign data. Data collection is planned for 72 continuous hours. Caregivers followed typical routines, removing the sensor only for water exposure (e.g., baths) and repositioning it afterward. See [Pini et al. 2024](https://www.sciencedirect.com/science/article/pii/S1878929324001075?via%3Dihub) for a full measure description.
   supp3_text: null
   data_alert_URL: https://docs.hbcdstudy.org/3.0-readmes/instruments/sensors/gabi/#data-alert
   domain: Novel Tech & Wearable Sensors

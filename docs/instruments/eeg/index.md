@@ -102,6 +102,25 @@ hbcd/
                     └── *_task-<span class="var">{FACE|MMN|RS|VEP}</span>_acq-eeg_run-[X]_MADEspecification.json
 </pre>
 
+##### HBCD-MADE Participant Count by Visit
+
+<table class="table-no-vertical-lines">
+<tbody>
+<tr>
+<th></th>
+<td><b>Visit 3</b></td>
+<td><b>Visit 4</b></td>
+<td><b>Visit 6</b></td>
+</tr>
+<tr>
+<th>HBCD-MADE Participant Count</th>
+<td>2,767</td>
+<td>1,816</td>
+<td>694</td>
+</tr>
+</tbody>
+</table>
+
 <!-- ##### File Selection For Processing -->
 
 {{ suppx(instruments.eeg, "2") }}
