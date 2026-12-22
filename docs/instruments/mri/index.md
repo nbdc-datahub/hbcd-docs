@@ -229,7 +229,6 @@ Below are the number of participants available per visit/session, by pipeline.
   <th>V02</th>
   <th>V03</th>
   <th>V04</th>
-  <th>Total</th>
 </tr>
 </thead>
 <tbody>
@@ -242,7 +241,6 @@ Below are the number of participants available per visit/session, by pipeline.
   <td>1902</td>
   <td>889</td>
   <td>382</td>
-  <td>3173</td>
 </tr>
 <tr>
   <td>BME-X</td>
@@ -250,7 +248,6 @@ Below are the number of participants available per visit/session, by pipeline.
   <td>1987</td>
   <td>884</td>
   <td>374</td>
-  <td>3245</td>
 </tr>
 <tr>
   <td rowspan="2">FreeSurfer</td>
@@ -258,14 +255,12 @@ Below are the number of participants available per visit/session, by pipeline.
   <td>1576</td>
   <td>NA</td>
   <td>NA</td>
-  <td>1576</td>
 </tr>
 <tr>
   <td><code>freesurfer-2afa9081</code></td>
   <td>598</td>
   <td>366</td>
   <td>138</td>
-  <td>1102</td>
 </tr>
 <tr>
   <td>M-CRIB-S</td>
@@ -273,7 +268,6 @@ Below are the number of participants available per visit/session, by pipeline.
   <td>1576</td>
   <td>NA</td>
   <td>NA</td>
-  <td>1576</td>
 </tr>
 
 <!-- Quantitative MRI -->
@@ -284,7 +278,6 @@ Below are the number of participants available per visit/session, by pipeline.
   <td>948</td>
   <td>422</td>
   <td>948</td>
-  <td>2318</td>
 </tr>
 <tr>
   <td>SyMRI</td>
@@ -292,7 +285,6 @@ Below are the number of participants available per visit/session, by pipeline.
   <td>1030</td>
   <td>432</td>
   <td>135</td>
-  <td>1597</td>
 </tr>
 
 <!-- Structural & Functional MRI -->
@@ -303,7 +295,6 @@ Below are the number of participants available per visit/session, by pipeline.
   <td>2036</td>
   <td>909</td>
   <td>387</td>
-  <td>3332</td>
 </tr>
 <tr>
   <td rowspan="2">Infant fMRIPrep</td>
@@ -311,14 +302,12 @@ Below are the number of participants available per visit/session, by pipeline.
   <td>1483</td>
   <td>NA</td>
   <td>NA</td>
-  <td>1483</td>
 </tr>
 <tr>
   <td><code>nibabies-2afa9081</code></td>
   <td>454</td>
   <td>359</td>
   <td>134</td>
-  <td>947</td>
 </tr>
 
 <!-- Functional MRI -->
@@ -329,14 +318,12 @@ Below are the number of participants available per visit/session, by pipeline.
   <td>1442</td>
   <td>NA</td>
   <td>NA</td>
-  <td>1442</td>
 </tr>
 <tr>
   <td><code>xcp_d-2afa9081+0ef9c88a</code></td>
   <td>442</td>
   <td>355</td>
   <td>124</td>
-  <td>921</td>
 </tr>
 
 <!-- Diffusion MRI -->
@@ -347,7 +334,6 @@ Below are the number of participants available per visit/session, by pipeline.
   <td>1595</td>
   <td>729</td>
   <td>140</td>
-  <td>2464</td>
 </tr>
 <tr>
   <td rowspan="5">QSIRecon</td>
@@ -355,35 +341,30 @@ Below are the number of participants available per visit/session, by pipeline.
   <td>1595</td>
   <td>729</td>
   <td>139</td>
-  <td>2463</td>
 </tr>
 <tr>
   <td><code>qsirecon-DIPYDKI</code></td>
   <td>1595</td>
   <td>729</td>
   <td>139</td>
-  <td>2463</td>
 </tr>
 <tr>
   <td><code>qsirecon-DSIStudio</code></td>
   <td>1595</td>
   <td>729</td>
   <td>139</td>
-  <td>2463</td>
 </tr>
 <tr>
   <td><code>qsirecon-TORTOISE_model-MAPMRI</code></td>
   <td>1595</td>
   <td>729</td>
   <td>139</td>
-  <td>2463</td>
 </tr>
 <tr>
   <td><code>qsirecon-TORTOISE_model-tensor</code></td>
   <td>1595</td>
   <td>728</td>
   <td>139</td>
-  <td>2462</td>
 </tr>
 
 <!-- Magnetic Resonance Spectroscopy -->
@@ -394,7 +375,6 @@ Below are the number of participants available per visit/session, by pipeline.
   <td>926</td>
   <td>405</td>
   <td>118</td>
-  <td>1449</td>
 </tr>
 </tbody>
 </table>
