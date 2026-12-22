@@ -11,15 +11,14 @@ os.chdir(os.path.dirname(os.path.abspath(__file__)))
 
 # HARDCODED
 release="3"
-
 sheet_id = "1P6QFJaZjb-F5roWkzQXkoGFW1E95t9rge6RfNmmKozc"
 sheet_gid = "0"
 ISSUES_MD = "../docs/changelog/release-notes-temp.md"
 
 # FUNCTIONS
 def insert_into_markdown(md_path, combined_html):
-    START_MARKER = "<!-- BEGIN KNOWN_ISSUES_TABLE -->"
-    END_MARKER = "<!-- END KNOWN_ISSUES_TABLE -->"
+    START_MARKER = "<!-- BEGIN RELEASE_ISSUES_TABLE -->"
+    END_MARKER = "<!-- END RELEASE_ISSUES_TABLE -->"
 
     with open(md_path, "r", encoding="utf-8") as f:
         content = f.read()
@@ -37,7 +36,7 @@ def insert_into_markdown(md_path, combined_html):
     )
     with open(md_path, "w", encoding="utf-8") as f:
         f.write(new_content)
-    print("Known issues table successfully updated.")
+    print("Release notes table successfully updated.")
 
 # Generate HTML tables 
 def build_table(domain, rows):
@@ -46,6 +45,7 @@ def build_table(domain, rows):
     table_parts.append(f"\n##### {html.escape(domain)}")
     table_parts.append("""
 <table class="compact-table-no-vertical-lines">
+<colgroup><col style="width: 20%;"><col style="width: 80%;"></colgroup>
 <thead>
 <tr><th>Table/Topic</th><th>Summary</th></tr>
 </thead>
@@ -65,14 +65,16 @@ def build_table(domain, rows):
 df = pd.read_csv(f"https://docs.google.com/spreadsheets/d/{sheet_id}/gviz/tq?tqx=out:csv&sheet={sheet_gid}&headers=1", dtype=str) 
 
 # Replace Text with value from column Text-Resolved if present
-df.loc[df["Text-Resolved"].notna() & df["Text-Resolved"].ne(""), "Text"] = df["Text-Resolved"]
+if "Text-Resolved" in df.columns:
+    resolved = df["Text-Resolved"].fillna("").str.strip()
+    df.loc[resolved.ne(""), "Text"] = resolved[resolved.ne("")]
 df = df.fillna('TBD')
 df = df.apply(lambda col: col.str.strip() if col.dtype == "object" else col)
 
 # CLEANUP - varies by release
 df = df[df['PR'] == release] 
 df = df[df['Status on RTDs'] != 'Stuck/Excluded'] 
-df = df[~df['Public or Internal RTDs'].str.contains('internal', na=False)]
+df = df[df['Public or Internal RTDs'].str.contains('Both')]
 
 # Sort by (1) domain, (2) table/topic
 df = df.sort_values(by=['Domain', 'Table/Topic'])
@@ -96,7 +98,7 @@ for _, row in df.iterrows():
         (table, summary_html)
     )
 
-# Generate known issues and pending tables for internal page
+# Generate release notes tables for internal page
 def build_combined_tables():
     tables = []
 

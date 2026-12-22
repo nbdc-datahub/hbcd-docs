@@ -1,9 +1,9 @@
 <style>
-.wy-nav-content {
+/* .wy-nav-content {
     width: 90% !important;
     max-width: 90% !important;
     flex-grow: 1 !important;
-}
+} */
 /* RELEASE DATE BANNER */
 .release-banner {
   background: #f2f6fc;
@@ -81,13 +81,194 @@
 
 ## Release 3.0
 
+<div class="release-banner">
+  <span class="release-text">
+    <i class="fa-solid fa-calendar release-icon"></i>
+    Release Date: 2026-11-XX
+  </span>
+</div>
+
+<div class="stats-grid">
+  <div class="card">
+    <h3>Participants</h3>
+    <div class="metric">
+      5,467
+    </div>
+  </div>
+  <div class="card">
+    <h3>Total Visits</h3>
+    <div class="metric">
+      16,853
+    </div>
+    <div class="detail">
+      <b>V01</b>: 4,672  |   <b>V02</b>: 3,820
+      <br>
+      <b>V03</b>: 2,792 | <b>V04</b>: 1,909
+      <br>
+      <b>V05</b>: 1,784  |   <b>V06</b>: 686
+      <br>
+      <b>V07</b>: 587  |   <b>V07a</b>: 603
+    </div>
+  </div>
+  <div class="card">
+    <h3>By Sex</h3>
+    <div class="metric-sub">
+      848 Unknown <span class="muted">[V01]</span>
+    </div>
+    <div class="metric-sub">
+      2,568 F | 2,051 M <span class="muted">[V02+]</span>
+    </div>
+  </div>
+</div>
+
+### 3.0 New Domain: HBCD General
+Through Release 2.1, the Demographics domain included two tables containing derived participant information, *Visit Info* (visit-specific information) and *Basic Demographics* (general participant information derived from SED Demographics and administrative records). For Release 3.0, the Demographics domain has been renamed **HBCD General**, with information organized into static and dynamic tables:
+
+- **Static Participant Information**: information that remains constant across visits, such as sex assigned at birth and race/ethnicity
+- **Dynamic Participant Information**: information that may change over time and is therefore represented longitudinally
+
+### 3.0 New Measures
+
+Release data now include the addition of the following measures, expanded data types, versions, and/or visits:
+
+<table class="table-no-vertical-lines">
+<thead>
+<tr>
+<th width="35%">Domain</th>
+<th>Measure</th>
+</tr>
+</thead>
+<tbody>
+</tr>
+<tr>
+<td rowspan="2">
+<i class="fa fa-people-arrows table-icon-left"></i>
+<a href="../../instruments/#behavior-caregiver-child-interaction">Behavior &amp; Child-Caregiver Interaction</a></td>
+<td>MAPS-EASI- Toddler</td>
+</tr>
+<tr><td>Modified Checklist for Autism in Toddlers (MCHAT)</td></tr>
+
+<tr>
+<td>
+<i class="fa fa-vial table-icon-left"></i>
+<a href="../../instruments/#biospecimen-omics">Biospecimen & Omics</a></td>
+<td>USDTL Blood Toxicology</td></tr>
+
+<tr>
+<td>
+<i class="fa-solid fa-file-waveform table-icon-left"></i>
+<a href="../../instruments/#eeg">EEG</a></td>
+<td>HBCD ECG pipeline derivatives</td></tr>
+
+<tr>
+<td rowspan="3">
+<i class="fa fa-brain table-icon-left"></i>
+<a href="../../instruments/#imaging">Imaging</a></td>
+<td>Source DICOMs for all imaging modalities</td>
+</tr>
+<tr><td><a href="https://modelarrayio.readthedocs.io/en/latest/">ModelArrayIO</a> outputs for XCP-D for efficient voxel-wise statistical modeling</td></tr>
+<tr><td>Tabulated pipeline derivatives for QSIRecon</td></tr>
+
+<tr>
+<td rowspan="2">
+<i class="fa-solid fa-puzzle-piece table-icon-left"></i>
+<a href="../../instruments/#neurocognition-language">Neurocognition & Language</a></td>
+<td>Deferred Imitation Task: Gong and Berry-Go-Round</td>
+</tr>
+<tr><td>MacArthur-Bates CDI-2 Language</td></tr>
+
+<tr>
+<td>
+<i class="fa fa-microchip table-icon-left"></i>
+<a href="../../instruments/#novel-technologies-wearable-sensors">Novel Technology & Wearable Sensors</a></td>
+<td>GABI (infant heart rate) raw BIDS data</td>
+</tr>
+
+<tr>
+<td rowspan="3">
+<i class="fa fa-heart-pulse table-icon-left"></i>
+<a href="../../instruments/#physical-health">Physical Health</a></td>
+<td>Child Nutrition Questionnaire</td>
+</tr>
+<tr><td>PEDsQL</td></tr>
+<tr><td>Med History V1 - addition of V06</td></tr>
+
+<tr>
+<td rowspan="2">
+<i class="fas fa-city table-icon-left"></i>
+<a href="../../instruments/#social-environmental-determinants">Social & Environmental Determinants</a></td>
+<td>V6 Adult and V6 Child Demographics</td>
+</tr>
+<tr><td>Addition of Geocoded Linkage (GLED) from Home and Work Addresses</td></tr>
+
+</tbody>
+</table>
+
+### 3.0 Updated Image Processing
+
+In addition to the inclusion of more participant data, Release 3.0 also includes processed data for V04 and V06 sessions where only a T1w was acquired, as this age range does not require both T1w and T2w to produce high-quality processed outputs. All structural and functional MRI have also been reprocessed through updated versions of Infant fMRIPrep and XCP-D pipelines. As such, the hash IDs included in the derivative folder and file names as well as tabulated derivative files have been updated. The updated hash IDs are as follows: 
+
+<table class="table-no-vertical-lines">
+<thead>
+<tr>
+<th>Pipeline</th>
+<th>2.0 Derivatives Folder Name</th>
+<th>2.0 Pipeline Version</th>
+<th>3.0 Derivatives Folder Name</th>
+<th>3.0 Pipeline Version</th>
+<th>Surface reconstruction</th>
+</thead>
+<tbody>
+<tr>
+<td rowspan="2">Infant fMRIPrep</td>
+<td><code>nibabies-0f306a2f</code></td>
+<td><code>nibabies-d902942d</code></td>
+<td>M-CRIB-S</td>
+</tr>
+<tr>
+<td><code>nibabies-d902942d</code></td>
+<td><code>nibabies-364caa63</code></td>
+<td><code></code></td>
+<td>Infant FreeSurfer</td>
+</tr>
+
+<tr>
+<td rowspan="2">XCP-D</td>
+<td><code>xcp_d-0f306a2f+0ef9c88a</code></td>
+<td><code>xcp_d-d902942d+7a4c379b</code></td>
+<td>M-CRIB-S</td>
+</tr>
+<tr>
+<td><code>xcp_d-d902942d+0ef9c88a</code></td>
+<td><code>xcp_d-364caa63+7a4c379b</code></td>
+<td><code></code></td>
+<td>Infant FreeSurfer</td>
+</tr>
+
+<tr>
+<td rowspan="2">XCP-D</td>
+xcp_d-364caa63+7a4c379b/
+0f306a2f
+<td><code>364caa63+7a4c379b</code></td>
+<td><code>d902942d+7a4c379b</code></td>
+<td>M-CRIB-S</td>
+</tr>
+<tr>
+<td><code>xcp_d-364caa63+7a4c379b/</code></td>
+<td><code>d902942d+7a4c379b</code></td>
+<td><code>364caa63+7a4c379b</code></td>
+<td>Infant FreeSurfer</td>
+</tr>
+</tbody>
+</table>
+
 ### 3.0 Resolved Known Issues & Updates
 
-
-<!-- BEGIN KNOWN_ISSUES_TABLE -->
+<!-- BEGIN RELEASE_ISSUES_TABLE -->
 ##### All Data
 
 <table class="compact-table-no-vertical-lines">
+<colgroup><col style="width: 20%;"><col style="width: 80%;"></colgroup>
 <thead>
 <tr><th>Table/Topic</th><th>Summary</th></tr>
 </thead>
@@ -95,7 +276,7 @@
 
 <tr>
 <td>Implausible GA</td>
-<td>A small subset of participants have implausible <code>gestational_age</code> (V01 only) values for one or more instrument. Until corrected, review GA distribution to exclude outliers from analysis (should be positive and generally &lt; 45 weeks).</td>
+<td>Implausible <code>gestational_age</code> values resolved; GA values are now positive and &lt;45 weeks.</td>
 </tr>
 <tr>
 <td>Incorrect JSONs</td>
@@ -107,6 +288,7 @@
 ##### Behavior &amp; Child-Caregiver Interaction
 
 <table class="compact-table-no-vertical-lines">
+<colgroup><col style="width: 20%;"><col style="width: 80%;"></colgroup>
 <thead>
 <tr><th>Table/Topic</th><th>Summary</th></tr>
 </thead>
@@ -118,7 +300,7 @@
 </tr>
 <tr>
 <td>ERICA</td>
-<td>Add all age and <code>date_taken</code> fields (currently excluded due to use of coding rather than visit dates).</td>
+<td>Addition of age and <code>date_taken</code> fields.</td>
 </tr>
 <tr>
 <td>ERICA</td>
@@ -126,7 +308,7 @@
 </tr>
 <tr>
 <td>FAD</td>
-<td>N=4 V06 participants with &lt;3 item responses are incorrectly scored as <code>0</code>; set values to null prior to analysis.</td>
+<td>Correct scores from <code>0</code> to null when there are fewer than 3 item responses (n=4, V06).</td>
 </tr>
 <tr>
 <td>FAD</td>
@@ -138,7 +320,11 @@
 </tr>
 <tr>
 <td>MAPS-EASI</td>
-<td>Addition of the MAPS-EASI- Toddler</td>
+<td>Addition of the MAPS-EASI- Toddler.</td>
+</tr>
+<tr>
+<td>MAPS-TL</td>
+<td>Remove field <code>mh_cg_mapdb__inf_total_score_note</code>.</td>
 </tr>
 <tr>
 <td>MAPS-TL</td>
@@ -150,7 +336,7 @@
 </tr>
 <tr>
 <td>MAPS-TL (Tod)</td>
-<td>Pro-rated scoring for <code>mh_cg_mapdb__tod</code> not yet implemented; N=16 participants missing scores.</td>
+<td>Pro-rated scoring for <code>mh_cg_mapdb__tod</code> implemented.</td>
 </tr>
 <tr>
 <td>MAPS-TL, ecPROMIS</td>
@@ -158,7 +344,7 @@
 </tr>
 <tr>
 <td>MCHAT</td>
-<td>Addition of the Modified Checklist for Autism in Toddlers</td>
+<td>Addition of the Modified Checklist for Autism in Toddlers (MCHAT).</td>
 </tr>
 <tr>
 <td>ecPROMIS CC</td>
@@ -170,11 +356,16 @@
 ##### Biospecimens &amp; Omics
 
 <table class="compact-table-no-vertical-lines">
+<colgroup><col style="width: 20%;"><col style="width: 80%;"></colgroup>
 <thead>
 <tr><th>Table/Topic</th><th>Summary</th></tr>
 </thead>
 <tbody>
 
+<tr>
+<td>Nails</td>
+<td>When <code>c_ethanol_n</code> is 3 (Quantity Not Sufficient [QNS]), the corresponding <code>c_etoh_n</code> value is recoded to -999 to indicate that testing was not performed and no result is available.</td>
+</tr>
 <tr>
 <td>Nails</td>
 <td>Nail type is <code>4</code> (Unknown) in the main results table (<code>*_nails_results</code>) and should be obtained from the specimen table (<code>*_nails_type</code>).</td>
@@ -185,6 +376,7 @@
 ##### EEG
 
 <table class="compact-table-no-vertical-lines">
+<colgroup><col style="width: 20%;"><col style="width: 80%;"></colgroup>
 <thead>
 <tr><th>Table/Topic</th><th>Summary</th></tr>
 </thead>
@@ -196,7 +388,7 @@
 </tr>
 <tr>
 <td>MADE v1.7.0</td>
-<td>HBCD-MADE derivatives processed through updated version v1.7.0</td>
+<td>HBCD-MADE derivatives processed through updated version v1.7.0.</td>
 </tr>
 </tbody></table>
 
@@ -204,6 +396,7 @@
 ##### HBCD General
 
 <table class="compact-table-no-vertical-lines">
+<colgroup><col style="width: 20%;"><col style="width: 80%;"></colgroup>
 <thead>
 <tr><th>Table/Topic</th><th>Summary</th></tr>
 </thead>
@@ -211,11 +404,11 @@
 
 <tr>
 <td>FamilyPregnacyID</td>
-<td><code>FamilyPregnacyID</code> added to Static table (<code>par_gd_stc_family_preg_id</code>) to denote the family pregnancy based on pregnancies tied to the biological mother.</td>
+<td>Addition of 'FamilyPregnacyID' (<code>par_gd_stc_family_preg_id</code>) to identify pregnancies associated with the biological mother.</td>
 </tr>
 <tr>
 <td>MAV01</td>
-<td>N=14 participants have a Maternal Age at V01 of 0; exclude these values from analyses until corrected.</td>
+<td>Corrected Maternal Age at V01 in cases where value was <code>0</code> (n=14).</td>
 </tr>
 <tr>
 <td>Static Participant Info</td>
@@ -224,9 +417,10 @@
 </tbody></table>
 
 
-##### MRI
+##### Imaging
 
 <table class="compact-table-no-vertical-lines">
+<colgroup><col style="width: 20%;"><col style="width: 80%;"></colgroup>
 <thead>
 <tr><th>Table/Topic</th><th>Summary</th></tr>
 </thead>
@@ -234,7 +428,11 @@
 
 <tr>
 <td>Anat-only</td>
-<td>Addition of processed derivatives for all MRI sessions missing functional data (with high quality anatomical data present).</td>
+<td>Addition of processed derivatives for all MRI sessions with high quality structural data present, but missing functional data.</td>
+</tr>
+<tr>
+<td>Derivatives</td>
+<td>Validation was updated to exclude participant-session derivative folders that contained only log files and were missing expected pipeline outputs.</td>
 </tr>
 <tr>
 <td>ModelArrayIO</td>
@@ -242,7 +440,7 @@
 </tr>
 <tr>
 <td>QSIRecon</td>
-<td>Provide tabulated QSIRecon derivatives.</td>
+<td>Addition of tabulated QSIRecon derivatives.</td>
 </tr>
 <tr>
 <td>Scanner info</td>
@@ -250,11 +448,15 @@
 </tr>
 <tr>
 <td>Source DICOMs</td>
-<td>Add source DICOMs for all imaging modalities.</td>
+<td>Addition of source DICOMs for all imaging modalities.</td>
+</tr>
+<tr>
+<td>V04/V06</td>
+<td>Addition of processed V04 and V06 data with only T1w present (this is sufficient for this age range; T2w is not required).</td>
 </tr>
 <tr>
 <td>XCP-D</td>
-<td>New XCP-D pipeline outputs (processed with version 26.2.0) and updated hashes as a result.</td>
+<td>New XCP-D pipeline outputs processed with version 26.2.0 (as indicated by updated hash IDs).</td>
 </tr>
 <tr>
 <td>fmap QC</td>
@@ -266,6 +468,7 @@
 ##### Neurocognition &amp; Language
 
 <table class="compact-table-no-vertical-lines">
+<colgroup><col style="width: 20%;"><col style="width: 80%;"></colgroup>
 <thead>
 <tr><th>Table/Topic</th><th>Summary</th></tr>
 </thead>
@@ -281,11 +484,11 @@
 </tr>
 <tr>
 <td>CDI-2</td>
-<td>Addition of the MacArthur-Bates CDI-2 Language</td>
+<td>Addition of the MacArthur-Bates CDI-2 Language.</td>
 </tr>
 <tr>
 <td>Deferred Imitation</td>
-<td>Addition of instrument: Deferred Imitation Task: Gong and Berry-Go-Round</td>
+<td>Addition Deferred Imitation Task: Gong and Berry-Go-Round instrument.</td>
 </tr>
 <tr>
 <td>SPM-2</td>
@@ -297,11 +500,7 @@
 </tr>
 <tr>
 <td>SPM-2 Toddler</td>
-<td>Replace values of 0 with null for items with non-responses and blank corresponding raw and t-score field values (including 'Notes' field).</td>
-</tr>
-<tr>
-<td>Vineland</td>
-<td>The Coping Skills, Domestic, and Written subscales are not administered at V05 because children are too young. However, for some participants, the missing reason is incorrectly coded as "Logic skipped" or "Unknown" in the shadow matrix. In addition, the age of one child is outside of the valid bounds for V05.</td>
+<td>Replaced values of 0 with null for items with non-responses and blank corresponding raw and t-score field values (including 'Notes' field).</td>
 </tr>
 </tbody></table>
 
@@ -309,6 +508,7 @@
 ##### Novel Tech &amp; Wearable Sensors
 
 <table class="compact-table-no-vertical-lines">
+<colgroup><col style="width: 20%;"><col style="width: 80%;"></colgroup>
 <thead>
 <tr><th>Table/Topic</th><th>Summary</th></tr>
 </thead>
@@ -323,8 +523,8 @@
 <td>Addition of raw BIDS data for GABI (infant heart rate).</td>
 </tr>
 <tr>
-<td>TBD</td>
-<td>TBD</td>
+<td>GABI</td>
+<td><code>Source</code> changed from <code>Parent (Biological Father or Mother)</code> to <code>Child</code>.</td>
 </tr>
 </tbody></table>
 
@@ -332,6 +532,7 @@
 ##### Physical Health
 
 <table class="compact-table-no-vertical-lines">
+<colgroup><col style="width: 20%;"><col style="width: 80%;"></colgroup>
 <thead>
 <tr><th>Table/Topic</th><th>Summary</th></tr>
 </thead>
@@ -339,7 +540,7 @@
 
 <tr>
 <td>Anthropometrics</td>
-<td>Inclusion of <code>average_bmi</code>, <code>bmi_for_length_girls_z_score</code>, and <code>bmi_for_length_boys_z_score</code> fields.</td>
+<td>Addition of <code>average_bmi</code> and <code>bmi_for_length_{girls|boys}_z_score</code> fields.</td>
 </tr>
 <tr>
 <td>Anthropometrics</td>
@@ -347,19 +548,15 @@
 </tr>
 <tr>
 <td>Anthropometrics</td>
-<td>Convert implausible z scores outside of range +/-4 to null.</td>
+<td>Conversion of implausible z scores outside of range +/-4 to null.</td>
 </tr>
 <tr>
 <td>Child Nutrition</td>
 <td>Addition of the Child Nutrition Questionnaire.</td>
 </tr>
 <tr>
-<td>Med History V1</td>
-<td>Addition of V06</td>
-</tr>
-<tr>
 <td>PEDsQL</td>
-<td>Addition of the PEDsQL</td>
+<td>Addition of the PEDsQL instrument.</td>
 </tr>
 <tr>
 <td>ecPROMIS-PAGS</td>
@@ -371,6 +568,7 @@
 ##### Pregnancy &amp; Environmental Exposure
 
 <table class="compact-table-no-vertical-lines">
+<colgroup><col style="width: 20%;"><col style="width: 80%;"></colgroup>
 <thead>
 <tr><th>Table/Topic</th><th>Summary</th></tr>
 </thead>
@@ -378,7 +576,11 @@
 
 <tr>
 <td>EPDS</td>
-<td>Inconsistent scoring: (1) item responses present, but score is null (N=1); (2) all items null, but score is <code>0</code> (N≥3).</td>
+<td>Resolved inconsistent scoring (item responses present, but score is null; all items null, but score is <code>0</code>.)</td>
+</tr>
+<tr>
+<td>TLFB</td>
+<td>Change TLFB 'source' from Child to Biological Mother.</td>
 </tr>
 </tbody></table>
 
@@ -386,6 +588,7 @@
 ##### Social &amp; Environmental Determinants
 
 <table class="compact-table-no-vertical-lines">
+<colgroup><col style="width: 20%;"><col style="width: 80%;"></colgroup>
 <thead>
 <tr><th>Table/Topic</th><th>Summary</th></tr>
 </thead>
@@ -393,15 +596,15 @@
 
 <tr>
 <td>Demographics</td>
-<td>Add household roster fields capturing the sex of listed individuals (adult &amp; child tables).</td>
+<td>Addition of household roster fields capturing the sex of listed individuals (adult &amp; child tables).</td>
 </tr>
 <tr>
 <td>Demographics</td>
-<td>Relationship status was inappropriately collected at V02/V03 for all cohorts and should have been restricted to cases where there was a change in caregiver (i.e. only Alternative Caregiver cohorts should have this field populated). Data for non-ACG cohorts to be excluded.</td>
+<td>Relationship status questions were incorrectly administered at V02/V03 to all cohorts, but should have been restricted to Alternative Caregivers (ACG) when a change in caregiver occurred. Responses collected in error for non-ACG cohorts are now excluded.</td>
 </tr>
 <tr>
 <td>Demographics</td>
-<td>Addition of V6 Adult and V6 Child Demographics</td>
+<td>Addition of V6 Adult and V6 Child Demographics.</td>
 </tr>
 <tr>
 <td>Demographics</td>
@@ -412,23 +615,127 @@
 <td>Shift item values to start with value of 1 instead of 0 for normalization.</td>
 </tr>
 <tr>
-<td>Incarceration</td>
-<td>Addition of the Incarceration Questionnaire</td>
-</tr>
-<tr>
 <td>PROMIS</td>
 <td>Score field names updated to distinguish between PSS4 (0–4) and PES (1–5) scales. PSS4: <code>total_score</code> → <code>pss4_total_score</code>; PES raw score: <code>total_raw_score</code> → <code>pes_total_raw_score</code>; PES T-score: <code>scale_score</code> → <code>pes_scale_t_score</code>.</td>
 </tr>
 <tr>
 <td>TIC Questionnaire</td>
-<td>Addition of TIC Questionnaire table</td>
+<td>Addition of TIC Questionnaire instrument.</td>
 </tr>
 <tr>
 <td>eHITS</td>
-<td>Participants missing all item responses are incorrectly scored as <code>0</code>; set values to null prior to analysis.</td>
+<td>Score set to null for participants missing all item responses.</td>
 </tr>
 <tr>
 <td>eHITS</td>
-<td>Sum score of null instead of 25 in cases where all items have score of 5.</td>
+<td>Assign sum score of null instead of 25 in cases where all items have score of 5.</td>
 </tr>
-</tbody></table><!-- END KNOWN_ISSUES_TABLE -->
+</tbody></table><!-- END RELEASE_ISSUES_TABLE -->
+
+---
+
+### 3.0 Exclusion Criteria & Filters
+The following criteria determine which participants, visits, instrument records, variables, and values are included in the release.
+
+##### Participants
+- Only CH profiles are included. Profiles with PSCID prefixes `PI`, `QI`, `XI`, or `YI` are excluded.
+- Only participants with an `Active` status are included. A list of participants who withdrew consent to share data is available in the [HBCD Private Release Notes](https://hbcd-docs-private.lassoinformatics.com/#download).
+- Multiple Birth and Postnatal Recruitment profiles are included selectively, based on profile cleanup procedures.
+- Participants with a `Brain Rating` of `Abnormal` are excluded.
+- No sites are excluded as of Release 2.0.
+
+##### Visits
+Visit completion is indicated internally by a status of `LaunchPad Complete`, recording that the visit has closed. Only visits marked as `LaunchPad Complete` by the applicable release cutoff date are included. Cutoff dates per release are as follows:
+
+<table class="table-no-vertical-lines">
+<thead>
+<tr><th>Release</th><th>LaunchPad Complete Cutoff Date</th></tr>
+</thead>
+<tbody>
+<tr>
+<td>Releases 1.0 & 1.1</td>
+<td>2024-07-01 (exceptions granted to allow manual participant inclusion or exclusion for Release 1.0 only)</td>
+</tr>
+<tr>
+<td>Releases 2.0 & 2.1</td>
+<td>2025-07-01</td>
+</tr>
+<tr>
+<td>Release 3.0</td>
+<td>2026-07-01</td>
+</tr>
+</tbody>
+</table>
+
+##### Instruments
+The following instruments are excluded:
+
+- Individual instrument records are excluded when the `Examiner` field for a REDCap survey is not set to `REDCap` (indicates that data were either modified between REDCap and LORIS or entered directly into LORIS).
+- Participant & RA Feedback: `adm_cg_fb`, `adm_ra_fb`
+- Urgent Events & Participant Alerts: `adm_fd_urgent`, `admin_alert`
+
+##### Variables & Values
+The following variables and values are excluded:
+
+- Informant (`informant`), Validity (`validity`), Duration (`duration`), and Window Difference (`window_difference`) fields.
+- Open-text, descriptive, and line variables.
+- Impossible values and extreme or outlier values identified based on defined ranges of acceptable values.
+- Select item- and score-level fields, as specified for each instrument.
+
+---
+
+## Release History
+
+Prior release notes are available via prior versions of this site as follows (also accessible via [flyout menu](../help/citation.md#view-archived-release-documentation)).
+
+<table class="table-no-vertical-lines">
+<thead>
+<tr>
+<th>Version</th>
+<th>Release Date</th>
+<th>Release Notes</th>
+</tr>
+</thead>
+<tbody>
+
+<tr>
+<td><strong>2.1</strong></td>
+<td>2026-08-14</td>
+<td>
+  <a href="https://docs.hbcdstudy.org/r2.1/changelog/release-notes/#release-21">
+    View Release Notes
+  </a>
+</td>
+</tr>
+
+<tr>
+<td><strong>2.0</strong></td>
+<td>2026-02-11</td>
+<td>
+  <a href="https://docs.hbcdstudy.org/r2.0/changelog/release-notes/#release-20">
+    View Release Notes
+  </a>
+</td>
+</tr>
+
+<tr>
+<td><strong>1.1</strong></td>
+<td>2025-10-10</td>
+<td>
+  <a href="https://docs.hbcdstudy.org/r1.1/changelog/releasenotes/#version-r11">
+    View Release Notes
+  </a>
+</td>
+</tr>
+
+<tr>
+<td><strong>1.0</strong></td>
+<td>2025-06-26</td>
+<td>
+  <a href="https://docs.hbcdstudy.org/r1.0/changelog/versions/R1/">
+    View Release Notes
+  </a>
+</td>
+</tr>
+</tbody>
+</table>
