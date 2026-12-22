@@ -219,23 +219,23 @@ In addition to the inclusion of more participant data, Release 3.0 also includes
 <tbody>
 <tr>
 <td rowspan="2">Infant fMRIPrep</td>
-<td><code>0f306a2f</code></td>
+<td><code>364caa63</code></td>
 <td><code>d902942d</code></td>
 <td>M-CRIB-S</td>
 </tr>
 <tr>
-<td><code>2afa9081</code></td>
+<td><code>d902942d</code></td>
 <td><code>364caa63</code></td>
 <td>Infant FreeSurfer</td>
 </tr>
 <tr>
 <td rowspan="2">XCP-D</td>
-<td><code>0f306a2f+0ef9c88a</code></td>
+<td><code>364caa63+7a4c379b</code></td>
 <td><code>d902942d+7a4c379b</code></td>
 <td>M-CRIB-S</td>
 </tr>
 <tr>
-<td><code>2afa9081+0ef9c88a</code></td>
+<td><code>d902942d+7a4c379b</code></td>
 <td><code>364caa63+7a4c379b</code></td>
 <td>Infant FreeSurfer</td>
 </tr>

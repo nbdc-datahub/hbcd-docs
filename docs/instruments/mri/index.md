@@ -138,27 +138,31 @@ hbcd/
 
 Processed pipeline outputs are organized under specific folders named by processing pipeline as follows. See modality-specific subpages for details.
 
+
 <pre class="folder-tree">
 hbcd/
 └── derivatives/
     │ <span class="hashtag"># Structural & functional pipelines</span>
-    ├── mriqc/
-    ├── bme_x/
     ├── bibsnet/
-    ├── nibabies/
-    ├── freesurfer/
-    ├── mcribs/
-    ├── xcp_d/
+    ├── bme_x/
+    ├── freesurfer-d902942d/
+    ├── freesurfer-364caa63/    
+    ├── mcribs-d902942d/
+    ├── mriqc/
+    ├── nibabies-d902942d/
+    ├── nibabies-364caa63/
+    ├── xcp_d-d902942d+7a4c379b/
+    ├── xcp_d-364caa63+7a4c379b/
     │   
     │ <span class="hashtag"># Quantitative MRI</span>
-    ├── symri/
     ├── qmri_postproc/
+    ├── symri/
     │
     │ <span class="hashtag"># Diffusion MRI</span>
     ├── qsiprep/
     ├── qsirecon/
-    ├── qsirecon-DSIStudio/
     ├── qsirecon-DIPYDKI/
+    ├── qsirecon-DSIStudio/
     ├── qsirecon-TORTOISE_model-MAPMRI/
     ├── qsirecon-TORTOISE_model-tensor/
     │
@@ -166,47 +170,185 @@ hbcd/
     └── osprey/
 </pre>
 
+### Derivatives Available Per Visit
 
+Below are the number of participants available per visit/session, by pipeline.
 
-
-
-
-
-
-
-
-<!-- REMOVED FOR 3.0 
-
-<div id="deriv-exclusions" class="banner" onclick="toggleCollapse(this)">
-  <span class="emoji"><i class="fa-solid fa-circle-info"></i></span>
-  <span class="text-with-link">
-  <span class="text">Processed Data Exclusion/Removal</span>
-  <a class="anchor-link" href="#deriv-exclusions" title="Copy link">
-  <i class="fa-solid fa-link"></i>
-  </a>
-  </span>
-  <span class="arrow">▸</span>
-</div>
-<div class="collapsible-content">
-<p>
-Structural and functional MRI derivatives with an average BrainSwipes QC score < 0.5 were flagged for expert manual review. Session data with confirmed severe structural issues were excluded from the release, including structural/functional pipelines outlined <a href="../derivatives-guide/#multistep-processing-workflow">here</a>, Osprey (MRS), and qMRI-PostProc. Sessions flagged for functional issues ONLY (at least one severely failing BOLD run) were only removed from Infant fMRIPrep and XCP-D derivatives. </p>
-<p><b>Note that V02 sessions processed using Infant FreeSurfer (<code>hash-364caa63</code>) for surface reconstruction should not be used for analysis - <a href="../fmri/#data-warning">see Data Warning</a>.</b></p>
-<p>
-The table below reports the percentage of session folders removed due to QC failures for each visit.
-</p>
-<table class="table-no-vertical-lines">
-<tfoot><tr><td colspan="5"><b>*</b> Structural QC passed; one or more BOLD runs failed QC</td></tr></tfoot>
+<table class="compact-table-no-vertical-lines" width="100%">
 <thead>
-<tr><th>Visit</th><th>Surface Reconstruction Workflow</th><th>Structural Exclusions (%)</th><th>Functional Exclusions (%)*</th><th>Total</th></tr>
+<tr>
+  <th>Modality</th>
+  <th>Pipeline</th>
+  <th>Derivatives Folder</th>
+  <th>V02</th>
+  <th>V03</th>
+  <th>V04</th>
+  <th>V06</th>
+</tr>
 </thead>
 <tbody>
-<tr><td>V02</td><td>M-CRIB-S</td><td>3%</td><td>16%</td><td>19%</td></tr><tr><td>V02</td><td>Infant FreeSurfer</td><td>19%</td><td>30%</td><td>49%</td></tr><tr><td>V03</td><td>Infant FreeSurfer</td><td>3%</td><td>3%</td><td>6%</td></tr><tr><td>V04</td><td>Infant FreeSurfer</td><td>0%</td><td>3%</td><td>3%</td></tr>
-</tbody></table>
-</div>
 
--->
+<!-- Structural MRI -->
+<tr>
+  <td rowspan="5"><strong>Structural MRI</strong></td>
+  <td>BIBSNet</td>
+  <td><code>bibsnet</code></td>
+<td>3374</td>
+<td>1855</td>
+<td>1119</td>
+<td>362</td>
+</tr>
+<tr>
+  <td>BME-X</td>
+  <td><code>bme_x</code></td>
+<td>3300</td>
+<td>1685</td>
+<td>1003</td>
+<td>306</td>
+</tr>
+<tr>
+  <td rowspan="2">FreeSurfer</td>
+  <td><code>freesurfer-364caa63</code></td>
+<td>1313</td>
+<td>1258</td>
+<td>1060</td>
+<td>310</td>
+</tr>
+<tr>
+<td><code>freesurfer-d902942d</code></td>
+<td>2926</td>
+<td>NA</td>
+<td>NA</td>
+<td>NA</td>
+</tr>
+<tr>
+  <td>M-CRIB-S</td>
+  <td><code>mcribs-d902942d</code></td>
+<td>2922</td>
+<td>NA</td>
+<td>NA</td>
+<td>NA</td>
+</tr>
+
+<!-- Quantitative MRI -->
+<tr>
+  <td rowspan="2"><strong>Quantitative MRI</strong></td>
+  <td>qMRI-PostProc</td>
+  <td><code>qmri_postproc</code></td>
+<td>1433</td>
+<td>830</td>
+<td>418</td>
+<td>110</td>
+</tr>
+<tr>
+  <td>SyMRI</td>
+  <td><code>symri</code></td>
+<td>1591</td>
+<td>874</td>
+<td>513</td>
+<td>173</td>
+</tr>
+<!-- Structural & Functional MRI -->
+<tr>
+  <td rowspan="3"><strong>Structural &amp; Functional MRI</strong></td>
+  <td>MRIQC</td>
+  <td><code>mriqc</code></td>
+<td>3542</td>
+<td>1882</td>
+<td>1123</td>
+<td>365</td>
+</tr>
+<tr>
+  <td rowspan="2">Infant fMRIPrep</td>
+<td><code>nibabies-364caa63</code></td>
+<td>1315</td>
+<td>1261</td>
+<td>1060</td>
+<td>309</td>
+</tr>
+<tr>
+  <td><code>nibabies-d902942d</code></td>
+<td>2941</td>
+<td>NA</td>
+<td>NA</td>
+<td>NA</td>
+</tr>
+
+<!-- Functional MRI -->
+<tr>
+  <td rowspan="2"><strong>Functional MRI</strong></td>
+  <td rowspan="2">XCP-D</td>
+  <td><code>xcp_d-364caa63+7a4c379b</code></td>
+<td>987</td>
+<td>923</td>
+<td>676</td>
+<td>188</td>
+</tr>
+<tr>
+  <td><code>xcp_d-d902942d+7a4c379b</code></td>
+<td>2212</td>
+<td>NA</td>
+<td>NA</td>
+<td>NA</td>
+</tr>
 
 
+<!-- Diffusion MRI -->
+<tr>
+  <td rowspan="6"><strong>Diffusion MRI</strong></td>
+  <td>QSIPrep</td>
+  <td><code>qsiprep</code></td>
+<td>2646</td>
+<td>1387</td>
+<td>686</td>
+<td>160</td>
+</tr>
+<tr>
+  <td rowspan="5">QSIRecon</td>
+  <td><code>qsirecon</code></td>
+<td>2634</td>
+<td>1374</td>
+<td>684</td>
+<td>156</td>
+</tr>
+<tr>
+  <td><code>qsirecon-DIPYDKI</code></td>
+<td>2634</td>
+<td>1374</td>
+<td>684</td>
+<td>156</td>
+</tr>
+<tr>
+  <td><code>qsirecon-DSIStudio</code></td>
+<td>2634</td>
+<td>1374</td>
+<td>684</td>
+<td>156</td>
+</tr>
+<tr>
+  <td><code>qsirecon-TORTOISE_model-MAPMRI</code></td>
+<td>2634</td>
+<td>1374</td>
+<td>684</td>
+<td>156</td>
+</tr>
+<tr>
+  <td><code>qsirecon-TORTOISE_model-tensor</code></td>
+<td>2634</td>
+<td>1374</td>
+<td>684</td>
+<td>156</td>
+</tr>
 
-
-
+<!-- Magnetic Resonance Spectroscopy -->
+<tr>
+  <td><strong>MRS</strong></td>
+  <td>Osprey</td>
+  <td><code>osprey</code></td>
+<td>1527</td>
+<td>736</td>
+<td>381</td>
+<td>102</td>
+</tr>
+</tbody>
+</table>
