@@ -3745,9 +3745,7 @@ mbcdi_2:
   hbcd_mods1: Administration of the CDI-WS in English or Spanish is decided based on the results of the Multilingual Language Development questionnaire.  If the caregiver reports that the child has 30% or greater exposure to English and/or Spanish, they are prompted to complete the CDI in that language; children who are exposed to both English and Spanish at a greater than 30% level are prompted to complete both forms.  If caregivers report &lt;30% exposure to either language, administration defaults to English.
   duration: 20-60 min
   hbcd_mods2: null
-  full_name: |-
-    MacArthur-Bates Communicative Development Inventories,
-    Words and Sentences, Web Version, English and Spanish
+  full_name: MacArthur-Bates Communicative Development Inventories, Words and Sentences, Web Version, English and Spanish
   warning4: null
   alert2: null
   assessment_type: Questionnaire
@@ -3783,9 +3781,7 @@ mbcdi_2:
   release: 3.0 (new instrument/info required)
   qc: |-
     - HBCD SOPs instruct RA’s to present instructions exactly as presented in the existing Web-CDI. See <https://webcdi.org/static/webcdi/pdf/webCDIManual.pdf> for example instructions.
-    - All data collection, calculation of summary scores and percentile scores is done
-
-      within Web-CDI and imported into the HBCD database. Data was reviewed to verify that fields are appropriately labeled upon import, and range checks of all summary variables were completed.
+    - All data collection, calculation of summary scores and percentile scores is done within Web-CDI and imported into the HBCD database. Data was reviewed to verify that fields are appropriately labeled upon import, and range checks of all summary variables were completed.
   administration: In-person
   Form:
     label: Form Link
