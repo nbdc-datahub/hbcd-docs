@@ -3738,23 +3738,35 @@ subst:
   data_warning_URL: https://docs.hbcdstudy.org/3.0-readmes/instruments/pregexp/su/su-patterns/#data-warning
   construct: Substance Use in Pregnancy
 mbcdi_2:
-  status: Not started
-  alert1: null
-  hbcd_mods1: null
+  supp2_text: null
+  status: README updated & ready for SME review
+  alert1: The CDI forms are well-documented and widely used assessments.  We note that percentile scores were calculated based on the norms described in in MacArthur-Bates User's Guide and Technical Manual, 3rd Edition (Marchman, Dale, and Fenson, 2023), see additional reference below.  See “HBCD Modifications” for a description of how the CDI-WS is administered to children with exposure to different languages; users may want to consider the Multilingual Language Development questionnaire in conjunction with the CDI.
+  Date submitted: '2026-12-22'
+  hbcd_mods1: Administration of the CDI-WS in English or Spanish is decided based on the results of the Multilingual Language Development questionnaire.  If the caregiver reports that the child has 30% or greater exposure to English and/or Spanish, they are prompted to complete the CDI in that language; children who are exposed to both English and Spanish at a greater than 30% level are prompted to complete both forms.  If caregivers report &lt;30% exposure to either language, administration defaults to English.
+  duration: 20-60 min
   hbcd_mods2: null
-  full_name: 'MacArthur-Bates Communicative Development Inventory: Words and Sentences (Toddler)'
+  full_name: |-
+    MacArthur-Bates Communicative Development Inventories,
+    Words and Sentences, Web Version, English and Spanish
   warning4: null
   alert2: null
   assessment_type: Questionnaire
   table_name: ncl_ch_cdiwsen; ncl_ch_cdiwses
   warning2: null
-  references: Fenson Larry; Marchman Virginia A.; Thal Donna J.; Dale Philip S.; Reznick J. Steven; Bates Elizabeth  (2007) MacArthur-Bates Communicative Development Inventories (2nd ed.) Paul H. Brookes Publishing Co.
+  references: |-
+    deMayo, B., Kellier, D., Braginsky, M., Bergmann, C., Hendriks, C., Rowland, C., Frank, M.C., &amp; Marchman, V. (2021). Web-CDI: A system for online administration of the MacArthur-Bates Communicative Development Inventories. _Lang. Dev. Res_. 1, 55–98. doi: 10.31234/[osf.io/8mjx9](http://osf.io/8mjx9)
+
+    Marchman, V. A., &amp; Dale, P. S. (2023). The MacArthur-Bates Communicative Development Inventories: updates from the CDI Advisory Board. _Front. Psychol._, _14_, 1170303. <https://doi.org/10.3389/fpsyg.2023.1170303>
+
+    Marchman, V. A., Dale, P. S., and Fenson, L. (2023). _The MacArthur-Bates Communicative Development Inventories: User's Guide and Technical Manual (V. A. Marchman, P. S. Dale, and L. Fenson (Eds.); 3rd Edn_. Baltimore, MD: Brookes Publishing Co.
   respondent_category: Parent on Child
   admin_notes: null
   README URL: https://docs.hbcdstudy.org/3.0-readmes/instruments/neurocog/mbcdi-2/
+  email: lmoore@umn.edu
   visits: V06, V07
   hbcd_mods3: null
   primary_data_type: Tabulated data
+  submitter_name: Luci Moore
   README:
     label: View
     url: https://docs.hbcdstudy.org/3.0-readmes/instruments/neurocog/mbcdi-2/
@@ -3763,18 +3775,35 @@ mbcdi_2:
   warning3: null
   alert4_title: null
   Form Link: https://form.fillout.com/t/qaNxHYsnPBus?id=rect66sWwFnTWbtmz
-  warning1: null
-  description: null
+  warning1: The CDI-WS provides percentile scores but does not provide standard scores.  Note that in some cases, the caregiver endorsed all items in certain sections of the Web-CDI form.  These cases are included in the released data as completed by the caregiver, but users may take caution in interpretation.
+  description: The MacArthur-Bates Communicative Development Inventories, Words and Sentences is a caregiver-report assessment of children’s early language development, including expressive vocabulary, word endings (morphology), and sentence complexity. In HBCD, the Words and Sentences form is administered at 16-30 months of age. See details at <https://mb-cdi.stanford.edu/>.
+  supp3_text: null
+  data_alert_URL: https://docs.hbcdstudy.org/3.0-readmes/instruments/neurocog/mbcdi-2/#data-alert
   domain: Neurocognition & Language
   release: 3.0 (new instrument/info required)
-  qc: null
+  qc: |-
+    - HBCD SOPs instruct RA’s to present instructions exactly as presented in the existing Web-CDI. See <https://webcdi.org/static/webcdi/pdf/webCDIManual.pdf> for example instructions.
+    - All data collection, calculation of summary scores and percentile scores is done
+
+      within Web-CDI and imported into the HBCD database. Data was reviewed to verify that fields are appropriately labeled upon import, and range checks of all summary variables were completed.
   administration: In-person
   Form:
     label: Form Link
     url: https://form.fillout.com/t/qaNxHYsnPBus?id=rect66sWwFnTWbtmz
-  scoring: null
+  scoring: |-
+    All summary scores (e.g., Words Produced, Word Forms, Word Endings, Complexity) and associated percentiles (with and without adjustment for child sex) were computed within Web-CDI using the most updated norms within that software and described in MacArthur-Bates User&amp;#39;s Guide and Technical Manual, 3rd Edition (Marchman, Dale, and Fenson, 2023).
+
+
+
+    The child’s age at administration for purposes of scoring the CDI is entered by the caregiver as part of the Web-CDI form. The caregiver also notes on this form if the child was born prematurely and if so, by how many weeks. The Web-CDI then provides percentile scores both unadjusted and adjusted for prematurity. See <https://webcdi.org/static/webcdi/pdf/webCDIManual.pdf>.
+  changelog: |-
+    Filled out by Luci for Jen Vannest from content emailed 12/22/2026 - https://docs.google.com/document/d/14Bbyr4kwqwM91AGKwi1_Im31e-mkZd1s6wWfCsHMMrA/edit?tab=t.9rznv3p7ao72
+
+    I didn't change the name at the top of the page, otherwise it would be the same as the Words & Gestures page title, which may be confusing
   resources: null
+  supp1_text: null
   measure: MacArthur-Bates CDI-2 Language
+  data_warning_URL: https://docs.hbcdstudy.org/3.0-readmes/instruments/neurocog/mbcdi-2/#data-warning
   construct: Language Development
 nbtb:
   supp2_text: null
