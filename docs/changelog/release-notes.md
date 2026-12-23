@@ -4,6 +4,15 @@
     max-width: 90% !important;
     flex-grow: 1 !important;
 }
+/* TABLE HELPERS */
+caption.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+}
 /* RELEASE DATE BANNER */
 .release-banner {
   background: #f2f6fc;
@@ -209,28 +218,27 @@ ADD: Scanner information from raw BIDS SCANS TSV files is now consolidated acros
 
 ### Updated Image Processing
 
-#### Additional T1w-only processing
-
-In addition to the inclusion of more participant data, Release 3.0 also includes processed data for V04 and V06 sessions where only a T1w was acquired, as this age range does not require both T1w and T2w to produce high-quality processed outputs.
-
 #### Updated Infant fMRIPrep & XCP-D Pipeline Versions
-
 <div class="banner data-warning">
 <span class="emoji"><i class="fas fa-exclamation-triangle"></i></span>
-<span class="text">Impact on Existing Analysis Scripts:<br>
-Users with existing scripts that reference derivative folder names, file names, or hash IDs from Releases 2 should update these references when working with Release 3 data.</span>
+<span class="text">Users with existing scripts that reference derivative folder names, file names, or hash IDs from Release 2 should update these references when working with Release 3 data.</span>
 </div>
+<p></p>
 
-All structural and functional MRI data were reprocessed using updated versions of Infant fMRIPrep (NiBabies) and XCP-D. As a result, the hash IDs used in derivative folder names, file names, and corresponding tabulated derivatives (where applicable) have changed.
+All structural and functional MRI data were reprocessed using updated versions of Infant fMRIPrep (distributed as NiBabies, and therefore appearing as `nibabies-*` in derivative folder names) and XCP-D. As a result, the hash IDs used in derivative folder names, file names, and corresponding tabulated derivatives (where applicable) have changed.
 
-**Pipeline Version & Hash ID Changes**
+<!-- TODO: add 1-2 sentences on key changes in these versions (bug fixes/behavior changes) with links to the Infant fMRIPrep and XCP-D release notes, and state whether Release 2 and Release 3 derivatives can be combined in one analysis. -->
+<!-- TODO: state whether FreeSurfer, Infant FreeSurfer, and M-CRIB-S versions changed (only the hash IDs are listed below). -->
+
+##### Pipeline Version & Hash ID Changes
 <table class="table-no-vertical-lines" width="100%">
+<caption class="visually-hidden">Pipeline versions and hash IDs, Release 2 to Release 3</caption>
 <thead>
 <tr>
   <th>Pipeline</th>
-  <th>Surface Reconstruction</th>
-  <th>Version</th>
-  <th>Hash ID</th>
+  <th>Surface Reconstruction Workflow</th>
+  <th>Version (Release 2 &rarr; Release 3)</th>
+  <th>Hash ID (Release 2 &rarr; Release 3)</th>
 </tr>
 </thead>
 <tbody>
@@ -247,20 +255,21 @@ All structural and functional MRI data were reprocessed using updated versions o
 </tr>
 
 <!-- XCP-D -->
-<tr style="border-top: 2px solid #ccc;">
+<tr>
   <td><strong>XCP-D</strong></td>
-  <td>NA</td>
-  <td><code>TBD</code> &rarr; <code>26.2.0</code></td>
+  <td>N/A</td>
+  <td><code>TBD</code> &rarr; <code>26.2.0</code> <!-- TODO: fill in Release 2 XCP-D version --></td>
   <td><code>0ef9c88a</code> &rarr; <code>7a4c379b</code></td>
 </tr>
 
 </tbody>
 </table>
 
-**Derivative Folder Name Changes**    
+##### Derivative Folder Name Changes
 The table below summarizes the corresponding changes to derivative folder names between releases. Note that XCP-D derivative folder names include both the Infant fMRIPrep and XCP-D hash IDs, separated by a `+`, following the pattern `xcp_d-<Infant fMRIPrep hash>+<XCP-D hash>`.
 
 <table class="table-no-vertical-lines" width="100%">
+<caption class="visually-hidden">Derivative folder names, Release 2 and Release 3</caption>
 <thead>
 <tr>
   <th>Pipeline</th>
@@ -285,7 +294,7 @@ The table below summarizes the corresponding changes to derivative folder names 
 </tr>
 
 <!-- FreeSurfer -->
-<tr style="border-top: 2px solid #ccc;">
+<tr>
   <td rowspan="2"><strong>FreeSurfer</strong></td>
   <td>M-CRIB-S</td>
   <td><code>freesurfer-0f306a2f</code></td>
@@ -298,7 +307,7 @@ The table below summarizes the corresponding changes to derivative folder names 
 </tr>
 
 <!-- M-CRIB-S -->
-<tr style="border-top: 2px solid #ccc;">
+<tr>
   <td><strong>M-CRIB-S</strong></td>
   <td>M-CRIB-S</td>
   <td><code>mcribs-0f306a2f</code></td>
@@ -306,7 +315,7 @@ The table below summarizes the corresponding changes to derivative folder names 
 </tr>
 
 <!-- XCP-D -->
-<tr style="border-top: 2px solid #ccc;">
+<tr>
   <td rowspan="2"><strong>XCP-D</strong></td>
   <td>M-CRIB-S</td>
   <td><code>xcp_d-0f306a2f+0ef9c88a</code></td>
@@ -321,9 +330,12 @@ The table below summarizes the corresponding changes to derivative folder names 
 </tbody>
 </table>
 
+#### Additional T1w-only processing
+In addition to the inclusion of more participant data, Release 3.0 also includes processed data for V04 and V06 sessions where only a T1w was acquired. At these ages, a T1w alone is sufficient to produce high-quality processed outputs, so a T2w is not required.
 
+<!-- TODO: add which pipelines/surface workflows process T1w-only sessions, how many sessions are affected (link to the derivative counts below), whether outputs differ from T1w+T2w sessions, and a citation supporting the T1w-sufficiency statement. -->
 
-##### 3.0 Derivative Availability by Visit
+### Derivative Availability by Visit
 
 The table below summarizes the number of participants with available derivatives for each processing pipeline, by study visit. Note that derivatives folders containing different hash IDs represent distinct processing workflows. (&mdash;) in cases where the processing workflow is not applicable: for example, Infant fMRIPrep run with M-CRIB-S for surface reconstruction (indicated by `hash-d902942d`) is only used for V02 data. In addition, participants may be represented across multiple visits and pipelines, so a sum of counts across versions represents the total number of unique participant sessions across the study, not unique participants.
 
