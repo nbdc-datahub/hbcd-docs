@@ -88,7 +88,7 @@ caption.visually-hidden {
 
 # Release Notes & History
 
-## Release 3.0
+## Release 3.0 Overview
 
 <div class="release-banner">
   <span class="release-text">
@@ -130,18 +130,14 @@ caption.visually-hidden {
   </div>
 </div>
 
-### New Domain: HBCD General
+## New Domain
 Through Release 2.1, the Demographics domain included two tables containing derived participant information, *Visit Info* (visit-specific information) and *Basic Demographics* (general participant information derived from SED Demographics and administrative records). For Release 3.0, the Demographics domain has been renamed **HBCD General**, with information organized into static and dynamic tables:
 
 - **Static Participant Information**: information that remains constant across visits, such as sex assigned at birth and race/ethnicity
 - **Dynamic Participant Information**: information that may change over time and is therefore represented longitudinally
 
-### New Study Data
-
+## New Study Data
 Release data now include the addition of the following measures, expanded data types, and/or versions:
-
-ADD: Scanner information from raw BIDS SCANS TSV files is now consolidated across participants/sessions into `mri_gd_info`.
-
 
 <table class="table-no-vertical-lines">
 <thead>
@@ -159,28 +155,25 @@ ADD: Scanner information from raw BIDS SCANS TSV files is now consolidated acros
 <td>MAPS-EASI- Toddler</td>
 </tr>
 <tr><td>Modified Checklist for Autism in Toddlers (MCHAT)</td></tr>
-
 <tr>
 <td>
 <i class="fa fa-vial table-icon-left"></i>
 <a href="../../instruments/#biospecimen-omics">Biospecimen & Omics</a></td>
 <td>USDTL Blood Toxicology</td></tr>
-
 <tr>
 <td>
 <i class="fa-solid fa-file-waveform table-icon-left"></i>
 <a href="../../instruments/#eeg">EEG</a></td>
 <td>HBCD ECG pipeline derivatives</td></tr>
-
 <tr>
-<td rowspan="3">
+<td rowspan="4">
 <i class="fa fa-brain table-icon-left"></i>
 <a href="../../instruments/#imaging">Imaging</a></td>
 <td>Source DICOMs for all imaging modalities</td>
 </tr>
+<tr><td>Scanner information from raw BIDS SCANS TSV files consolidated into <code>mri_gd_info</code></td></tr>
 <tr><td><a href="https://modelarrayio.readthedocs.io/en/latest/">ModelArrayIO</a> outputs for XCP-D for efficient voxel-wise statistical modeling</td></tr>
 <tr><td>Tabulated pipeline derivatives for QSIRecon</td></tr>
-
 <tr>
 <td rowspan="2">
 <i class="fa-solid fa-puzzle-piece table-icon-left"></i>
@@ -188,14 +181,12 @@ ADD: Scanner information from raw BIDS SCANS TSV files is now consolidated acros
 <td>Deferred Imitation Task: Gong and Berry-Go-Round</td>
 </tr>
 <tr><td>MacArthur-Bates CDI-2 Language</td></tr>
-
 <tr>
 <td>
 <i class="fa fa-microchip table-icon-left"></i>
 <a href="../../instruments/#novel-technologies-wearable-sensors">Novel Technology & Wearable Sensors</a></td>
 <td>GABI (infant heart rate) raw BIDS data</td>
 </tr>
-
 <tr>
 <td rowspan="3">
 <i class="fa fa-heart-pulse table-icon-left"></i>
@@ -216,9 +207,9 @@ ADD: Scanner information from raw BIDS SCANS TSV files is now consolidated acros
 </tbody>
 </table>
 
-### Updated Image Processing
+## MRI Processing Updates
 
-#### Updated Infant fMRIPrep & XCP-D Pipeline Versions
+### Infant fMRIPrep & XCP-D
 <div class="banner data-warning">
 <span class="emoji"><i class="fas fa-exclamation-triangle"></i></span>
 <span class="text">Users with existing scripts that reference derivative folder names, file names, or hash IDs from Release 2 should update these references when working with Release 3 data.</span>
@@ -230,7 +221,7 @@ All structural and functional MRI data were reprocessed using updated versions o
 <!-- TODO: add 1-2 sentences on key changes in these versions (bug fixes/behavior changes) with links to the Infant fMRIPrep and XCP-D release notes, and state whether Release 2 and Release 3 derivatives can be combined in one analysis. -->
 <!-- TODO: state whether FreeSurfer, Infant FreeSurfer, and M-CRIB-S versions changed (only the hash IDs are listed below). -->
 
-##### Pipeline Version & Hash ID Changes
+#### Pipeline Version & Hash ID Changes
 <table class="table-no-vertical-lines" width="100%">
 <caption class="visually-hidden">Pipeline versions and hash IDs, Release 2 to Release 3</caption>
 <thead>
@@ -265,7 +256,7 @@ All structural and functional MRI data were reprocessed using updated versions o
 </tbody>
 </table>
 
-##### Derivative Folder Name Changes
+#### Derivative Folder Name Changes
 The table below summarizes the corresponding changes to derivative folder names between releases. Note that XCP-D derivative folder names include both the Infant fMRIPrep and XCP-D hash IDs, separated by a `+`, following the pattern `xcp_d-<Infant fMRIPrep hash>+<XCP-D hash>`.
 
 <table class="table-no-vertical-lines" width="100%">
@@ -330,12 +321,12 @@ The table below summarizes the corresponding changes to derivative folder names 
 </tbody>
 </table>
 
-#### Additional T1w-only processing
+### Additional T1w-only processing
 In addition to the inclusion of more participant data, Release 3.0 also includes processed data for V04 and V06 sessions where only a T1w was acquired. At these ages, a T1w alone is sufficient to produce high-quality processed outputs, so a T2w is not required.
 
 <!-- TODO: add which pipelines/surface workflows process T1w-only sessions, how many sessions are affected (link to the derivative counts below), whether outputs differ from T1w+T2w sessions, and a citation supporting the T1w-sufficiency statement. -->
 
-### Derivative Availability by Visit
+## Derivative Availability by Visit
 
 The table below summarizes the number of participants with available derivatives for each processing pipeline, by study visit. Note that derivatives folders containing different hash IDs represent distinct processing workflows. (&mdash;) in cases where the processing workflow is not applicable: for example, Infant fMRIPrep run with M-CRIB-S for surface reconstruction (indicated by `hash-d902942d`) is only used for V02 data. In addition, participants may be represented across multiple visits and pipelines, so a sum of counts across versions represents the total number of unique participant sessions across the study, not unique participants.
 
@@ -354,7 +345,6 @@ The table below summarizes the number of participants with available derivatives
   <th scope="col">V06</th>
 </tr>
 </thead>
-
 <!-- Structural MRI -->
 <tbody>
 <tr>
@@ -398,7 +388,6 @@ The table below summarizes the number of participants with available derivatives
   <td class="na">&mdash;</td>
 </tr>
 </tbody>
-
 <!-- Quantitative MRI -->
 <tbody>
 <tr>
@@ -419,7 +408,6 @@ The table below summarizes the number of participants with available derivatives
   <td>173</td>
 </tr>
 </tbody>
-
 <!-- Structural & Functional MRI -->
 <tbody>
 <tr>
@@ -447,7 +435,6 @@ The table below summarizes the number of participants with available derivatives
   <td class="na">&mdash;</td>
 </tr>
 </tbody>
-
 <!-- Functional MRI -->
 <tbody>
 <tr>
@@ -482,7 +469,6 @@ The table below summarizes the number of participants with available derivatives
   <td class="na">&mdash;</td>
 </tr>
 </tbody>
-
 <!-- Diffusion MRI -->
 <tbody>
 <tr>
@@ -517,7 +503,6 @@ The table below summarizes the number of participants with available derivatives
   <td>156</td>
 </tr>
 </tbody>
-
 <!-- Magnetic Resonance Spectroscopy -->
 <tbody>
 <tr>
@@ -533,19 +518,19 @@ The table below summarizes the number of participants with available derivatives
 </table>
 
 
-### Updated Processing Pipelines - TO DO
+## Updated Processing Pipelines - TO DO
 
 HBCD-MADE derivatives processed through updated version v1.7.0
 
 
-### 3.0 Resolved Known Issues & Updates
+## 3.0 Resolved Known Issues & Updates
 
 <p style="font-size: 1.1em; color: #555; text-align: center;">
 <i class="fas fa-bug" style="color: #f97316; font-size: 1em;"></i> = Resolved Known Issue &nbsp;&nbsp;&nbsp;
 <i class="fa-solid fa-rotate" style="color: #199bd6; font-size: 1em;"></i> = Data Enhancement</p>
 
 <!-- BEGIN RELEASE_ISSUES_TABLE -->
-##### All Data
+## All Data
 
 <table class="compact-table-no-vertical-lines">
 <colgroup><col style="width: 20%;"><col style="width: 80%;"></colgroup>
@@ -912,20 +897,17 @@ HBCD-MADE derivatives processed through updated version v1.7.0
 </tr>
 </tbody></table><!-- END RELEASE_ISSUES_TABLE -->
 
-
-
-
-### 3.0 Exclusion Criteria & Filters
+## Exclusion Criteria & Filters
 The following criteria determine which participants, visits, instrument records, variables, and values are included in the release.
 
-##### Participants
+### Participants
 - Only CH profiles are included. Profiles with PSCID prefixes `PI`, `QI`, `XI`, or `YI` are excluded.
 - Only participants with an `Active` status are included. A list of participants who withdrew consent to share data is available in the [HBCD Private Release Notes](https://hbcd-docs-private.lassoinformatics.com/#download).
 - Multiple Birth and Postnatal Recruitment profiles are included selectively, based on profile cleanup procedures.
 - Participants with a `Brain Rating` of `Abnormal` are excluded.
 - No sites are excluded as of Release 2.0.
 
-##### Visits
+### Visits
 Visit completion is indicated internally by a status of `LaunchPad Complete`, recording that the visit has closed. Only visits marked as `LaunchPad Complete` by the applicable release cutoff date are included. Cutoff dates per release are as follows:
 
 <table class="table-no-vertical-lines">
@@ -948,14 +930,14 @@ Visit completion is indicated internally by a status of `LaunchPad Complete`, re
 </tbody>
 </table>
 
-##### Instruments
+### Instruments
 The following instruments are excluded:
 
 - Individual instrument records are excluded when the `Examiner` field for a REDCap survey is not set to `REDCap` (indicates that data were either modified between REDCap and LORIS or entered directly into LORIS).
 - Participant & RA Feedback: `adm_cg_fb`, `adm_ra_fb`
 - Urgent Events & Participant Alerts: `adm_fd_urgent`, `admin_alert`
 
-##### Variables & Values
+### Variables & Values
 The following variables and values are excluded:
 
 - Informant (`informant`), Validity (`validity`), Duration (`duration`), and Window Difference (`window_difference`) fields.
