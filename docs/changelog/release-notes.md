@@ -209,46 +209,117 @@ ADD: Scanner information from raw BIDS SCANS TSV files is now consolidated acros
 
 ### 3.0 Updated Image Processing
 
-In addition to the inclusion of more participant data, Release 3.0 also includes processed data for V04 and V06 sessions where only a T1w was acquired, as this age range does not require both T1w and T2w to produce high-quality processed outputs. All structural and functional MRI have also been reprocessed through updated versions of Infant fMRIPrep and XCP-D pipelines. As such, the hash IDs included in the derivative folder and file names as well as tabulated derivative files have been updated. The updated hash IDs are as follows: 
+#### Updated Infant fMRIPrep & XCP-D Pipeline Versions
 
-<table class="table-no-vertical-lines">
+<div class="banner data-warning">
+<span class="emoji"><i class="fas fa-exclamation-triangle"></i></span>
+<span class="text">Impact on Existing Analysis Scripts:<br>
+Users with existing scripts that reference derivative folder names, file names, or hash IDs from Releases 2 should update these references when working with Release 3 data.</span>
+</div>
+
+All structural and functional MRI data were reprocessed using updated versions of Infant fMRIPrep (NiBabies) and XCP-D. As a result, the hash IDs used in derivative folder names, file names, and corresponding tabulated derivatives (where applicable) have changed.
+
+**Pipeline Version & Hash ID Changes**
+<table class="table-no-vertical-lines" width="100%">
 <thead>
 <tr>
-<th>Pipeline</th>
-<th>2.0 Derivatives Folder Name</th>
-<th>2.0 Pipeline Version</th>
-<th>3.0 Derivatives Folder Name</th>
-<th>3.0 Pipeline Version</th>
-<th>Surface reconstruction</th>
+  <th>Pipeline</th>
+  <th>Surface Reconstruction</th>
+  <th>Version</th>
+  <th>Hash ID</th>
+</tr>
 </thead>
 <tbody>
+<!-- Infant fMRIPrep -->
 <tr>
-<td rowspan="2">Infant fMRIPrep</td>
-<td><code>nibabies-0f306a2f</code></td>
-<td><code>nibabies-d902942d</code></td>
-<td>M-CRIB-S</td>
+  <td rowspan="2"><strong>Infant fMRIPrep</strong></td>
+  <td>M-CRIB-S</td>
+  <td rowspan="2"><code>25.2.0</code> &rarr; <code>26.0.1</code></td>
+  <td><code>0f306a2f</code> &rarr; <code>d902942d</code></td>
 </tr>
 <tr>
-<td><code>nibabies-d902942d</code></td>
-<td><code>nibabies-364caa63</code></td>
-<td><code></code></td>
-<td>Infant FreeSurfer</td>
+  <td>Infant FreeSurfer</td>
+  <td><code>2afa9081</code> &rarr; <code>364caa63</code></td>
 </tr>
 
-<tr>
-<td rowspan="2">XCP-D</td>
-<td><code>xcp_d-0f306a2f+0ef9c88a</code></td>
-<td><code>xcp_d-d902942d+7a4c379b</code></td>
-<td>M-CRIB-S</td>
+<!-- XCP-D -->
+<tr style="border-top: 2px solid #ccc;">
+  <td><strong>XCP-D</strong></td>
+  <td>NA</td>
+  <td><code>TBD</code> &rarr; <code>26.2.0</code></td>
+  <td><code>0ef9c88a</code> &rarr; <code>7a4c379b</code></td>
 </tr>
-<tr>
-<td><code>xcp_d-d902942d+0ef9c88a</code></td>
-<td><code>xcp_d-364caa63+7a4c379b</code></td>
-<td><code></code></td>
-<td>Infant FreeSurfer</td>
-</tr>
+
 </tbody>
 </table>
+
+**Derivative Folder Name Changes**    
+The table below summarizes the corresponding changes to derivative folder names between releases. Note that XCP-D derivative folder names include both the Infant fMRIPrep and XCP-D hash IDs, separated by a `+`, following the pattern `xcp_d-<Infant fMRIPrep hash>+<XCP-D hash>`.
+
+<table class="table-no-vertical-lines" width="100%">
+<thead>
+<tr>
+  <th>Pipeline</th>
+  <th>Surface Reconstruction Workflow</th>
+  <th>Release 2</th>
+  <th>Release 3</th>
+</tr>
+</thead>
+<tbody>
+
+<!-- Infant fMRIPrep -->
+<tr>
+  <td rowspan="2"><strong>Infant fMRIPrep</strong></td>
+  <td>M-CRIB-S</td>
+  <td><code>nibabies-0f306a2f</code></td>
+  <td><code>nibabies-d902942d</code></td>
+</tr>
+<tr>
+  <td>Infant FreeSurfer</td>
+  <td><code>nibabies-2afa9081</code></td>
+  <td><code>nibabies-364caa63</code></td>
+</tr>
+
+<!-- FreeSurfer -->
+<tr style="border-top: 2px solid #ccc;">
+  <td rowspan="2"><strong>FreeSurfer</strong></td>
+  <td>M-CRIB-S</td>
+  <td><code>freesurfer-0f306a2f</code></td>
+  <td><code>freesurfer-d902942d</code></td>
+</tr>
+<tr>
+  <td>Infant FreeSurfer</td>
+  <td><code>freesurfer-2afa9081</code></td>
+  <td><code>freesurfer-364caa63</code></td>
+</tr>
+
+<!-- M-CRIB-S -->
+<tr style="border-top: 2px solid #ccc;">
+  <td><strong>M-CRIB-S</strong></td>
+  <td>M-CRIB-S</td>
+  <td><code>mcribs-0f306a2f</code></td>
+  <td><code>mcribs-d902942d</code></td>
+</tr>
+
+<!-- XCP-D -->
+<tr style="border-top: 2px solid #ccc;">
+  <td rowspan="2"><strong>XCP-D</strong></td>
+  <td>M-CRIB-S</td>
+  <td><code>xcp_d-0f306a2f+0ef9c88a</code></td>
+  <td><code>xcp_d-d902942d+7a4c379b</code></td>
+</tr>
+<tr>
+  <td>Infant FreeSurfer</td>
+  <td><code>xcp_d-2afa9081+0ef9c88a</code></td>
+  <td><code>xcp_d-364caa63+7a4c379b</code></td>
+</tr>
+
+</tbody>
+</table>
+
+#### Additional T1w-only processing
+
+In addition to the inclusion of more participant data, Release 3.0 also includes processed data for V04 and V06 sessions where only a T1w was acquired, as this age range does not require both T1w and T2w to produce high-quality processed outputs.
 
 ##### 3.0 Derivative Availability by Visit
 
