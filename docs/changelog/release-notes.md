@@ -302,11 +302,11 @@ HBCD-MADE derivatives processed through updated version v1.7.0
 </tr>
 <tr>
 <td>ERICA</td>
-<td>Reliability codes integrated into the primary coding dataset and no longer requires manual user generation (see <a href="https://docs.hbcdstudy.org/r2.1/instruments/bcgi/erica/#data-warning">2.1 data warning</a> for details).</td>
+<td>Reliability codes are now included in the primary coding dataset; users no longer need to merge and clean data manually.</td>
 </tr>
 <tr>
 <td>FAD</td>
-<td>Correct scores from <code>0</code> to null when there are fewer than 3 item responses (n=4, V06).</td>
+<td>Corrected scores from <code>0</code> to null when fewer than 3 item responses (n=4, V06).</td>
 </tr>
 <tr>
 <td>FAD</td>
@@ -346,7 +346,7 @@ HBCD-MADE derivatives processed through updated version v1.7.0
 </tr>
 <tr>
 <td>ecPROMIS CC</td>
-<td>Set score of <code>0</code> to null for V03 participants with &lt;3 item responses (n=12) (<code>mh_cg_pms__cc__inf</code>).</td>
+<td>Corrected <code>mh_cg_pms__cc__inf</code> scoring from '0' to 'null' for 12 V03 participants with &lt;3 item responses.</td>
 </tr>
 </tbody></table>
 
@@ -366,7 +366,7 @@ HBCD-MADE derivatives processed through updated version v1.7.0
 </tr>
 <tr>
 <td>Nails</td>
-<td>Nail type is <code>4</code> (Unknown) in the main results table (<code>*_nails_results</code>) and should be obtained from the specimen table (<code>*_nails_type</code>).</td>
+<td>Corrected nail type values in main results table *_nails_results (formerly all values of <code>4</code> / Unknown).</td>
 </tr>
 </tbody></table>
 
@@ -406,11 +406,11 @@ HBCD-MADE derivatives processed through updated version v1.7.0
 </tr>
 <tr>
 <td>MAV01</td>
-<td>Corrected Maternal Age at V01 in cases where value was <code>0</code> (n=14).</td>
+<td>Corrected Maternal Age at V01 values of 0 for N=14 participants.</td>
 </tr>
 <tr>
 <td>Static Participant Info</td>
-<td>The <code>screen_race_multi__*</code> variables are almost entirely coded as '0' and should not be used for analysis. Users interested in race and ethnicity information should instead use the corresponding derived ACS race and ethnicity variable. Values will be corrected in a future release.</td>
+<td>Corrected values for the <code>screen_race_multi__*</code> variables (formerly were almost entirely coded as '0').</td>
 </tr>
 </tbody></table>
 
@@ -442,7 +442,7 @@ HBCD-MADE derivatives processed through updated version v1.7.0
 </tr>
 <tr>
 <td>Scanner info</td>
-<td>Add a table with scanner metadata extracted from raw BIDS JSON files for easier access.</td>
+<td>Scanner information from raw BIDS SCANS TSV files is now consolidated across participants/sessions into <code>mri_gd_info</code>.</td>
 </tr>
 <tr>
 <td>Source DICOMs</td>
@@ -474,7 +474,7 @@ HBCD-MADE derivatives processed through updated version v1.7.0
 
 <tr>
 <td>CDI</td>
-<td>Percentiles incorrectly converted for N=36 cases, resulting in values &gt;100 ('Adjusted Percentile' incorrectly parsed from 'Total Produced' instead of 'Total Produced Percentile-sex (adjusted)')</td>
+<td>Corrected percentile calculations for N=36 cases in which 'Adjusted Percentile' had been incorrectly parsed from 'Total Produced' rather than 'Total Produced Percentile-sex (adjusted).'</td>
 </tr>
 <tr>
 <td>CDI</td>
@@ -574,7 +574,7 @@ HBCD-MADE derivatives processed through updated version v1.7.0
 
 <tr>
 <td>EPDS</td>
-<td>Resolved inconsistent scoring (item responses present, but score is null; all items null, but score is <code>0</code>.)</td>
+<td>Resolved inconsistent scoring either where (1) item responses present, but score null or (2) all items null, but score is <code>0</code>.</td>
 </tr>
 <tr>
 <td>TLFB</td>
@@ -606,7 +606,7 @@ HBCD-MADE derivatives processed through updated version v1.7.0
 </tr>
 <tr>
 <td>Demographics</td>
-<td>Roster was inappropriately collected at V02/V03 for all cohorts and should have been restricted to V02 PNRs and alternate caregiver cohorts; to be excluded.</td>
+<td>Corrected roster to restrict to V02 PNR and alternate caregiver cohorts (excluding inappropriate collection at V02/V03).</td>
 </tr>
 <tr>
 <td>HOME-21</td>
