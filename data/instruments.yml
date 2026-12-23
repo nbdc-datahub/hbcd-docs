@@ -156,6 +156,7 @@ erica:
     Luci notes 10.19:
 
     - I updated the data warnings to remove mention of known issues that were resolved for 3.0 and also removed mention of 2.1 from data warning about low base rate ("The code for "caregiver irritable behavior" has a low base rate because few caregivers exhibited...")
+    - Changed cutoff date from  July 1, 2025 to  July 1, 2026
     - Are any other updates needed? MARKING AS COMPLETE FOR NOW
     - Note that this page includes a hard-coded table that cannot be updated via this form - contact Luci to update table if needed
   README URL: https://docs.hbcdstudy.org/3.0-readmes/instruments/bcgi/erica/
@@ -169,7 +170,7 @@ erica:
   resource1_description: 'ERICA-inter-rater-reliability-2.1.csv file used to parse to create table under Coding Reliability Stats: https://docs.hbcdstudy.org/latest/instruments/bcgi/erica/#coding-reliability-statistics'
   warning3: The code for "caregiver irritable behavior" has a low base rate because few caregivers exhibited elevated irritability. We recommend dichotomizing (0 = 0 and >0 = 1) for analysis.
   Form Link: https://form.fillout.com/t/qaNxHYsnPBus?id=rec1WAh2tmcUCsPLU
-  warning1: Data Release 3.0 includes data from ERICA administrations completed as part of HBCD study visit 3 (3–9 Month) as of July 1, 2025, utilizing the ERICA infant paradigm, which includes a prelocomotor (3–7 month) and locomotor protocol (7–9 month). Coded data for a subset of participants may be missing from this data release for various reasons. These data will be added in future releases.
+  warning1: Data Release 3.0 includes data from ERICA administrations completed as part of HBCD study visit 3 (3–9 Month) as of July 1, 2026, utilizing the ERICA infant paradigm, which includes a prelocomotor (3–7 month) and locomotor protocol (7–9 month). Coded data for a subset of participants may be missing from this data release for various reasons. These data will be added in future releases.
   description: "The Early Regulation in Context Assessment (**ERICA**) is a standardized observational paradigm that is adapted from the well-validated Disruptive Behavior Diagnostic Observation Schedule (DB-DOS) ([Krogh-Jespersen et al. 2022](https://doi.org/10.3389/fpsyg.2021.732312)). The ERICA assesses early child regulation in the context of the caregiver-child relationship via a series of five brief, developmentally appropriate activities that “press” for regulation within the dyad (e.g., frustration, engagement, enjoyment). The ERICA is coded using a one-pass, global coding system adapted for HBCD. Seven codes are organized across child, caregiver, and dyadic domains:\n\n- **Child:** Positive affect, Irritability, Social engagement\n- **Caregiver**: Responsive behavior, Irritable behavior, Directive behavior\n- **Dyadic**: Caregiver–child connectedness \n\nCodes are scored on a 4-point scale (0-3), reflecting the frequency, intensity, and duration of observed behaviors across the\
     \ paradigm, with higher scores indicating higher levels of observed behavior. See [Edwards et al. (2024)](https://doi.org/10.1016/j.dcn.2024.101422) for additional details on the ERICA paradigm and adaptation for HBCD."
   data_alert_URL: https://docs.hbcdstudy.org/3.0-readmes/instruments/bcgi/erica/#data-alert
