@@ -748,9 +748,9 @@ Wearable sensor data includes raw BIDS and processed <a href="sensors/wearsensor
   <td><code>ph_cg_ecls__medhist</code></td>
 </tr>
 <tr>
-  <td><a href="physhealth/nutrition">Nutrition Questionnaire</a></td>
+  <td><a href="physhealth/nutrition">Nutrition Questionnaire (Infant/Child)</a></td>
   <td>Nutrition</td>
-  <td><code>ph_cg_inq</code></td>
+  <td><code>ph_cg_inq</code>; <code>ph_cg_cnq</code></td>
 </tr>
 <tr>
   <td><a href="physhealth/screenq">ScreenQ</a></td>
