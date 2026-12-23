@@ -57,7 +57,8 @@ nav:
     - Data Structure: standards/structure.md
     - Metadata & Variable Names: standards/metadata.md
     - Age Variables: instruments/agevariables.md
-    - Processing & Derivative Standards: standards/pipelines.md    
+    - Processing Pipelines: standards/processing/index.md    
+    - Processing & Derivative Standards: standards/processing/pipelines.md    
 
   - Study Measures:
     - Study Protocol: instruments/protocol.md

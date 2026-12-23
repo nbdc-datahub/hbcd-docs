@@ -13,7 +13,7 @@ os.chdir(os.path.dirname(os.path.abspath(__file__)))
 release="3"
 sheet_id = "1P6QFJaZjb-F5roWkzQXkoGFW1E95t9rge6RfNmmKozc"
 sheet_gid = "0"
-ISSUES_MD = "../docs/changelog/release-notes-temp.md"
+ISSUES_MD = "../docs/changelog/release-notes.md"
 
 # FUNCTIONS
 def insert_into_markdown(md_path, combined_html):
