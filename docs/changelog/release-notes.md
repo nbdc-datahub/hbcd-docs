@@ -121,13 +121,13 @@
   </div>
 </div>
 
-### 3.0 New Domain: HBCD General
+### New Domain: HBCD General
 Through Release 2.1, the Demographics domain included two tables containing derived participant information, *Visit Info* (visit-specific information) and *Basic Demographics* (general participant information derived from SED Demographics and administrative records). For Release 3.0, the Demographics domain has been renamed **HBCD General**, with information organized into static and dynamic tables:
 
 - **Static Participant Information**: information that remains constant across visits, such as sex assigned at birth and race/ethnicity
 - **Dynamic Participant Information**: information that may change over time and is therefore represented longitudinally
 
-### 3.0 New Study Data
+### New Study Data
 
 Release data now include the addition of the following measures, expanded data types, and/or versions:
 
@@ -207,7 +207,11 @@ ADD: Scanner information from raw BIDS SCANS TSV files is now consolidated acros
 </tbody>
 </table>
 
-### 3.0 Updated Image Processing
+### Updated Image Processing
+
+#### Additional T1w-only processing
+
+In addition to the inclusion of more participant data, Release 3.0 also includes processed data for V04 and V06 sessions where only a T1w was acquired, as this age range does not require both T1w and T2w to produce high-quality processed outputs.
 
 #### Updated Infant fMRIPrep & XCP-D Pipeline Versions
 
@@ -317,9 +321,7 @@ The table below summarizes the corresponding changes to derivative folder names 
 </tbody>
 </table>
 
-#### Additional T1w-only processing
 
-In addition to the inclusion of more participant data, Release 3.0 also includes processed data for V04 and V06 sessions where only a T1w was acquired, as this age range does not require both T1w and T2w to produce high-quality processed outputs.
 
 ##### 3.0 Derivative Availability by Visit
 
@@ -519,7 +521,7 @@ The table below summarizes the number of participants with available derivatives
 </table>
 
 
-### 3.0 Updated Processing Pipelines - TO DO
+### Updated Processing Pipelines - TO DO
 
 HBCD-MADE derivatives processed through updated version v1.7.0
 
