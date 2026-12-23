@@ -536,15 +536,17 @@ R3_nutrition:
   hbcd_mods1: null
   duration: 10 min
   hbcd_mods2: null
+  warning1_title: 'Infant Nutrition Questionnaire: Variable units for time'
   full_name: Infant / Child Nutrition Questionnaire
   warning4: null
   alert2: null
   assessment_type: Questionnaire
   table_name: ph_cg_inq / ph_cg_cnq
-  warning2: null
+  warning2: Extreme values were reported for "feedings of eggs per day," with 2 records including greater than 10 eggs per day. It is unclear if this means 10+ actual eggs vs. food containing egg products.
+  warning2_title: Extreme Values (feedings of eggs per day)
   references: null
   respondent_category: Parent on Child
-  admin_notes: DONE
+  admin_notes: '12/22/2026: added 2 data warnings based on email from Jessie Maxwell'
   README URL: https://docs.hbcdstudy.org/3.0-readmes/instruments/physhealth/nutrition/
   email: leigh-anne.cioffredi@uvm.edu
   visits: 'Infant: V05 / Child: V06, V08'
@@ -559,7 +561,7 @@ R3_nutrition:
   warning3: null
   alert4_title: null
   Form Link: https://form.fillout.com/t/qaNxHYsnPBus?id=rec58YCrvlD50qAzo
-  warning1: null
+  warning1: For `ph_cg_inq_002__01`, note that the respondent can choose to provide responses in weeks or months, so some data reports out at 8 weeks and others at 2 months. Check the units to ensure correct data is compared.
   description: " The Infant Nutrition Questionnaire aligns with the Infant Feeding Questionnaire used in Environmental Influences on Child Health Outcomes (ECHO) protocol. It has been shortened by the physical health working group members to include nutritional behavior during infancy related to breastfeeding, formula feeding and introduction of solid foods. It also assesses feeding behaviors after introducing solid foods, and investigating type and quantity of specific food and beverages consumed in early childhood with the same 7 day dietary recall used in ECHO. \n\nThe Child Nutrition Questionnaire assesses food behaviors around the transition to table foods, independent eating and mealtime routines. Similar to the infant nutrition questionnaire, it contains a dietary recall assessing specific foods and beverages consumed in childhood that is consistent with that used in ECHO."
   supp3_text: null
   domain: Physical Health
@@ -574,6 +576,7 @@ R3_nutrition:
   resources: null
   supp1_text: null
   measure: Infant & Child Nutrition Questionnaires
+  data_warning_URL: https://docs.hbcdstudy.org/3.0-readmes/instruments/physhealth/nutrition/#data-warning
   construct: Nutrition
 prescan_q:
   status: Complete / Stable
@@ -3739,7 +3742,7 @@ subst:
   construct: Substance Use in Pregnancy
 mbcdi_2:
   supp2_text: null
-  status: README updated & ready for SME review
+  status: Complete / Stable
   alert1: The CDI forms are well-documented and widely used assessments.  We note that percentile scores were calculated based on the norms described in in MacArthur-Bates User's Guide and Technical Manual, 3rd Edition (Marchman, Dale, and Fenson, 2023), see additional reference below.  See “HBCD Modifications” for a description of how the CDI-WS is administered to children with exposure to different languages; users may want to consider the Multilingual Language Development questionnaire in conjunction with the CDI.
   Date submitted: '2026-12-22'
   hbcd_mods1: Administration of the CDI-WS in English or Spanish is decided based on the results of the Multilingual Language Development questionnaire.  If the caregiver reports that the child has 30% or greater exposure to English and/or Spanish, they are prompted to complete the CDI in that language; children who are exposed to both English and Spanish at a greater than 30% level are prompted to complete both forms.  If caregivers report &lt;30% exposure to either language, administration defaults to English.
