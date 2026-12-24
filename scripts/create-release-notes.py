@@ -73,7 +73,8 @@ df = df.apply(lambda col: col.str.strip() if col.dtype == "object" else col)
 
 # CLEANUP - varies by release
 df = df[df['PR'] == release] 
-df = df[df['Status on RTDs'] != 'Stuck/Excluded'] 
+df = df[df['Status on RTDs'] != 'Stuck'] 
+df = df[df['Status on RTDs'] != 'Exclude'] 
 df = df[df['Public or Internal RTDs'].str.contains('Both')]
 
 # Sort by (1) domain, (2) table/topic

@@ -209,7 +209,7 @@ Release data now include the addition of the following measures, expanded data t
 
 ## Updated Pipeline Versions
 
-The following data was reprocessed for 3.0 using updated pipeline versions:
+The following data was reprocessed for 3.0 using updated pipeline versions. Full processing specifications for each pipeline can be found in the external HBCD Processing Documentation under 'Tools' (see sites for [Release 2.0](https://hbcd-cbrain-processing.readthedocs.io/release_2.0/tool_details.html#tool-names) and [Release 3.0](https://hbcd-cbrain-processing.readthedocs.io/release_3.0/tool_details.html#tool-in-cbrain)).
 
 <table class="table-no-vertical-lines" width="100%">
 <caption class="visually-hidden">Pipeline versions and hash IDs, Release 2 to Release 3</caption>
@@ -613,7 +613,7 @@ The table below summarizes the number of participants with available derivatives
 <i class="fa-solid fa-rotate" style="color: #199bd6; font-size: 1em;"></i> = Data Enhancement</p>
 
 <!-- BEGIN RELEASE_ISSUES_TABLE -->
-## All Data
+##### All Data
 
 <table class="compact-table-no-vertical-lines">
 <colgroup><col style="width: 20%;"><col style="width: 80%;"></colgroup>
@@ -712,11 +712,11 @@ The table below summarizes the number of participants with available derivatives
 
 <tr>
 <td>Nails</td>
-<td>When <code>c_ethanol_n</code> is 3 (Quantity Not Sufficient [QNS]), the corresponding <code>c_etoh_n</code> value is recoded to -999 to indicate that testing was not performed and no result is available.</td>
+<td>Corrected nail type values in main results table *_nails_results (formerly all values of <code>4</code> / Unknown).</td>
 </tr>
 <tr>
 <td>Nails</td>
-<td>Corrected nail type values in main results table *_nails_results (formerly all values of <code>4</code> / Unknown).</td>
+<td>When <code>c_ethanol_n</code> is 3 (Quantity Not Sufficient [QNS]), the corresponding <code>c_etoh_n</code> value is recoded to -999 to indicate that testing was not performed and no result is available.</td>
 </tr>
 </tbody></table>
 
