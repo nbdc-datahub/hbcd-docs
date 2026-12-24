@@ -23,9 +23,9 @@ HBCD includes magnetic resonance imaging (**MRI**) and spectroscopy (**MRS**) da
 ## Release Data
 MRI and MRS release data includes:
 
-- **[Raw BIDS](#raw-mr-bids)**: Raw imaging/spectroscopy data in the standardized BIDS format
+- **[Raw BIDS](#raw-bids)**: Raw imaging/spectroscopy data in the standardized BIDS format
 - **[Derivatives](#derivatives)**: Processed, analysis-ready imaging/spectroscopy pipeline outputs
-- **[Tabular Imaging](../index.md#imaging-tabular-imaging)**: Questionnaires, technician forms from scan session, and tabulated pipeline derivatives
+- **[Tabular Imaging](../index.md#imaging)**: Questionnaires, technician forms from scan session, and tabulated pipeline derivatives
 
 ---
 

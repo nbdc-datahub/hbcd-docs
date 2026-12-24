@@ -1,9 +1,4 @@
 <style>
-.wy-nav-content {
-    width: 90% !important;
-    max-width: 90% !important;
-    flex-grow: 1 !important;
-}
 /* TABLE HELPERS */
 caption.visually-hidden {
   position: absolute;
@@ -164,8 +159,7 @@ Release data now include the addition of the following instruments:
 ## Derivative Availability by Visit
 The table below summarizes the number of participants with available derivatives for each processing pipeline, by study visit. Note that derivatives folders containing different hash IDs represent distinct processing workflows. The &mdash; is displayed in cases where the processing workflow is not applicable: for example, Infant fMRIPrep run with M-CRIB-S for surface reconstruction (indicated by `hash-0f306a2f`) is only used for V02 data. In addition, participants may be represented across multiple visits and pipelines, so a sum of counts across versions represents the total number of unique participant sessions across the study, not unique participants.
 
-##### Imaging Pipelines
-<table class="compact-table-no-vertical-lines derivatives-table">
+<table class="compact-table-no-vertical-lines derivatives-table visits-3">
 <thead>
 <tr>
   <th rowspan="2" scope="col">Modality</th>
@@ -185,21 +179,21 @@ The table below summarizes the number of participants with available derivatives
   <td rowspan="5"><strong>Structural MRI</strong></td>
   <td>BIBSNet</td>
   <td><code>bibsnet</code></td>
-  <td>1902</td>
+  <td>1,902</td>
   <td>889</td>
   <td>382</td>
 </tr>
 <tr>
   <td>BME-X</td>
   <td><code>bme_x</code></td>
-  <td>1987</td>
+  <td>1,987</td>
   <td>884</td>
   <td>374</td>
 </tr>
 <tr>
   <td rowspan="2">FreeSurfer</td>
   <td><code>freesurfer-0f306a2f</code></td>
-  <td>1576</td>
+  <td>1,576</td>
 <td class="na">&mdash;</td>
 <td class="na">&mdash;</td>
 </tr>
@@ -212,7 +206,7 @@ The table below summarizes the number of participants with available derivatives
 <tr>
   <td>M-CRIB-S</td>
   <td><code>mcribs-0f306a2f</code></td>
-  <td>1576</td>
+  <td>1,576</td>
 <td class="na">&mdash;</td>
 <td class="na">&mdash;</td>
 </tr>
@@ -230,7 +224,7 @@ The table below summarizes the number of participants with available derivatives
 <tr>
   <td>SyMRI</td>
   <td><code>symri</code></td>
-  <td>1030</td>
+  <td>1,030</td>
   <td>432</td>
   <td>135</td>
 </tr>
@@ -241,14 +235,14 @@ The table below summarizes the number of participants with available derivatives
   <td rowspan="3"><strong>Structural &amp; Functional MRI</strong></td>
   <td>MRIQC</td>
   <td><code>mriqc</code></td>
-  <td>2036</td>
+  <td>2,036</td>
   <td>909</td>
   <td>387</td>
 </tr>
 <tr>
   <td rowspan="2">Infant fMRIPrep</td>
   <td><code>nibabies-0f306a2f</code></td>
-  <td>1483</td>
+  <td>1,483</td>
     <td class="na">&mdash;</td>
     <td class="na">&mdash;</td>
 </tr>
@@ -265,7 +259,7 @@ The table below summarizes the number of participants with available derivatives
   <td rowspan="2"><strong>Functional MRI</strong></td>
   <td rowspan="2">XCP-D</td>
   <td><code>xcp_d-0f306a2f+0ef9c88a</code></td>
-  <td>1442</td>
+  <td>1,442</td>
     <td class="na">&mdash;</td>
     <td class="na">&mdash;</td>
 </tr>
@@ -300,7 +294,6 @@ The table below summarizes the number of participants with available derivatives
   <td>139</td>
 </tr>
 </tbody>
-
 <!-- Magnetic Resonance Spectroscopy -->
 <tbody>
 <tr>
@@ -312,25 +305,8 @@ The table below summarizes the number of participants with available derivatives
   <td>118</td>
 </tr>
 </tbody>
-</table>
-
-##### Biosensors & EEG Pipelines
-
-<table class="compact-table-no-vertical-lines derivatives-table">
-<thead>
-<tr>
-  <th rowspan="2" scope="col">Modality</th>
-  <th rowspan="2" scope="col">Pipeline</th>
-  <th rowspan="2" scope="col">Derivatives Folder</th>
-  <th colspan="3" scope="colgroup" class="visit-group">Participant Count by Visit</th>
-</tr>
-<tr>
-  <th scope="col">V02</th>
-  <th scope="col">V03</th>
-  <th scope="col">V04</th>
-</tr>
-</thead>
 <!-- Biosensors -->
+<tbody>
 <tr>
   <td class="modality">Biosensors</td>
   <td>HBCD-Motion</td>
@@ -339,6 +315,7 @@ The table below summarizes the number of participants with available derivatives
   <td>852</td>
   <td class="na">&mdash;</td>
 </tr>
+</tbody>
 <!-- EEG -->
 <tbody>
 <tr>
@@ -351,7 +328,6 @@ The table below summarizes the number of participants with available derivatives
 </tr>
 </tbody>
 </table>
-
 
 ## Resolved Known Issues & Updates
 
