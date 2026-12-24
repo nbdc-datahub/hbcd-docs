@@ -4,6 +4,15 @@
     max-width: 90% !important;
     flex-grow: 1 !important;
 }
+/* TABLE HELPERS */
+caption.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+}
 /* RELEASE DATE BANNER */
 .release-banner {
   background: #f2f6fc;
@@ -79,7 +88,7 @@
 
 # Release Notes & History
 
-## Release 2.1
+## Release 2.1 Overview
 
 <div class="release-banner">
   <span class="release-text">
@@ -116,8 +125,7 @@
   </div>
 </div>
 
-### 2.1 New Instruments
-
+## New Instruments
 Release data now include the addition of the following instruments:
 
 <table class="table-no-vertical-lines">
@@ -129,19 +137,16 @@ Release data now include the addition of the following instruments:
 </tr>
 </thead>
 <tbody>
-
 <tr>
 <td>Behavior & Caregiver-Child Interaction</td>
 <td>ERICA (<code>mh_cg_erica{_rel}_3_9m</code>; raw scores only)</td>
 <td>Emotional Regulation</td>
 </tr>
-
 <tr>
 <td>Biospecimen & Omics</td>
 <td>Olink Explore 384 Inflammation 1 Panel</td>
 <td>Maternal Inflammation</td>
 </tr>
-
 <tr>
 <td rowspan="2">Tabulated Imaging</td>
 <td>MRI Data Summary Form</a></td>
@@ -151,13 +156,204 @@ Release data now include the addition of the following instruments:
 <td>MRI Scan Session Summary Form</td>
 <td>Pre-/Post-MRI Tech Checklist 1</td>
 </tr>
-
 </tbody>
 </table>
 
 <a href="../../instruments/" class="button-link"> All instruments by domain →</a>
 
-### 2.1 Resolved Known Issues & Updates
+## Derivative Availability by Visit
+The table below summarizes the number of participants with available derivatives for each processing pipeline, by study visit. Note that derivatives folders containing different hash IDs represent distinct processing workflows. The &mdash; is displayed in cases where the processing workflow is not applicable: for example, Infant fMRIPrep run with M-CRIB-S for surface reconstruction (indicated by `hash-0f306a2f`) is only used for V02 data. In addition, participants may be represented across multiple visits and pipelines, so a sum of counts across versions represents the total number of unique participant sessions across the study, not unique participants.
+
+##### Imaging Pipelines
+<table class="compact-table-no-vertical-lines derivatives-table">
+<thead>
+<tr>
+  <th rowspan="2" scope="col">Modality</th>
+  <th rowspan="2" scope="col">Pipeline</th>
+  <th rowspan="2" scope="col">Derivatives Folder</th>
+  <th colspan="3" scope="colgroup" class="visit-group">Participant Count by Visit</th>
+</tr>
+<tr>
+  <th scope="col">V02</th>
+  <th scope="col">V03</th>
+  <th scope="col">V04</th>
+</tr>
+</thead>
+<!-- Structural MRI -->
+<tbody>
+<tr>
+  <td rowspan="5"><strong>Structural MRI</strong></td>
+  <td>BIBSNet</td>
+  <td><code>bibsnet</code></td>
+  <td>1902</td>
+  <td>889</td>
+  <td>382</td>
+</tr>
+<tr>
+  <td>BME-X</td>
+  <td><code>bme_x</code></td>
+  <td>1987</td>
+  <td>884</td>
+  <td>374</td>
+</tr>
+<tr>
+  <td rowspan="2">FreeSurfer</td>
+  <td><code>freesurfer-0f306a2f</code></td>
+  <td>1576</td>
+<td class="na">&mdash;</td>
+<td class="na">&mdash;</td>
+</tr>
+<tr>
+  <td><code>freesurfer-2afa9081</code></td>
+  <td>598</td>
+  <td>366</td>
+  <td>138</td>
+</tr>
+<tr>
+  <td>M-CRIB-S</td>
+  <td><code>mcribs-0f306a2f</code></td>
+  <td>1576</td>
+<td class="na">&mdash;</td>
+<td class="na">&mdash;</td>
+</tr>
+</tbody>
+<!-- Quantitative MRI -->
+<tbody>
+<tr>
+  <td rowspan="2"><strong>Quantitative MRI</strong></td>
+  <td>qMRI-PostProc</td>
+  <td><code>qmri_postproc</code></td>
+  <td>948</td>
+  <td>422</td>
+  <td>87</td>
+</tr>
+<tr>
+  <td>SyMRI</td>
+  <td><code>symri</code></td>
+  <td>1030</td>
+  <td>432</td>
+  <td>135</td>
+</tr>
+</tbody>
+<!-- Structural & Functional MRI -->
+<tbody>
+<tr>
+  <td rowspan="3"><strong>Structural &amp; Functional MRI</strong></td>
+  <td>MRIQC</td>
+  <td><code>mriqc</code></td>
+  <td>2036</td>
+  <td>909</td>
+  <td>387</td>
+</tr>
+<tr>
+  <td rowspan="2">Infant fMRIPrep</td>
+  <td><code>nibabies-0f306a2f</code></td>
+  <td>1483</td>
+    <td class="na">&mdash;</td>
+    <td class="na">&mdash;</td>
+</tr>
+<tr>
+  <td><code>nibabies-2afa9081</code></td>
+  <td>454</td>
+  <td>359</td>
+  <td>134</td>
+</tr>
+</tbody>
+<!-- Functional MRI -->
+<tbody>
+<tr>
+  <td rowspan="2"><strong>Functional MRI</strong></td>
+  <td rowspan="2">XCP-D</td>
+  <td><code>xcp_d-0f306a2f+0ef9c88a</code></td>
+  <td>1442</td>
+    <td class="na">&mdash;</td>
+    <td class="na">&mdash;</td>
+</tr>
+<tr>
+  <td><code>xcp_d-2afa9081+0ef9c88a</code></td>
+  <td>442</td>
+  <td>355</td>
+  <td>124</td>
+</tr>
+</tbody>
+<!-- Diffusion MRI -->
+<tbody>
+<tr>
+  <td rowspan="6"><strong>Diffusion MRI</strong></td>
+  <td>QSIPrep</td>
+  <td><code>qsiprep</code></td>
+  <td>1595</td>
+  <td>729</td>
+  <td>140</td>
+</tr>
+<tr>
+  <td>QSIRecon</td>
+  <td class="folder-list">
+    <code>qsirecon</code>
+    <code>qsirecon-DIPYDKI</code>
+    <code>qsirecon-DSIStudio</code>
+    <code>qsirecon-TORTOISE_model-MAPMRI</code>
+    <code>qsirecon-TORTOISE_model-tensor</code>
+  </td>
+  <td>1,595</td>
+  <td>729</td>
+  <td>139</td>
+</tr>
+</tbody>
+
+<!-- Magnetic Resonance Spectroscopy -->
+<tbody>
+<tr>
+  <td class="modality">MRS</td>
+  <td>Osprey</td>
+  <td><code>osprey</code></td>
+  <td>926</td>
+  <td>405</td>
+  <td>118</td>
+</tr>
+</tbody>
+</table>
+
+##### Biosensors & EEG Pipelines
+
+<table class="compact-table-no-vertical-lines derivatives-table">
+<thead>
+<tr>
+  <th rowspan="2" scope="col">Modality</th>
+  <th rowspan="2" scope="col">Pipeline</th>
+  <th rowspan="2" scope="col">Derivatives Folder</th>
+  <th colspan="3" scope="colgroup" class="visit-group">Participant Count by Visit</th>
+</tr>
+<tr>
+  <th scope="col">V02</th>
+  <th scope="col">V03</th>
+  <th scope="col">V04</th>
+</tr>
+</thead>
+<!-- Biosensors -->
+<tr>
+  <td class="modality">Biosensors</td>
+  <td>HBCD-Motion</td>
+  <td><code>hbcd_motion</code></td>
+  <td>1,444</td>
+  <td>852</td>
+  <td class="na">&mdash;</td>
+</tr>
+<!-- EEG -->
+<tbody>
+<tr>
+  <td class="modality">EEG</td>
+  <td>HBCD-MADE</td>
+  <td><code>made</code></td>
+  <td class="na">&mdash;</td>
+<td>1,212</td>
+<td>540</td>
+</tr>
+</tbody>
+</table>
+
+
+## Resolved Known Issues & Updates
 
 <div id="data-warning" class="banner data-warning" onclick="toggleCollapse(this)">
 <span class="emoji"><i class="fas fa-exclamation-triangle"></i></span>

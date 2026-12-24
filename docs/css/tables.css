@@ -371,3 +371,91 @@ DEMOGRAPHICS STATIC/DYNAMIC TABLES
     width: 50%;
 }
 
+
+/* =========================================================
+DERIVATIVES TABLES
+========================================================= */
+.derivatives-table thead th {
+  vertical-align: middle;
+  white-space: nowrap;
+}
+
+/* Grouped visit header */
+.derivatives-table thead th.visit-group {
+  text-align: center;
+  border-bottom: 1px solid #c5cdd5;
+}
+
+/* Visit column headers and participant counts */
+.derivatives-table thead tr:last-child th,
+.derivatives-table tbody td:nth-last-child(-n+4) {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  min-width: 52px;
+  width: 7%;
+}
+
+/* Top-align merged cells */
+.derivatives-table tbody td[rowspan] {
+  vertical-align: top;
+}
+/* Top-align cells in rows containing multiple folders */
+.derivatives-table tr:has(.folder-list) td {
+  vertical-align: top;
+}
+
+/* Modality labels */
+.derivatives-table td.modality {
+  font-weight: 600;
+  vertical-align: top;
+}
+
+/* Horizontal separators between modality groups */
+.derivatives-table tbody + tbody tr:first-child td {
+  border-top: 2px solid #b8c2cc;
+}
+
+/* Derivatives folder names */
+.derivatives-table td code {
+  white-space: nowrap;
+}
+/* Not applicable values */
+.derivatives-table td.na {
+  color: #929aa3;
+}
+
+.derivatives-table thead {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  background-color: var(--md-default-bg-color, #fff);
+}
+
+/* Compact lists of derivatives folders */
+.derivatives-table td.folder-list {
+  line-height: 1.4;
+}
+
+.derivatives-table td.folder-list code {
+  display: block;
+  width: fit-content;
+  margin: 2px 0;
+}
+
+/* Variant for tables with 3 visit columns (e.g., EEG): override the 4-column rule above */
+.derivatives-table.visits-3 tbody td:nth-last-child(4) {
+  text-align: left;
+  font-variant-numeric: normal;
+  min-width: 0;
+  width: auto;
+}
+.derivatives-table.visits-3 tbody td:nth-last-child(-n+3) {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  width: 10%;
+}
+.derivatives-table.visits-3 thead tr:last-child th {
+  width: 10%;
+}
