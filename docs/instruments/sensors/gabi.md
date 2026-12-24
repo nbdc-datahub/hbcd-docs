@@ -25,11 +25,13 @@ hbcd/
                 └── *_task-rest_acq-HeartRateSensor_recording-temperature_beh.tsv.gz
 </pre>
 
-
+<!-- 
 ## Derivatives
 
-<!-- ##### Participant Count by Visit -->
-<!-- 
+<div class="banner" style="margin-bottom: 1em;"> <span class="emoji"><i class="fa-solid fa-circle-info"></i><i class="fa fa-person-cane"></i></span> <span class="text">See the {{ hbcd_processing_site }} for full pipeline configuration and processing details.</span> </div>
+
+<div class="banner" style="margin-bottom: 1em;"> <span class="emoji"><i class="fa-solid fa-circle-info"></i><i class="fa fa-person-cane"></i></span> <span class="text">See <a href="../../../changelog/release-notes/#derivative-availability-by-visit">Release Notes</a> for participant counts by visit.</span></div>
+
 <pre class="folder-tree">
 <span><a href="../../../help/resources/#how-to-read-file-trees"><i class="fa fa-circle-info"></i> How To Read File Trees →</a></span>
 hbcd/
@@ -61,38 +63,6 @@ hbcd/
                     ├── *_acq-eeg_preprocessingReport.csv
                     └── *_task-<span class="var">{FACE|MMN|RS|VEP}</span>_acq-eeg_run-[X]_MADEspecification.json
 </pre> -->
-
-
-<!-- <pre class="folder-tree">
-<span><a href="../../../help/resources/#how-to-read-file-trees"><i class="fa fa-circle-info"></i> How To Read File Trees →</a></span>
-hbcd/
-└── rawdata/ 
-    └── sub-[ID]
-        └── ses-[V0X]
-            └── beh/
-                ├── *_task-rest_acq-HeartRateSensor_recording-plx_beh.json
-                ├── *_task-rest_acq-HeartRateSensor_recording-plx_beh.tsv.gz
-                ├── *_task-rest_acq-HeartRateSensor_recording-temperature_beh.json
-                └── *_task-rest_acq-HeartRateSensor_recording-temperature_beh.tsv.gz
-</pre> -->
-
-
-<table class="table-no-vertical-lines">
-<tbody>
-<tr>
-<th></th>
-<td><b>Visit 3</b></td>
-<td><b>Visit 4</b></td>
-<td><b>Visit 6</b></td>
-</tr>
-<tr>
-<th>HBCD-ECG Participant Count</th>
-<td>2,795</td>
-<td>1,846</td>
-<td>713</td>
-</tr>
-</tbody>
-</table>
 
 
 ---

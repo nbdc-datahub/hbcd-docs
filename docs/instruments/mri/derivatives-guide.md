@@ -177,7 +177,6 @@ Review motion and confound files to assess run quality and understand nuisance r
 These files document motion estimates, nuisance regressors, and outlier volumes. Design files contain the regressors used for denoising; motion and outlier files support assessment of motion and censoring. See the [XCP-D documentation on quality control, framewise displacement, and confound files](https://xcp-d.readthedocs.io/en/latest/outputs.html#other-outputs-include-quality-control-framewise-displacement-and-confounds-files) for details.
 
 
-
 ##  Parcellations & Atlases
 Parcellations define the regions used to summarize structural measures and BOLD time series. Their identifiers appear in the `seg-{PARC}` portion of derivative filenames. The table below summarizes the atlases described in this guide. See the [XCP-D parcellations and atlases documentation](https://xcp-d.readthedocs.io/en/latest/outputs.html#parcellations-and-atlases) for additional details.
 

@@ -9,7 +9,7 @@
 
 {{ instrument_description(instruments.motion) }}
 
-##### Raw BIDS
+## Raw BIDS
 
 The raw data include recordings from the left and right Axivity AX6 leg sensors (`motion.tsv`) with corresponding `channels.tsv` files describing each column (and sidecar JSON files with metadata). See [Jeung et al., 2024](https://doi.org/10.1038/s41597-024-03559-8) for BIDS conversion procedures.
 <pre class="folder-tree">
@@ -28,10 +28,13 @@ hbcd/
 </pre>
 <p><a href="../../../help/resources/#how-to-read-file-trees"><i style="color: #199bd6; margin-right: 4px;" class="fa fa-circle-info"></i> How To Read File Trees →</a></p>
 
+## Derivatives
 
-##### Derivatives
+<div class="banner" style="margin-bottom: 1em;"> <span class="emoji"><i class="fa-solid fa-circle-info"></i><i class="fa fa-person-cane"></i></span> <span class="text">See the {{ hbcd_processing_site }} for full pipeline configuration and processing details.</span> </div>
 
-Axivity Ax6 sensor recordings of infant leg movements across 72 continuous hours are processed via the HBCD-Motion pipeline, which output the following processed derivative files. See derivative documentation in the [HBCD-Motion documentation](https://hbcd-motion-postproc.readthedocs.io/).
+<div class="banner" style="margin-bottom: 1em;"> <span class="emoji"><i class="fa-solid fa-circle-info"></i><i class="fa fa-person-cane"></i></span> <span class="text">See <a href="../../../changelog/release-notes/#derivative-availability-by-visit">Release Notes</a> for participant counts by visit.</span></div>
+
+Axivity Ax6 sensor recordings of infant leg movements across 72 continuous hours are processed via the HBCD-Motion pipeline, which output the following processed derivative files. See full information about derivatives in the [HBCD-Motion documentation](https://hbcd-motion-postproc.readthedocs.io/).
 <pre class="folder-tree" style="font-size: 12px; line-height: 1.4;">
 hbcd/
 └── derivatives/

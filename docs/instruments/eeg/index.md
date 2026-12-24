@@ -68,6 +68,8 @@ hbcd/
 
 <div class="banner" style="margin-bottom: 1em;"> <span class="emoji"><i class="fa-solid fa-circle-info"></i><i class="fa fa-person-cane"></i></span> <span class="text">See the {{ hbcd_processing_site }} for full pipeline configuration and processing details.</span> </div>
 
+<div class="banner" style="margin-bottom: 1em;"> <span class="emoji"><i class="fa-solid fa-circle-info"></i><i class="fa fa-person-cane"></i></span> <span class="text">See <a href="../../changelog/release-notes/#derivative-availability-by-visit">Release Notes</a> for participant counts by visit.</span></div>
+
 {{ suppx(instruments.eeg, "1") }}
 
 <pre class="folder-tree">
@@ -102,24 +104,6 @@ hbcd/
                     └── *_task-<span class="var">{FACE|MMN|RS|VEP}</span>_acq-eeg_run-[X]_MADEspecification.json
 </pre>
 
-##### HBCD-MADE Participant Count by Visit
-
-<table class="table-no-vertical-lines">
-<tbody>
-<tr>
-<th></th>
-<td><b>Visit 3</b></td>
-<td><b>Visit 4</b></td>
-<td><b>Visit 6</b></td>
-</tr>
-<tr>
-<th>HBCD-MADE Participant Count</th>
-<td>2,767</td>
-<td>1,816</td>
-<td>694</td>
-</tr>
-</tbody>
-</table>
 
 <!-- ##### File Selection For Processing -->
 

@@ -207,6 +207,40 @@ Release data now include the addition of the following measures, expanded data t
 </tbody>
 </table>
 
+## Updated Pipeline Versions
+
+The following data was reprocessed for 3.0 using updated pipeline versions:
+
+<table class="table-no-vertical-lines" width="100%">
+<caption class="visually-hidden">Pipeline versions and hash IDs, Release 2 to Release 3</caption>
+<thead>
+<tr>
+  <th>Modality</th>
+  <th>Pipeline</th>
+  <th>Version (Release 2 &rarr; Release 3)</th>
+</tr>
+</thead>
+<tbody>
+<!-- Imaging -->
+<tr>
+  <td rowspan="2"><strong>Structural & Functional Imaging</strong></td>
+  <td><strong>Infant fMRIPrep</strong></td>
+  <td><code>25.2.0</code> &rarr; <code>26.0.1</code></td>
+</tr>
+<tr>
+  <td><strong>XCP-D</strong></td>
+  <td><code>0.12.0</code> &rarr; <code>26.2.0</code></td>
+</tr>
+<!-- EEG -->
+<tr>
+  <td><strong>EEG</strong></td>
+  <td><strong>HBCD-MADE</strong></td>
+  <td><a href="https://hbcd-cbrain-processing.readthedocs.io/release_2.0/tools/made.html"><code>1.6.1</code></a> &rarr; <a href="https://hbcd-cbrain-processing.readthedocs.io/release_3.0/tools/made.html"><code>1.7.0</code></a></td>
+</tr>
+</tbody>
+</table>
+
+
 ## MRI Processing Updates
 
 ### Infant fMRIPrep & XCP-D
@@ -249,7 +283,7 @@ All structural and functional MRI data were reprocessed using updated versions o
 <tr>
   <td><strong>XCP-D</strong></td>
   <td>N/A</td>
-  <td><code>TBD</code> &rarr; <code>26.2.0</code> <!-- TODO: fill in Release 2 XCP-D version --></td>
+  <td><code>0.12.0</code> &rarr; <code>26.2.0</code> <!-- TODO: fill in Release 2 XCP-D version --></td>
   <td><code>0ef9c88a</code> &rarr; <code>7a4c379b</code></td>
 </tr>
 
@@ -328,8 +362,9 @@ In addition to the inclusion of more participant data, Release 3.0 also includes
 
 ## Derivative Availability by Visit
 
-The table below summarizes the number of participants with available derivatives for each processing pipeline, by study visit. Note that derivatives folders containing different hash IDs represent distinct processing workflows. (&mdash;) in cases where the processing workflow is not applicable: for example, Infant fMRIPrep run with M-CRIB-S for surface reconstruction (indicated by `hash-d902942d`) is only used for V02 data. In addition, participants may be represented across multiple visits and pipelines, so a sum of counts across versions represents the total number of unique participant sessions across the study, not unique participants.
+The table below summarizes the number of participants with available derivatives for each processing pipeline, by study visit. Note that derivatives folders containing different hash IDs represent distinct processing workflows. The &mdash; is displayed in cases where the processing workflow is not applicable: for example, Infant fMRIPrep run with M-CRIB-S for surface reconstruction (indicated by `hash-d902942d`) is only used for V02 data. In addition, participants may be represented across multiple visits and pipelines, so a sum of counts across versions represents the total number of unique participant sessions across the study, not unique participants.
 
+##### Imaging Pipelines
 <table class="compact-table-no-vertical-lines derivatives-table">
 <thead>
 <tr>
@@ -517,10 +552,58 @@ The table below summarizes the number of participants with available derivatives
 </tbody>
 </table>
 
+##### Biosensors & EEG/ECG Pipelines
 
-## Updated Processing Pipelines - TO DO
+<table class="compact-table-no-vertical-lines derivatives-table">
+<thead>
+<tr>
+  <th rowspan="2" scope="col">Modality</th>
+  <th rowspan="2" scope="col">Pipeline</th>
+  <th rowspan="2" scope="col">Derivatives Folder</th>
+  <th colspan="4" scope="colgroup" class="visit-group">Participant Count by Visit</th>
+</tr>
+<tr>
+  <th scope="col">V02</th>
+  <th scope="col">V03</th>
+  <th scope="col">V04</th>
+  <th scope="col">V06</th>
+</tr>
+</thead>
+<!-- Biosensors -->
+<tr>
+  <td class="modality">Biosensors</td>
+  <td>HBCD-Motion</td>
+  <td><code>hbcd_motion</code></td>
+  <td>2108</td>
+  <td>1462</td>
+  <td class="na">&mdash;</td>
+  <td class="na">&mdash;</td>
+</tr>
+<!-- ECG/EEG -->
+<tbody>
+<tr>
+  <td class="modality">ECG</td>
+  <td>HBCD-ECG</td>
+  <td><code>hbcd_ecg</code></td>
+  <td class="na">&mdash;</td>
+  <td>2,795</td>
+  <td>1,846</td>
+  <td>713</td>
+</tr>
+<tr>
+  <td class="modality">EEG</td>
+  <td>HBCD-MADE</td>
+  <td><code>made</code></td>
+  <td class="na">&mdash;</td>
+<td>2,767</td>
+<td>1,816</td>
+<td>694</td>
+</tr>
+</tbody>
+</table>
 
-HBCD-MADE derivatives processed through updated version v1.7.0
+
+---
 
 
 ## 3.0 Resolved Known Issues & Updates
