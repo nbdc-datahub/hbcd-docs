@@ -453,7 +453,7 @@ Imaging includes Magnetic Resonance Imaging (structural, functional, quantitativ
 <tr>
   <td><a href="neurocog/dit">Deferred Imitation Task</a></td>
   <td>Memory</td>
-  <td><code>ncl_ch_di_v06</code></td>
+  <td><code>ncl_ch_di__v06</code></td>
 </tr>
 
 <tr>
