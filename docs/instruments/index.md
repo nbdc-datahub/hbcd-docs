@@ -206,7 +206,7 @@ This page lists all instruments included in the current release, organized by do
   <tr>
     <td><a href="bcgi/erica">ERICA</a></td>
     <td>Emotional Regulation</td>
-    <td><code>mh_cg_erica</code></td>
+    <td><code>mh_cg_erica_3_9m_final</code>; <code>mh_cg_erica_fcm_adm_3_9m</code></td>
   </tr>
   <tr>
     <td><a href="bcgi/fad">FAD (GF6+)</a></td>
@@ -751,6 +751,11 @@ Wearable sensor data includes raw BIDS and processed <a href="sensors/wearsensor
   <td><a href="physhealth/nutrition">Nutrition Questionnaire (Infant/Child)</a></td>
   <td>Nutrition</td>
   <td><code>ph_cg_inq</code>; <code>ph_cg_cnq</code></td>
+</tr>
+<tr>
+  <td><a href="physhealth/pedsql">Pediatric Quality of Life (PEDsQL)</a></td>
+  <td>Pediatric Quality of Life</td>
+  <td><code>ph_cg_pedsql</code></td>
 </tr>
 <tr>
   <td><a href="physhealth/screenq">ScreenQ</a></td>
