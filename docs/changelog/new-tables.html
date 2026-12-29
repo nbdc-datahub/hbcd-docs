@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>New & Removed Tables in Release Data</title>
+<link rel="stylesheet" href="../css/tables.css">
 <style>
 body {
   font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
@@ -13,29 +14,18 @@ body {
   line-height: 1.5;
   color: #222;
 }
-.compact-table-no-vertical-lines th,
-.compact-table-no-vertical-lines td {
-  padding: 0.4rem 0.6rem;
-  border-bottom: 1px solid #e3e6e9;
-  text-align: left;
-  vertical-align: top;
-  word-break: break-word;
-}
-.compact-table-no-vertical-lines th { border-bottom: 2px solid #cfd4da; }
 code { font-size: 0.85em; background: #f1f3f5; padding: 0.1em 0.3em; border-radius: 3px; }
 
-.compact-table-no-vertical-lines {
-  width: 100%;
-  table-layout: fixed;
-  border-collapse: collapse;
-}
 
-.compact-table-no-vertical-lines .domain-row th {
-  text-align: left;
-  background: #eef1f4;
-  font-weight: 700;
-  padding: 0.5rem 0.75rem;
+
+/* Keep table names on one line; let the table size to its content */
+.compact-table-no-vertical-lines {
+  table-layout: auto;
 }
+.compact-table-no-vertical-lines td:first-child {
+  white-space: nowrap !important;
+}
+.table-scroll { overflow-x: auto; }
 
 .update-icon {
   display: inline-flex;
@@ -148,6 +138,7 @@ code { font-size: 0.85em; background: #f1f3f5; padding: 0.1em 0.3em; border-radi
 
 <div id="ki-empty" class="archive-empty">No matching tables found.</div>
 
+<div class="table-scroll">
 <table class="compact-table-no-vertical-lines" width="100%">
 <thead>
 <tr>
@@ -157,8 +148,8 @@ code { font-size: 0.85em; background: #f1f3f5; padding: 0.1em 0.3em; border-radi
 </tr>
 </thead>
 <tbody>
-<tr class="domain-row">
-<th colspan="3">Behavior &amp; Child-Caregiver Interaction</th>
+<tr class="table-group-row">
+<td colspan="3">Behavior &amp; Child-Caregiver Interaction</td>
 </tr>
 <tr>
 <td><code>mh_cg_erica_3_9m_final</code></td>
@@ -190,16 +181,16 @@ code { font-size: 0.85em; background: #f1f3f5; padding: 0.1em 0.3em; border-radi
 <td>ERICA (integrated into new <code>*_final</code> table)</td>
 <td><span class="update-icon update-removed" data-type="Removed" title="Removed" aria-label="Removed">&minus;</span></td>
 </tr>
-<tr class="domain-row">
-<th colspan="3">Biospecimens &amp; Omics</th>
+<tr class="table-group-row">
+<td colspan="3">Biospecimens &amp; Omics</td>
 </tr>
 <tr>
 <td><code>bio_bm_biosample_blood_results</code></td>
 <td>Blood PEth</td>
 <td><span class="update-icon update-new" data-type="New" title="New" aria-label="New">+</span></td>
 </tr>
-<tr class="domain-row">
-<th colspan="3">Demographics</th>
+<tr class="table-group-row">
+<td colspan="3">Demographics</td>
 </tr>
 <tr>
 <td><code>par_visit_data</code></td>
@@ -211,8 +202,8 @@ code { font-size: 0.85em; background: #f1f3f5; padding: 0.1em 0.3em; border-radi
 <td>Basic Demographics (see new Static Participant Info table)</td>
 <td><span class="update-icon update-removed" data-type="Removed" title="Removed" aria-label="Removed">&minus;</span></td>
 </tr>
-<tr class="domain-row">
-<th colspan="3">HBCD General</th>
+<tr class="table-group-row">
+<td colspan="3">HBCD General</td>
 </tr>
 <tr>
 <td><code>par_gd_dyn</code></td>
@@ -224,8 +215,8 @@ code { font-size: 0.85em; background: #f1f3f5; padding: 0.1em 0.3em; border-radi
 <td>Static Participant Information</td>
 <td><span class="update-icon update-new" data-type="New" title="New" aria-label="New">+</span></td>
 </tr>
-<tr class="domain-row">
-<th colspan="3">Neurocognition &amp; Language</th>
+<tr class="table-group-row">
+<td colspan="3">Neurocognition &amp; Language</td>
 </tr>
 <tr>
 <td><code>ncl_ch_cdiwsen</code></td>
@@ -247,8 +238,8 @@ code { font-size: 0.85em; background: #f1f3f5; padding: 0.1em 0.3em; border-radi
 <td>NIH Baby Toolbox</td>
 <td><span class="update-icon update-new" data-type="New" title="New" aria-label="New">+</span></td>
 </tr>
-<tr class="domain-row">
-<th colspan="3">Novel Tech &amp; Wearable Sensors</th>
+<tr class="table-group-row">
+<td colspan="3">Novel Tech &amp; Wearable Sensors</td>
 </tr>
 <tr>
 <td><code>nt_ch_biosensor_desc-kinematics_recording-20_motion</code></td>
@@ -290,8 +281,8 @@ code { font-size: 0.85em; background: #f1f3f5; padding: 0.1em 0.3em; border-radi
 <td>GABI Setup</td>
 <td><span class="update-icon update-new" data-type="New" title="New" aria-label="New">+</span></td>
 </tr>
-<tr class="domain-row">
-<th colspan="3">Physical Health</th>
+<tr class="table-group-row">
+<td colspan="3">Physical Health</td>
 </tr>
 <tr>
 <td><code>ph_cg_cnq</code></td>
@@ -303,24 +294,24 @@ code { font-size: 0.85em; background: #f1f3f5; padding: 0.1em 0.3em; border-radi
 <td>Pediatric Quality of Life (PEDsQL)</td>
 <td><span class="update-icon update-new" data-type="New" title="New" aria-label="New">+</span></td>
 </tr>
-<tr class="domain-row">
-<th colspan="3">Pregnancy &amp; Exposures (+SU)</th>
+<tr class="table-group-row">
+<td colspan="3">Pregnancy &amp; Exposures (+SU)</td>
 </tr>
 <tr>
 <td><code>pex_bm_assistv4</code></td>
 <td>ASSIST V4</td>
 <td><span class="update-icon update-new" data-type="New" title="New" aria-label="New">+</span></td>
 </tr>
-<tr class="domain-row">
-<th colspan="3">Social &amp; Environmental Determinants</th>
+<tr class="table-group-row">
+<td colspan="3">Social &amp; Environmental Determinants</td>
 </tr>
 <tr>
 <td><code>sed_cg_tic</code></td>
 <td>Transitions in Care Questionnaire</td>
 <td><span class="update-icon update-new" data-type="New" title="New" aria-label="New">+</span></td>
 </tr>
-<tr class="domain-row">
-<th colspan="3">Tabular Imaging</th>
+<tr class="table-group-row">
+<td colspan="3">Tabular Imaging</td>
 </tr>
 <tr>
 <td><code>img_qsirecon-dipydki_space-acpc_bundles-dsistudio_scalarstats_dki_ad</code></td>
@@ -499,6 +490,7 @@ code { font-size: 0.85em; background: #f1f3f5; padding: 0.1em 0.3em; border-radi
 </tr>
 </tbody>
 </table>
+</div>
 
 
 <script>
@@ -513,11 +505,11 @@ document.addEventListener("DOMContentLoaded", function () {
 
   if (!searchInput || !table) return;
 
-  // Single table: a "domain-row" subsection header precedes each domain's rows.
+  // Single table: a "table-group-row" subsection header precedes each domain's rows.
   // Data columns: 0 Table name | 1 Instrument | 2 Update Type
   const groups = [];
   table.querySelectorAll("tbody tr").forEach(row => {
-    if (row.classList.contains("domain-row")) {
+    if (row.classList.contains("table-group-row")) {
       groups.push({ header: row, domain: row.textContent.trim(), rows: [] });
     } else if (groups.length) {
       groups[groups.length - 1].rows.push(row);
