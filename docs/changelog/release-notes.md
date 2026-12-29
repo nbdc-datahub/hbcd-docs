@@ -27,6 +27,18 @@ caption.visually-hidden {
   font-weight: 600;
   color: #2a5d9f;
 }
+.file-data-badge {
+  display: inline-block;
+  margin-right: 0.6em;
+  padding: 0.1em 0.55em;
+  border-radius: 999px;
+  background: #f97316;
+  color: #fff;
+  font-size: 0.85em;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
 .release-banner .release-icon {
   margin-right: 8px;
   vertical-align: 1px;
@@ -130,89 +142,209 @@ caption.visually-hidden {
   </div>
 </div>
 
-## New Domain
-Through Release 2.1, the Demographics domain included two tables containing derived participant information, *Visit Info* (visit-specific information) and *Basic Demographics* (general participant information derived from SED Demographics and administrative records). For Release 3.0, the Demographics domain has been renamed **HBCD General**, with information organized into static and dynamic tables:
+## New Datasets
 
-- **Static Participant Information**: information that remains constant across visits, such as sex assigned at birth and race/ethnicity
-- **Dynamic Participant Information**: information that may change over time and is therefore represented longitudinally
+Release 3.0 includes over 10 new study measures as well as new tables provided in more readily available formats for analysis for existing measures (e.g. ERICA, QSIRecon, and MRI Scanner Information).
 
-## New Study Data
-
-See [New & Removed Tables in Release Data](new-tables.html) for a comprehensive list of all new and removed tables:
-
-- ERICA tables for 2.1 were integrated to create a single derived table for 3.0.
-- The Demographics domain and associated tables (`par_visit_data` and `sed_basic_demographics`) were removed; this has been replaced with the HBCD General Domain containing Static and Dynamic Participant Information datasets that generally correspond to these.
-
-
-Release data now include the addition of the following measures, expanded data types, and/or versions:
-
-<table class="table-no-vertical-lines">
+### Tabulated Data
+<table class="compact-table-no-vertical-lines" width="100%">
 <thead>
 <tr>
-<th width="35%">Domain</th>
-<th>Measure</th>
+<th>Domain</th>
+<th>Instrument</th>
+<th>Table name</th>
 </tr>
 </thead>
 <tbody>
+<tr>
+<td rowspan="3">
+<i class="fa fa-people-arrows table-icon-left"></i>
+<a href="../../instruments/#behavior-caregiver-child-interaction">Behavior &amp; CH-CG Interaction</a></td>
+<td>ERICA<sup><a href="#fn1" id="fnref1">1</a></sup></td>
+<td><code>mh_cg_erica_3_9m_final</code>/<code>mh_cg_erica_fcm_adm_3_9m</code> <i>(Final/Admin)</i></td>
 </tr>
 <tr>
-<td rowspan="2">
-<i class="fa fa-people-arrows table-icon-left"></i>
-<a href="../../instruments/#behavior-caregiver-child-interaction">Behavior &amp; Child-Caregiver Interaction</a></td>
-<td>MAPS-EASI- Toddler</td>
+<td>MAPS-EASI (Toddler)</td>
+<td><code>mh_cg_mapstl__easi</code></td>
 </tr>
-<tr><td>Modified Checklist for Autism in Toddlers (MCHAT)</td></tr>
+<tr>
+<td>MCHAT</td>
+<td><code>mh_ch_mchat</code></td>
+</tr>
 <tr>
 <td>
 <i class="fa fa-vial table-icon-left"></i>
-<a href="../../instruments/#biospecimen-omics">Biospecimen & Omics</a></td>
-<td>USDTL Blood Toxicology</td></tr>
+<a href="../../instruments/#biospecimen-omics">Biospecimens &amp; Omics</a></td>
+<td>Blood PEth</td>
+<td><code>bio_bm_biosample_blood_results</code></td>
+</tr>
+<tr>
+<td rowspan="2">
+<i class="fas fa-id-card table-icon-left"></i>
+<a href="../../instruments/#hbcd-general">HBCD General</a><sup><a href="#fn2" id="fnref2">2</a></sup></td>
+<td>Dynamic Participant Information</td>
+<td><code>par_gd_dyn</code></td>
+</tr>
+<tr>
+<td>Static Participant Information</td>
+<td><code>par_gd_stc</code></td>
+</tr>
+<tr>
+<td rowspan="3">
+<i class="fa-solid fa-puzzle-piece table-icon-left"></i>
+<a href="../../instruments/#neurocognition-language">Neurocognition &amp; Language</a></td>
+<td>MacArthur-Bates CDI-2 Language</td>
+<td><code>ncl_ch_cdiwsen</code>/<code>ncl_ch_cdiwses</code> <i>(English/Spanish)</i></td>
+</tr>
+<tr>
+<td>Deferred Imitation Task</td>
+<td><code>ncl_ch_di__v06</code></td>
+</tr>
+<tr>
+<td>NIH Baby Toolbox</td>
+<td><code>ncl_ch_nbtb</code></td>
+</tr>
+<tr>
+<td rowspan="3">
+<i class="fa fa-microchip table-icon-left"></i>
+<a href="../../instruments/#novel-technologies-wearable-sensors">Novel Tech &amp; Wearables</a></td>
+<td>Infant Leg Motion</td>
+<td><details class="name-list">
+<summary>Show table names</summary>
+<code>nt_ch_biosensor_desc-kinematics_recording-20_motion</code><br>
+    <code>nt_ch_biosensor_desc-kinematics_recording-25_motion</code><br>
+    <code>nt_ch_biosensor_leg-left_desc-accelerationpa_summary</code><br>
+    <code>nt_ch_biosensor_leg-left_desc-jerkpa_summary</code><br>
+    <code>nt_ch_biosensor_leg-right_desc-accelerationpa_summary</code><br>
+    <code>nt_ch_biosensor_leg-right_desc-jerkpa_summary</code>
+</details></td>
+</tr>
+<tr>
+<td rowspan="2">Infant Heart Rate</td>
+<td><code>nt_pa_gabi_rcpt</code>/<code>nt_pa_gabi_setup</code> <i>(Receipt/Setup)</i></td>
+</tr>
+<tr>
+<td>Raw file-based data in BIDS format</td>
+</tr>
+<tr>
+<td rowspan="2">
+<i class="fa fa-heart-pulse table-icon-left"></i>
+<a href="../../instruments/#physical-health">Physical Health</a></td>
+<td>Child Nutrition Questionnaire</td>
+<td><code>ph_cg_cnq</code></td>
+</tr>
+<tr>
+<td>Pediatric Quality of Life (PEDsQL)</td>
+<td><code>ph_cg_pedsql</code></td>
+</tr>
+<tr>
+<td>
+<i class="fa-solid fa-baby table-icon-left"></i>
+<a href="../../instruments/#pregnancy-exposure-including-substance-use">Pregnancy &amp; Exposures (+SU)</a></td>
+<td>ASSIST V4</td>
+<td><code>pex_bm_assistv4</code></td>
+</tr>
+<tr>
+<td>
+<i class="fas fa-city table-icon-left"></i>
+<a href="../../instruments/#social-environmental-determinants">Social &amp; Env Determinants</a></td>
+<td>Transitions in Care Questionnaire</td>
+<td><code>sed_cg_tic</code></td>
+</tr>
+<tr>
+<td rowspan="3">
+<i class="fa fa-brain table-icon-left"></i>
+<a href="../../instruments/#imaging">Imaging</a></td>
+<td>Diffusion MRI- QSIRecon tables</td>
+<td><details class="name-list">
+<summary>Show table names</summary>
+<code>img_qsirecon-dipydki_space-acpc_bundles-dsistudio_scalarstats_dki_ad</code><br>
+    <code>img_qsirecon-dipydki_space-acpc_bundles-dsistudio_scalarstats_dki_ak</code><br>
+    <code>img_qsirecon-dipydki_space-acpc_bundles-dsistudio_scalarstats_dki_fa</code><br>
+    <code>img_qsirecon-dipydki_space-acpc_bundles-dsistudio_scalarstats_dki_kfa</code><br>
+    <code>img_qsirecon-dipydki_space-acpc_bundles-dsistudio_scalarstats_dki_md</code><br>
+    <code>img_qsirecon-dipydki_space-acpc_bundles-dsistudio_scalarstats_dki_mk</code><br>
+    <code>img_qsirecon-dipydki_space-acpc_bundles-dsistudio_scalarstats_dki_mkt</code><br>
+    <code>img_qsirecon-dipydki_space-acpc_bundles-dsistudio_scalarstats_dki_rd</code><br>
+    <code>img_qsirecon-dipydki_space-acpc_bundles-dsistudio_scalarstats_dki_rk</code><br>
+    <code>img_qsirecon-dsistudio_space-acpc_bundles-dsistudio_scalarstats_ad</code><br>
+    <code>img_qsirecon-dsistudio_space-acpc_bundles-dsistudio_scalarstats_dti_fa</code><br>
+    <code>img_qsirecon-dsistudio_space-acpc_bundles-dsistudio_scalarstats_gfa</code><br>
+    <code>img_qsirecon-dsistudio_space-acpc_bundles-dsistudio_scalarstats_iso</code><br>
+    <code>img_qsirecon-dsistudio_space-acpc_bundles-dsistudio_scalarstats_md</code><br>
+    <code>img_qsirecon-dsistudio_space-acpc_bundles-dsistudio_scalarstats_qa</code><br>
+    <code>img_qsirecon-dsistudio_space-acpc_bundles-dsistudio_scalarstats_rd</code><br>
+    <code>img_qsirecon-dsistudio_space-acpc_bundles-dsistudio_scalarstats_rd1</code><br>
+    <code>img_qsirecon-dsistudio_space-acpc_bundles-dsistudio_scalarstats_rd2</code><br>
+    <code>img_qsirecon-tortoise-model-mapmri_space-acpc_bundles-dsistudio_scalarstats_ad</code><br>
+    <code>img_qsirecon-tortoise-model-mapmri_space-acpc_bundles-dsistudio_scalarstats_fa</code><br>
+    <code>img_qsirecon-tortoise-model-mapmri_space-acpc_bundles-dsistudio_scalarstats_li</code><br>
+    <code>img_qsirecon-tortoise-model-mapmri_space-acpc_bundles-dsistudio_scalarstats_ng</code><br>
+    <code>img_qsirecon-tortoise-model-mapmri_space-acpc_bundles-dsistudio_scalarstats_ngpar</code><br>
+    <code>img_qsirecon-tortoise-model-mapmri_space-acpc_bundles-dsistudio_scalarstats_ngperp</code><br>
+    <code>img_qsirecon-tortoise-model-mapmri_space-acpc_bundles-dsistudio_scalarstats_pa</code><br>
+    <code>img_qsirecon-tortoise-model-mapmri_space-acpc_bundles-dsistudio_scalarstats_path</code><br>
+    <code>img_qsirecon-tortoise-model-mapmri_space-acpc_bundles-dsistudio_scalarstats_rd</code><br>
+    <code>img_qsirecon-tortoise-model-mapmri_space-acpc_bundles-dsistudio_scalarstats_rtap</code><br>
+    <code>img_qsirecon-tortoise-model-mapmri_space-acpc_bundles-dsistudio_scalarstats_rtop</code><br>
+    <code>img_qsirecon-tortoise-model-mapmri_space-acpc_bundles-dsistudio_scalarstats_rtpp</code><br>
+    <code>img_qsirecon-tortoise-model-tensor_space-acpc_bundles-dsistudio_scalarstats_ad</code><br>
+    <code>img_qsirecon-tortoise-model-tensor_space-acpc_bundles-dsistudio_scalarstats_fa</code><br>
+    <code>img_qsirecon-tortoise-model-tensor_space-acpc_bundles-dsistudio_scalarstats_li</code><br>
+    <code>img_qsirecon-tortoise-model-tensor_space-acpc_bundles-dsistudio_scalarstats_rd</code>
+</details></td>
+</tr>
+<tr>
+<td>MRI Scanner Information<sup><a href="#fn3" id="fnref3">3</a></sup></td>
+<td><code>mri_gd_info</code></td>
+</tr>
+</tbody>
+</table>
+
+<div class="footnotes">
+<ol>
+<li id="fn1">The two separate ERICA tables for codes (<code>mh_cg_erica_3_9m</code>) and reliabilty (<code>mh_cg_erica_rel_3_9m</code>) were integrated and replaced with a single derived table for 3.0 (<code>mh_cg_erica_3_9m_final</code>). ERICA also includes a new table with information on language of administration (<code>mh_cg_erica_fcm_adm_3_9m</code>).<a href="#fnref1" aria-label="Back to table">&#8617;</a></li>
+<li id="fn2">The Demographics domain was renamed to HBCD General and its tables were supplanted by two newly organized tables for Dynamic and Static Participant Information. See <a href="#new-domain-hbcd-general">section below</a> for details. <a href="#fnref2" aria-label="Back to table">&#8617;</a></li>
+<li id="fn3">MRI scanner information in prior releases was only available within individual SCANS tsv files located in participant- and session-specific raw BIDS folders. This information is now additionally provided as single tsv file consolidated across the raw BIDS dataset.<a href="#fnref3" aria-label="Back to table">&#8617;</a></li>
+</ol>
+</div>
+
+### File-Based Data
+
+<table class="compact-table-no-vertical-lines" width="100%">
+<thead>
+<tr>
+<th>Domain</th>
+<th>Update</th>
+</tr>
+</thead>
+<tbody>
 <tr>
 <td>
 <i class="fa-solid fa-file-waveform table-icon-left"></i>
 <a href="../../instruments/#eeg">EEG</a></td>
-<td>HBCD ECG pipeline derivatives</td></tr>
-<tr>
-<td rowspan="4">
-<i class="fa fa-brain table-icon-left"></i>
-<a href="../../instruments/#imaging">Imaging</a></td>
-<td>Source DICOMs for all imaging modalities</td>
-</tr>
-<tr><td>Scanner information from raw BIDS SCANS TSV files consolidated into <code>mri_gd_info</code></td></tr>
-<tr><td><a href="https://modelarrayio.readthedocs.io/en/latest/">ModelArrayIO</a> outputs for XCP-D for efficient voxel-wise statistical modeling</td></tr>
-<tr><td>Tabulated pipeline derivatives for QSIRecon</td></tr>
-<tr>
-<td rowspan="2">
-<i class="fa-solid fa-puzzle-piece table-icon-left"></i>
-<a href="../../instruments/#neurocognition-language">Neurocognition & Language</a></td>
-<td>Deferred Imitation Task: Gong and Berry-Go-Round</td>
-</tr>
-<tr><td>MacArthur-Bates CDI-2 Language</td></tr>
-<tr>
-<td>
-<i class="fa fa-microchip table-icon-left"></i>
-<a href="../../instruments/#novel-technologies-wearable-sensors">Novel Technology & Wearable Sensors</a></td>
-<td>GABI (infant heart rate) raw BIDS data</td>
+<td>Addition of ECG data processed through HBCD-ECG pipeline</td>
 </tr>
 <tr>
-<td rowspan="3">
-<i class="fa fa-heart-pulse table-icon-left"></i>
-<a href="../../instruments/#physical-health">Physical Health</a></td>
-<td>Child Nutrition Questionnaire</td>
+<td rowspan="2"><i class="fa fa-brain table-icon-left"></i><a href="../../instruments/#imaging">Imaging</a></td>
+<td>Inclusion of source DICOMs for all imaging modalities</td>
 </tr>
-<tr><td>PEDsQL</td></tr>
-<tr><td>Med History V1 - addition of V06</td></tr>
-
 <tr>
-<td rowspan="2">
-<i class="fas fa-city table-icon-left"></i>
-<a href="../../instruments/#social-environmental-determinants">Social & Environmental Determinants</a></td>
-<td>V6 Adult and V6 Child Demographics</td>
+<td><a href="https://modelarrayio.readthedocs.io/en/latest/">ModelArrayIO</a> outputs for XCP-D for efficient voxel-wise statistical modeling</td>
 </tr>
-<tr><td>Addition of Geocoded Linkage (GLED) from Home and Work Addresses</td></tr>
-
 </tbody>
 </table>
+
+
+
+
+
+
+## New Domain: HBCD General
+Through Release 2.1, the **Demographics** domain included two tables containing derived participant information, *Visit Information* (`par_visit_data`) and *Basic Demographics* (`sed_basic_demographics`). For Release 3.0, the Demographics domain and associated tables were removed and replaced with **HBCD General**, with information reorganized into the following tables:
+
+- **Dynamic Participant Information** (`par_gd_dyn`): information that may change over time and is therefore represented longitudinally
+- **Static Participant Information** (`par_gd_stc`): information that remains constant across visits, such as sex assigned at birth and race/ethnicity
 
 ## Updated Pipeline Versions
 
@@ -1092,3 +1224,4 @@ Prior release notes are available via prior versions of this site as follows (al
 </tr>
 </tbody>
 </table>
+
