@@ -186,23 +186,13 @@ mark { background: #fff3a3; padding: 0; }
 </tr>
 <tr>
 <td><span class="update-label update-new" data-type="New">New</span></td>
-<td><code>mh_cg_erica_fcm_adm_3_9m</code></td>
-<td>ERICA <i>(3-9M Administration)</i></td>
-</tr>
-<tr>
-<td><span class="update-label update-removed" data-type="Removed">Removed</span></td>
-<td><code>mh_cg_erica_rel_3_9m</code></td>
-<td>ERICA <i>(3-9M Codes Reliability table)</i></td>
-</tr>
-<tr>
-<td><span class="update-label update-removed" data-type="Removed">Removed</span></td>
-<td><code>mh_cg_erica_3_9m</code></td>
-<td>ERICA <i>(3-9M Codes table)</i></td>
+<td><code>mh_cg_erica_3_9m_final</code></td>
+<td>ERICA <i>(3-9M Final Derived Codes)</i></td>
 </tr>
 <tr>
 <td><span class="update-label update-new" data-type="New">New</span></td>
-<td><code>mh_cg_erica_3_9m_final</code></td>
-<td>ERICA <i>(3-9M Final Derived Codes)</i></td>
+<td><code>mh_cg_erica_fcm_adm_3_9m</code></td>
+<td>ERICA <i>(3-9M Administration)</i></td>
 </tr>
 <tr>
 <td><span class="update-label update-new" data-type="New">New</span></td>
@@ -213,6 +203,16 @@ mark { background: #fff3a3; padding: 0; }
 <td><span class="update-label update-new" data-type="New">New</span></td>
 <td><code>mh_ch_mchat</code></td>
 <td>MCHAT</td>
+</tr>
+<tr>
+<td><span class="update-label update-removed" data-type="Removed">Removed</span></td>
+<td><code>mh_cg_erica_3_9m</code></td>
+<td>ERICA <i>(3-9M Codes table)</i></td>
+</tr>
+<tr>
+<td><span class="update-label update-removed" data-type="Removed">Removed</span></td>
+<td><code>mh_cg_erica_rel_3_9m</code></td>
+<td>ERICA <i>(3-9M Codes Reliability table)</i></td>
 </tr>
 <tr class="table-group-row">
 <td colspan="3">Biospecimens &amp; Omics</td>
@@ -227,13 +227,13 @@ mark { background: #fff3a3; padding: 0; }
 </tr>
 <tr>
 <td><span class="update-label update-removed" data-type="Removed">Removed</span></td>
-<td><code>sed_basic_demographics</code></td>
-<td>Basic Demographics</td>
+<td><code>par_visit_data</code></td>
+<td>Visit Information</td>
 </tr>
 <tr>
 <td><span class="update-label update-removed" data-type="Removed">Removed</span></td>
-<td><code>par_visit_data</code></td>
-<td>Visit Information</td>
+<td><code>sed_basic_demographics</code></td>
+<td>Basic Demographics</td>
 </tr>
 <tr class="table-group-row">
 <td colspan="3">HBCD General</td>
@@ -274,6 +274,14 @@ mark { background: #fff3a3; padding: 0; }
 <tr class="table-group-row">
 <td colspan="3">Novel Tech &amp; Wearable Sensors</td>
 </tr>
+<tr class="expandable-row" data-count="6">
+<td><span class="update-label update-new" data-type="New">New</span></td>
+<td><button type="button" class="expand-toggle" aria-expanded="false" aria-label="Show all 6 Infant Leg Motion table names"><span class="expand-arrow" aria-hidden="true">&#9656;</span> <code>nt_ch_biosensor_*</code></button></td>
+<td>Infant Leg Motion <i>(tabulated HBCD-Motion pipeline derivatives)</i></td>
+</tr>
+<tr class="expand-detail-row" style="display:none">
+<td colspan="3"><pre class="table-list"><code><span class="member">nt_ch_biosensor_desc-kinematics_recording-20_motion</span><span class="member">nt_ch_biosensor_desc-kinematics_recording-25_motion</span><span class="member">nt_ch_biosensor_leg-left_desc-accelerationpa_summary</span><span class="member">nt_ch_biosensor_leg-left_desc-jerkpa_summary</span><span class="member">nt_ch_biosensor_leg-right_desc-accelerationpa_summary</span><span class="member">nt_ch_biosensor_leg-right_desc-jerkpa_summary</span></code></pre></td>
+</tr>
 <tr>
 <td><span class="update-label update-new" data-type="New">New</span></td>
 <td><code>nt_pa_gabi_rcpt</code></td>
@@ -283,14 +291,6 @@ mark { background: #fff3a3; padding: 0; }
 <td><span class="update-label update-new" data-type="New">New</span></td>
 <td><code>nt_pa_gabi_setup</code></td>
 <td>GABI Setup</td>
-</tr>
-<tr class="expandable-row" data-count="6">
-<td><span class="update-label update-new" data-type="New">New</span></td>
-<td><button type="button" class="expand-toggle" aria-expanded="false" aria-label="Show all 6 Infant Leg Motion table names"><span class="expand-arrow" aria-hidden="true">&#9656;</span> <code>nt_ch_biosensor_*</code></button></td>
-<td>Infant Leg Motion <i>(tabulated HBCD-Motion pipeline derivatives)</i></td>
-</tr>
-<tr class="expand-detail-row" style="display:none">
-<td colspan="3"><pre class="table-list"><code><span class="member">nt_ch_biosensor_desc-kinematics_recording-20_motion</span><span class="member">nt_ch_biosensor_desc-kinematics_recording-25_motion</span><span class="member">nt_ch_biosensor_leg-left_desc-accelerationpa_summary</span><span class="member">nt_ch_biosensor_leg-left_desc-jerkpa_summary</span><span class="member">nt_ch_biosensor_leg-right_desc-accelerationpa_summary</span><span class="member">nt_ch_biosensor_leg-right_desc-jerkpa_summary</span></code></pre></td>
 </tr>
 <tr class="table-group-row">
 <td colspan="3">Physical Health</td>
@@ -324,6 +324,11 @@ mark { background: #fff3a3; padding: 0; }
 <tr class="table-group-row">
 <td colspan="3">Imaging</td>
 </tr>
+<tr>
+<td><span class="update-label update-new" data-type="New">New</span></td>
+<td><code>mri_gd_info</code></td>
+<td>MRI Scanner Information</td>
+</tr>
 <tr class="expandable-row" data-count="34">
 <td><span class="update-label update-new" data-type="New">New</span></td>
 <td><button type="button" class="expand-toggle" aria-expanded="false" aria-label="Show all 34 QSIRecon table names"><span class="expand-arrow" aria-hidden="true">&#9656;</span> <code>img_qsirecon-*</code></button></td>
@@ -332,11 +337,7 @@ mark { background: #fff3a3; padding: 0; }
 <tr class="expand-detail-row" style="display:none">
 <td colspan="3"><pre class="table-list"><code><span class="member">img_qsirecon-dipydki_space-acpc_bundles-dsistudio_scalarstats_dki_ad</span><span class="member">img_qsirecon-dipydki_space-acpc_bundles-dsistudio_scalarstats_dki_ak</span><span class="member">img_qsirecon-dipydki_space-acpc_bundles-dsistudio_scalarstats_dki_fa</span><span class="member">img_qsirecon-dipydki_space-acpc_bundles-dsistudio_scalarstats_dki_kfa</span><span class="member">img_qsirecon-dipydki_space-acpc_bundles-dsistudio_scalarstats_dki_md</span><span class="member">img_qsirecon-dipydki_space-acpc_bundles-dsistudio_scalarstats_dki_mk</span><span class="member">img_qsirecon-dipydki_space-acpc_bundles-dsistudio_scalarstats_dki_mkt</span><span class="member">img_qsirecon-dipydki_space-acpc_bundles-dsistudio_scalarstats_dki_rd</span><span class="member">img_qsirecon-dipydki_space-acpc_bundles-dsistudio_scalarstats_dki_rk</span><span class="member">img_qsirecon-dsistudio_space-acpc_bundles-dsistudio_scalarstats_ad</span><span class="member">img_qsirecon-dsistudio_space-acpc_bundles-dsistudio_scalarstats_dti_fa</span><span class="member">img_qsirecon-dsistudio_space-acpc_bundles-dsistudio_scalarstats_gfa</span><span class="member">img_qsirecon-dsistudio_space-acpc_bundles-dsistudio_scalarstats_iso</span><span class="member">img_qsirecon-dsistudio_space-acpc_bundles-dsistudio_scalarstats_md</span><span class="member">img_qsirecon-dsistudio_space-acpc_bundles-dsistudio_scalarstats_qa</span><span class="member">img_qsirecon-dsistudio_space-acpc_bundles-dsistudio_scalarstats_rd</span><span class="member">img_qsirecon-dsistudio_space-acpc_bundles-dsistudio_scalarstats_rd1</span><span class="member">img_qsirecon-dsistudio_space-acpc_bundles-dsistudio_scalarstats_rd2</span><span class="member">img_qsirecon-tortoise-model-mapmri_space-acpc_bundles-dsistudio_scalarstats_ad</span><span class="member">img_qsirecon-tortoise-model-mapmri_space-acpc_bundles-dsistudio_scalarstats_fa</span><span class="member">img_qsirecon-tortoise-model-mapmri_space-acpc_bundles-dsistudio_scalarstats_li</span><span class="member">img_qsirecon-tortoise-model-mapmri_space-acpc_bundles-dsistudio_scalarstats_ng</span><span class="member">img_qsirecon-tortoise-model-mapmri_space-acpc_bundles-dsistudio_scalarstats_ngpar</span><span class="member">img_qsirecon-tortoise-model-mapmri_space-acpc_bundles-dsistudio_scalarstats_ngperp</span><span class="member">img_qsirecon-tortoise-model-mapmri_space-acpc_bundles-dsistudio_scalarstats_pa</span><span class="member">img_qsirecon-tortoise-model-mapmri_space-acpc_bundles-dsistudio_scalarstats_path</span><span class="member">img_qsirecon-tortoise-model-mapmri_space-acpc_bundles-dsistudio_scalarstats_rd</span><span class="member">img_qsirecon-tortoise-model-mapmri_space-acpc_bundles-dsistudio_scalarstats_rtap</span><span class="member">img_qsirecon-tortoise-model-mapmri_space-acpc_bundles-dsistudio_scalarstats_rtop</span><span class="member">img_qsirecon-tortoise-model-mapmri_space-acpc_bundles-dsistudio_scalarstats_rtpp</span><span class="member">img_qsirecon-tortoise-model-tensor_space-acpc_bundles-dsistudio_scalarstats_ad</span><span class="member">img_qsirecon-tortoise-model-tensor_space-acpc_bundles-dsistudio_scalarstats_fa</span><span class="member">img_qsirecon-tortoise-model-tensor_space-acpc_bundles-dsistudio_scalarstats_li</span><span class="member">img_qsirecon-tortoise-model-tensor_space-acpc_bundles-dsistudio_scalarstats_rd</span></code></pre></td>
 </tr>
-<tr>
-<td><span class="update-label update-new" data-type="New">New</span></td>
-<td><code>mri_gd_info</code></td>
-<td>MRI Scanner Information</td>
-</tr>
+
 </tbody>
 </table>
 
