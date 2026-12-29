@@ -335,7 +335,7 @@ Through Release 2.1, the **Demographics** domain included two tables containing 
 - **Dynamic Participant Information** (`par_gd_dyn`): information that may change over time and is therefore represented longitudinally
 - **Static Participant Information** (`par_gd_stc`): information that remains constant across visits, such as sex assigned at birth and race/ethnicity
 
-## Updated Pipeline Versions
+## New & Updated Pipeline Outputs
 
 The following data was reprocessed for 3.0 using updated pipeline versions. Full processing specifications for each pipeline can be found in the external HBCD Processing Documentation under 'Tools' (see sites for [Release 2.0](https://hbcd-cbrain-processing.readthedocs.io/release_2.0/tool_details.html#tool-names) and [Release 3.0](https://hbcd-cbrain-processing.readthedocs.io/release_3.0/tool_details.html#tool-in-cbrain)).
 
@@ -360,6 +360,11 @@ The following data was reprocessed for 3.0 using updated pipeline versions. Full
   <td><code>0.12.0</code> &rarr; <code>26.2.0</code></td>
 </tr>
 <!-- EEG -->
+<tr>
+  <td><strong>ECG</strong></td>
+  <td><strong>HBCD-ECG</strong></td>
+  <td><i>New for 3.0</i>: <a href="https://hbcd-cbrain-processing.readthedocs.io/release_3.0/tools/hbcd_ecg.html"><code>1.0.0</code></a></td>
+</tr>
 <tr>
   <td><strong>EEG</strong></td>
   <td><strong>HBCD-MADE</strong></td>
@@ -420,6 +425,8 @@ All structural and functional MRI data were reprocessed using updated versions o
 
 #### Derivative Folder Name Changes
 The table below summarizes the corresponding changes to derivative folder names between releases. Note that XCP-D derivative folder names include both the Infant fMRIPrep and XCP-D hash IDs, separated by a `+`, following the pattern `xcp_d-<Infant fMRIPrep hash>+<XCP-D hash>`.
+
+Also a portion of imaging and EEG file names changed due to all table names being converted to lower case. Download this csv file to view:  [3.0-Updated_Table_Names-Change_in_Case](../resources/3.0-Updated_Table_Names-Change_in_Case.csv).
 
 <table class="table-no-vertical-lines" width="100%">
 <caption class="visually-hidden">Derivative folder names, Release 2 and Release 3</caption>
