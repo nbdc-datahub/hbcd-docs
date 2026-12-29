@@ -142,8 +142,25 @@ caption.visually-hidden {
   </div>
 </div>
 
-## New Datasets
+## At a Glance
 
+<!-- SUGGESTION: readers currently reach the Release 2 -> 3 breaking change (hash IDs / folder names) only after ~350 lines. Surface it and the headline changes first. -->
+<div class="banner data-warning">
+<span class="emoji"><i class="fas fa-exclamation-triangle"></i></span>
+<span class="text"><b>Upgrading from Release 2?</b> Derivative hash IDs and folder names changed for all MRI data. Update any existing scripts before running them on Release 3 data. See <a href="#pipeline-version-hash-id-changes">Pipeline Version &amp; Hash ID Changes</a>.</span>
+</div>
+<p></p>
+
+<ul class="at-a-glance">
+<li><b>New datasets:</b> new tabulated tables and file-based data. See <a href="#new-datasets">New Datasets</a>.</li>
+<li><b>New domain:</b> <i>Demographics</i> is replaced by <i>HBCD General</i>. See <a href="#new-domain-hbcd-general">New Domain: HBCD General</a>.</li>
+<li><b>Reprocessed:</b> updated pipeline versions, including Infant fMRIPrep and XCP-D. See <a href="#updated-pipeline-versions">Updated Pipeline Versions</a>.</li>
+<li><b>Added processing:</b> T1w-only sessions at V04 and V06, ECG pipeline outputs, ModelArrayIO outputs. See <a href="#additional-t1w-only-processing">T1w-only processing</a>.</li>
+<li><b>Resolved issues:</b> see <a href="#30-resolved-known-issues-updates">3.0 Resolved Known Issues &amp; Updates</a>.</li>
+<li><b>Inclusion rules:</b> see <a href="#exclusion-criteria-filters">Exclusion Criteria &amp; Filters</a>.</li>
+</ul>
+
+## New Datasets
 Release 3.0 includes over 10 new study measures as well as new tables provided in more readily available formats for analysis for existing measures (e.g. ERICA, QSIRecon, and MRI Scanner Information).
 
 <table class="compact-table-no-vertical-lines" width="100%">
@@ -160,9 +177,7 @@ Release 3.0 includes over 10 new study measures as well as new tables provided i
 <i class="fa fa-people-arrows table-icon-left"></i>
 <a href="../../instruments/#behavior-caregiver-child-interaction">Behavior &amp; CH-CG Interaction</a></td>
 <td>ERICA<sup><a href="#fn1" id="fnref1">1</a></sup></td>
-<td><code>mh_cg_erica_3_9m_final</code> <br> <code>mh_cg_erica_fcm_adm_3_9m</code></td>
-<!-- <td><code>mh_cg_erica_3_9m_final</code> <i>(Final)</i><br>
-    <code>mh_cg_erica_fcm_adm_3_9m</code> <i>(Admin)</i></td> -->
+<td><code>mh_cg_erica_3_9m_final</code>; <code>mh_cg_erica_fcm_adm_3_9m</code></td>
 </tr>
 <tr>
 <td>MAPS-EASI (Toddler)</td>
@@ -183,8 +198,8 @@ Release 3.0 includes over 10 new study measures as well as new tables provided i
 <td>
 <i class="fa-solid fa-file-waveform table-icon-left"></i>
 <a href="../../instruments/#eeg">EEG</a></td>
-<td>Processed ECG data (HBCD-ECG pipeline)</td>
-<td><i>(File-based pipeline derivatives)</i></td>
+<td>Processed ECG dataset</td>
+<td><i>File-based HBCD-ECG pipeline derivatives</i></td>
 </tr>
 <tr>
 <td rowspan="2">
@@ -202,8 +217,7 @@ Release 3.0 includes over 10 new study measures as well as new tables provided i
 <i class="fa-solid fa-puzzle-piece table-icon-left"></i>
 <a href="../../instruments/#neurocognition-language">Neurocognition &amp; Language</a></td>
 <td>MacArthur-Bates CDI-2 Language</td>
-<td><code>ncl_ch_cdiwsen</code> <br> <code>ncl_ch_cdiwses</code></td>
-<!-- <td><code>ncl_ch_cdiwsen</code>/<code>ncl_ch_cdiwses</code> <i>(EN/ES)</i></td> -->
+<td><code>ncl_ch_cdiwsen</code>; <code>ncl_ch_cdiwses</code></td>
 </tr>
 <tr>
 <td>Deferred Imitation Task</td>
@@ -230,11 +244,10 @@ Release 3.0 includes over 10 new study measures as well as new tables provided i
 </tr>
 <tr>
 <td rowspan="2">Infant Heart Rate</td>
-<td><code>nt_pa_gabi_rcpt</code> <br> <code>nt_pa_gabi_setup</code></td>
-<!-- <td><code>nt_pa_gabi_rcpt</code>/<code>nt_pa_gabi_setup</code> <i>(Receipt/Setup)</i></td> -->
+<td><code>nt_pa_gabi_rcpt</code>; <code>nt_pa_gabi_setup</code></td>
 </tr>
 <tr>
-<td><i>(File-based raw BIDS data)</i></td>
+<td><i>File-based raw BIDS data</i></td>
 </tr>
 <tr>
 <td rowspan="2">
@@ -305,13 +318,12 @@ Release 3.0 includes over 10 new study measures as well as new tables provided i
 </details></td>
 </tr>
 <tr>
-<td>Imaging DICOMs</td>
-<td><i>(File-based source data)</i></td>
+<td>Source DICOMs</td>
+<td><i>File-based source data for all modalities</i></td>
 </tr>
 <tr>
 <td>XCP-D ModelArrayIO</td>
-<!-- <td>XCP-D ModelArrayIO pipeline outputs for XCP-D for efficient voxel-wise statistical modeling</td> -->
-<td><i>(File-based pipeline derivatives)</i></td>
+<td><i>File-based pipeline derivatives</i></td>
 </tr>
 <tr>
 <td>MRI Scanner Information<sup><a href="#fn3" id="fnref3">3</a></sup></td>
@@ -322,12 +334,11 @@ Release 3.0 includes over 10 new study measures as well as new tables provided i
 
 <div class="footnotes">
 <ol>
-<li id="fn1">The two separate ERICA tables for codes (<code>mh_cg_erica_3_9m</code>) and reliabilty (<code>mh_cg_erica_rel_3_9m</code>) were integrated and replaced with a single derived table for 3.0 (<code>mh_cg_erica_3_9m_final</code>). ERICA also includes a new table with information on language of administration (<code>mh_cg_erica_fcm_adm_3_9m</code>).<a href="#fnref1" aria-label="Back to table">&#8617;</a></li>
+<li id="fn1">The two separate ERICA tables for codes (<code>mh_cg_erica_3_9m</code>) and reliabilty (<code>mh_cg_erica_rel_3_9m</code>) in Release 2 were integrated and replaced with a single derived table for 3.0 (<code>mh_cg_erica_3_9m_final</code>). ERICA also includes a new table with information on language of administration (<code>mh_cg_erica_fcm_adm_3_9m</code>).<a href="#fnref1" aria-label="Back to table">&#8617;</a></li>
 <li id="fn2">The Demographics domain was renamed to HBCD General and its tables were supplanted by two newly organized tables for Dynamic and Static Participant Information. See <a href="#new-domain-hbcd-general">section below</a> for details. <a href="#fnref2" aria-label="Back to table">&#8617;</a></li>
 <li id="fn3">MRI scanner information in prior releases was only available within individual SCANS tsv files located in participant- and session-specific raw BIDS folders. This information is now additionally provided as single tsv file consolidated across the raw BIDS dataset.<a href="#fnref3" aria-label="Back to table">&#8617;</a></li>
 </ol>
 </div>
-
 
 ## New Domain: HBCD General
 Through Release 2.1, the **Demographics** domain included two tables containing derived participant information, *Visit Information* (`par_visit_data`) and *Basic Demographics* (`sed_basic_demographics`). For Release 3.0, the Demographics domain and associated tables were removed and replaced with **HBCD General**, with information reorganized into the following tables:
@@ -335,9 +346,10 @@ Through Release 2.1, the **Demographics** domain included two tables containing 
 - **Dynamic Participant Information** (`par_gd_dyn`): information that may change over time and is therefore represented longitudinally
 - **Static Participant Information** (`par_gd_stc`): information that remains constant across visits, such as sex assigned at birth and race/ethnicity
 
-## New & Updated Pipeline Outputs
+## Pipeline & Derivative Updates
+The following table lists data that were either reprocessed with updated pipeline versions or processed through newly included pipelines for Release 3.0. Full processing specifications for each pipeline can be found in the external HBCD Processing Documentation under 'Tools' (see sites for [Release 2.0](https://hbcd-cbrain-processing.readthedocs.io/release_2.0/tool_details.html#tool-names) and [Release 3.0](https://hbcd-cbrain-processing.readthedocs.io/release_3.0/tool_details.html#tool-in-cbrain)).
 
-The following data was reprocessed for 3.0 using updated pipeline versions. Full processing specifications for each pipeline can be found in the external HBCD Processing Documentation under 'Tools' (see sites for [Release 2.0](https://hbcd-cbrain-processing.readthedocs.io/release_2.0/tool_details.html#tool-names) and [Release 3.0](https://hbcd-cbrain-processing.readthedocs.io/release_3.0/tool_details.html#tool-in-cbrain)).
+<!-- dd 1-2 sentences on key changes in these versions (bug fixes/behavior changes) with links to the Infant fMRIPrep and XCP-D release notes, and state whether Release 2 and Release 3 derivatives can be combined in one analysis. -->
 
 <table class="table-no-vertical-lines" width="100%">
 <caption class="visually-hidden">Pipeline versions and hash IDs, Release 2 to Release 3</caption>
@@ -351,13 +363,18 @@ The following data was reprocessed for 3.0 using updated pipeline versions. Full
 <tbody>
 <!-- Imaging -->
 <tr>
-  <td rowspan="2"><strong>Structural & Functional Imaging</strong></td>
+  <td><strong>Structural & Functional Imaging</strong></td>
   <td><strong>Infant fMRIPrep</strong></td>
   <td><code>25.2.0</code> &rarr; <code>26.0.1</code></td>
 </tr>
 <tr>
-  <td><strong>XCP-D</strong></td>
+  <td rowspan="2"><strong>Functional MRI</strong></td>
+    <td><strong>XCP-D</strong></td>
   <td><code>0.12.0</code> &rarr; <code>26.2.0</code></td>
+</tr>
+<tr>
+  <td><strong>XCP-D ModelArrayIO</strong></td>
+  <td><i>New for 3.0</i>: <a href="https://hbcd-cbrain-processing.readthedocs.io/release_3.0/modelarrayio.html#xcp-d-hash-modelarrayio"><code>26.0.0</code></a></td>
 </tr>
 <!-- EEG -->
 <tr>
@@ -373,133 +390,15 @@ The following data was reprocessed for 3.0 using updated pipeline versions. Full
 </tbody>
 </table>
 
-
-## MRI Processing Updates
-
-### Infant fMRIPrep & XCP-D
-<div class="banner data-warning">
-<span class="emoji"><i class="fas fa-exclamation-triangle"></i></span>
-<span class="text">Users with existing scripts that reference derivative folder names, file names, or hash IDs from Release 2 should update these references when working with Release 3 data.</span>
-</div>
-<p></p>
-
-All structural and functional MRI data were reprocessed using updated versions of Infant fMRIPrep (distributed as NiBabies, and therefore appearing as `nibabies-*` in derivative folder names) and XCP-D. As a result, the hash IDs used in derivative folder names, file names, and corresponding tabulated derivatives (where applicable) have changed.
-
-<!-- TODO: add 1-2 sentences on key changes in these versions (bug fixes/behavior changes) with links to the Infant fMRIPrep and XCP-D release notes, and state whether Release 2 and Release 3 derivatives can be combined in one analysis. -->
-<!-- TODO: state whether FreeSurfer, Infant FreeSurfer, and M-CRIB-S versions changed (only the hash IDs are listed below). -->
-
-#### Pipeline Version & Hash ID Changes
-<table class="table-no-vertical-lines" width="100%">
-<caption class="visually-hidden">Pipeline versions and hash IDs, Release 2 to Release 3</caption>
-<thead>
-<tr>
-  <th>Pipeline</th>
-  <th>Surface Reconstruction Workflow</th>
-  <th>Version (Release 2 &rarr; Release 3)</th>
-  <th>Hash ID (Release 2 &rarr; Release 3)</th>
-</tr>
-</thead>
-<tbody>
-<!-- Infant fMRIPrep -->
-<tr>
-  <td rowspan="2"><strong>Infant fMRIPrep</strong></td>
-  <td>M-CRIB-S</td>
-  <td rowspan="2"><code>25.2.0</code> &rarr; <code>26.0.1</code></td>
-  <td><code>0f306a2f</code> &rarr; <code>d902942d</code></td>
-</tr>
-<tr>
-  <td>Infant FreeSurfer</td>
-  <td><code>2afa9081</code> &rarr; <code>364caa63</code></td>
-</tr>
-
-<!-- XCP-D -->
-<tr>
-  <td><strong>XCP-D</strong></td>
-  <td>N/A</td>
-  <td><code>0.12.0</code> &rarr; <code>26.2.0</code> <!-- TODO: fill in Release 2 XCP-D version --></td>
-  <td><code>0ef9c88a</code> &rarr; <code>7a4c379b</code></td>
-</tr>
-
-</tbody>
-</table>
-
-#### Derivative Folder Name Changes
-The table below summarizes the corresponding changes to derivative folder names between releases. Note that XCP-D derivative folder names include both the Infant fMRIPrep and XCP-D hash IDs, separated by a `+`, following the pattern `xcp_d-<Infant fMRIPrep hash>+<XCP-D hash>`.
-
-Also a portion of imaging and EEG file names changed due to all table names being converted to lower case. Download this csv file to view:  [3.0-Updated_Table_Names-Change_in_Case](../resources/3.0-Updated_Table_Names-Change_in_Case.csv).
-
-<table class="table-no-vertical-lines" width="100%">
-<caption class="visually-hidden">Derivative folder names, Release 2 and Release 3</caption>
-<thead>
-<tr>
-  <th>Pipeline</th>
-  <th>Surface Reconstruction Workflow</th>
-  <th>Release 2</th>
-  <th>Release 3</th>
-</tr>
-</thead>
-<tbody>
-
-<!-- Infant fMRIPrep -->
-<tr>
-  <td rowspan="2"><strong>Infant fMRIPrep</strong></td>
-  <td>M-CRIB-S</td>
-  <td><code>nibabies-0f306a2f</code></td>
-  <td><code>nibabies-d902942d</code></td>
-</tr>
-<tr>
-  <td>Infant FreeSurfer</td>
-  <td><code>nibabies-2afa9081</code></td>
-  <td><code>nibabies-364caa63</code></td>
-</tr>
-
-<!-- FreeSurfer -->
-<tr>
-  <td rowspan="2"><strong>FreeSurfer</strong></td>
-  <td>M-CRIB-S</td>
-  <td><code>freesurfer-0f306a2f</code></td>
-  <td><code>freesurfer-d902942d</code></td>
-</tr>
-<tr>
-  <td>Infant FreeSurfer</td>
-  <td><code>freesurfer-2afa9081</code></td>
-  <td><code>freesurfer-364caa63</code></td>
-</tr>
-
-<!-- M-CRIB-S -->
-<tr>
-  <td><strong>M-CRIB-S</strong></td>
-  <td>M-CRIB-S</td>
-  <td><code>mcribs-0f306a2f</code></td>
-  <td><code>mcribs-d902942d</code></td>
-</tr>
-
-<!-- XCP-D -->
-<tr>
-  <td rowspan="2"><strong>XCP-D</strong></td>
-  <td>M-CRIB-S</td>
-  <td><code>xcp_d-0f306a2f+0ef9c88a</code></td>
-  <td><code>xcp_d-d902942d+7a4c379b</code></td>
-</tr>
-<tr>
-  <td>Infant FreeSurfer</td>
-  <td><code>xcp_d-2afa9081+0ef9c88a</code></td>
-  <td><code>xcp_d-364caa63+7a4c379b</code></td>
-</tr>
-
-</tbody>
-</table>
-
 ### Additional T1w-only processing
 In addition to the inclusion of more participant data, Release 3.0 also includes processed data for V04 and V06 sessions where only a T1w was acquired. At these ages, a T1w alone is sufficient to produce high-quality processed outputs, so a T2w is not required.
 
 <!-- TODO: add which pipelines/surface workflows process T1w-only sessions, how many sessions are affected (link to the derivative counts below), whether outputs differ from T1w+T2w sessions, and a citation supporting the T1w-sufficiency statement. -->
 
-## Derivative Availability by Visit
+### Derivative Availability by Visit
 
 The table below summarizes the number of participants with available derivatives for each processing pipeline, by study visit. Note that derivatives folders containing different hash IDs represent distinct processing workflows. The &mdash; is displayed in cases where the processing workflow is not applicable: for example, Infant fMRIPrep run with M-CRIB-S for surface reconstruction (indicated by `hash-d902942d`) is only used for V02 data. In addition, participants may be represented across multiple visits and pipelines, so a sum of counts across versions represents the total number of unique participant sessions across the study, not unique participants.
 
-##### Imaging Pipelines
 <table class="compact-table-no-vertical-lines derivatives-table">
 <thead>
 <tr>
@@ -515,8 +414,38 @@ The table below summarizes the number of participants with available derivatives
   <th scope="col">V06</th>
 </tr>
 </thead>
-<!-- Structural MRI -->
 <tbody>
+<!-- Biosensors -->
+<tr>
+  <td class="modality">Biosensors</td>
+  <td>HBCD-Motion</td>
+  <td><code>hbcd_motion</code></td>
+  <td>2108</td>
+  <td>1462</td>
+  <td class="na">&mdash;</td>
+  <td class="na">&mdash;</td>
+</tr>
+<!-- ECG/EEG -->
+<tbody>
+<tr>
+  <td class="modality">ECG</td>
+  <td>HBCD-ECG</td>
+  <td><code>hbcd_ecg</code></td>
+  <td class="na">&mdash;</td>
+  <td>2,795</td>
+  <td>1,846</td>
+  <td>713</td>
+</tr>
+<tr>
+  <td class="modality">EEG</td>
+  <td>HBCD-MADE</td>
+  <td><code>made</code></td>
+  <td class="na">&mdash;</td>
+<td>2,767</td>
+<td>1,816</td>
+<td>694</td>
+</tr>
+<!-- Structural MRI -->
 <tr>
   <td rowspan="5" class="modality">Structural MRI</td>
   <td>BIBSNet</td>
@@ -687,58 +616,141 @@ The table below summarizes the number of participants with available derivatives
 </tbody>
 </table>
 
-##### Biosensors & EEG/ECG Pipelines
+## Critical Name Changes
+<div class="banner data-warning">
+<span class="emoji"><i class="fas fa-exclamation-triangle"></i></span>
+<span class="text">Users with existing scripts that reference derivative folder names, file names, or hash IDs from Release 2 should update these references when working with Release 3 data.</span>
+</div>
+<p></p>
 
-<table class="compact-table-no-vertical-lines derivatives-table">
+In addition to the new and removed/replaced tables described in [New Datasets](#new-datasets), two major naming updates were made for 3.0:
+
+##### Case Changes
+All table names were updated to include only lower case letters. This impacted 45 EEG and Imaging table names: see 2.1 and corresponding 3.0 table names in [3.0-Updated_Table_Names-Change_in_Cas.csv](../resources/3.0-Updated_Table_Names-Change_in_Case.csv).
+
+##### EEG
+The `acq-eeg` label was added to HBCD-MADE `ERPSummaryStats` derivatives, so in addition to the changes to lower case, the file names from Release 2 → Release 3 are:
+
+- `eeg_made_task-FACE_ERPSummaryStats` → `eeg_made_task-face_acq-eeg_erpsummarystats`     
+- `eeg_made_task-MMN_ERPSummaryStats` → `eeg_made_task-mmn_acq-eeg_erpsummarystats`     
+- `eeg_made_task-RS_ERPSummaryStats` → `eeg_made_task-rs_acq-eeg_erpsummarystats`   
+
+##### MRI Hash IDs
+All structural and functional MRI data were reprocessed with updated versions of Infant fMRIPrep and XCP-D and therefore have new hash IDs. Hash IDs correspond to unique processing configurations and are included in all derivative folder names, file names, and corresponding tabulated derivatives (where available).
+
+<table class="table-no-vertical-lines" width="100%">
+<caption class="visually-hidden">Pipeline versions and hash IDs, Release 2 to Release 3</caption>
 <thead>
 <tr>
-  <th rowspan="2" scope="col">Modality</th>
-  <th rowspan="2" scope="col">Pipeline</th>
-  <th rowspan="2" scope="col">Derivatives Folder</th>
-  <th colspan="4" scope="colgroup" class="visit-group">Participant Count by Visit</th>
-</tr>
-<tr>
-  <th scope="col">V02</th>
-  <th scope="col">V03</th>
-  <th scope="col">V04</th>
-  <th scope="col">V06</th>
+  <th>Pipeline</th>
+  <th>Surface Reconstruction Workflow</th>
+  <th>Version (Release 2 &rarr; Release 3)</th>
+  <th>Hash ID (Release 2 &rarr; Release 3)</th>
 </tr>
 </thead>
-<!-- Biosensors -->
-<tr>
-  <td class="modality">Biosensors</td>
-  <td>HBCD-Motion</td>
-  <td><code>hbcd_motion</code></td>
-  <td>2108</td>
-  <td>1462</td>
-  <td class="na">&mdash;</td>
-  <td class="na">&mdash;</td>
-</tr>
-<!-- ECG/EEG -->
 <tbody>
+<!-- Infant fMRIPrep -->
 <tr>
-  <td class="modality">ECG</td>
-  <td>HBCD-ECG</td>
-  <td><code>hbcd_ecg</code></td>
-  <td class="na">&mdash;</td>
-  <td>2,795</td>
-  <td>1,846</td>
-  <td>713</td>
+  <td rowspan="2"><strong>Infant fMRIPrep</strong></td>
+  <td>M-CRIB-S</td>
+  <td rowspan="2"><code>25.2.0</code> &rarr; <code>26.0.1</code></td>
+  <td><code>0f306a2f</code> &rarr; <code>d902942d</code></td>
 </tr>
 <tr>
-  <td class="modality">EEG</td>
-  <td>HBCD-MADE</td>
-  <td><code>made</code></td>
-  <td class="na">&mdash;</td>
-<td>2,767</td>
-<td>1,816</td>
-<td>694</td>
+  <td>Infant FreeSurfer</td>
+  <td><code>2afa9081</code> &rarr; <code>364caa63</code></td>
 </tr>
+
+<!-- XCP-D -->
+<tr>
+  <td><strong>XCP-D</strong></td>
+  <td>N/A</td>
+  <td><code>0.12.0</code> &rarr; <code>26.2.0</code></td>
+  <td><code>0ef9c88a</code> &rarr; <code>7a4c379b</code></td>
+</tr>
+
 </tbody>
 </table>
 
+**NOTE:** Infant FreeSurfer and M-CRIB-S are executed within the Infant fMRIPrep pipeline for surface reconstruction and thus inherit its hash ID. However, note that there were no updates to the versions of these utilities themselves between pipeline versions.
 
----
+
+<div id="hashid-details" class="banner" onclick="toggleCollapse(this)">
+<span class="emoji">
+<i class="fa-solid fa-info-circle"></i>
+</span>
+<span class="text-with-link">
+    <span class="text">Comprehensive list of derivative folders with updated hash IDs</span>
+    <a class="anchor-link" href="#hashid-details" title="Copy link">
+        <i class="fa-solid fa-link"></i>
+    </a>
+</span>
+<span class="arrow rotate">▸</span>
+</div>
+<div class="collapsible-content">
+<p>The table below summarizes the corresponding changes to derivative folder names between releases. Note that XCP-D derivative folder names include both the Infant fMRIPrep and XCP-D hash IDs, separated by a <code>+</code>, following the pattern <code>xcp_d-{Infant fMRIPrep hash}+{XCP-D hash}</code>. Note that Infant fMRIPrep is distributed as NiBabies and therefore appears as <code>nibabies-*</code> in derivative folder names.</p>
+<table class="table-no-vertical-lines" width="100%">
+<caption class="visually-hidden">Derivative folder names, Release 2 and Release 3</caption>
+<thead>
+<tr>
+  <th>Pipeline</th>
+  <th>Surface Reconstruction Workflow</th>
+  <th>Release 2</th>
+  <th>Release 3</th>
+</tr>
+</thead>
+<tbody>
+
+<!-- Infant fMRIPrep -->
+<tr>
+  <td rowspan="2"><strong>Infant fMRIPrep</strong></td>
+  <td>M-CRIB-S</td>
+  <td><code>nibabies-0f306a2f</code></td>
+  <td><code>nibabies-d902942d</code></td>
+</tr>
+<tr>
+  <td>Infant FreeSurfer</td>
+  <td><code>nibabies-2afa9081</code></td>
+  <td><code>nibabies-364caa63</code></td>
+</tr>
+
+<!-- FreeSurfer -->
+<tr>
+  <td rowspan="2"><strong>FreeSurfer</strong></td>
+  <td>M-CRIB-S</td>
+  <td><code>freesurfer-0f306a2f</code></td>
+  <td><code>freesurfer-d902942d</code></td>
+</tr>
+<tr>
+  <td>Infant FreeSurfer</td>
+  <td><code>freesurfer-2afa9081</code></td>
+  <td><code>freesurfer-364caa63</code></td>
+</tr>
+
+<!-- M-CRIB-S -->
+<tr>
+  <td><strong>M-CRIB-S</strong></td>
+  <td>M-CRIB-S</td>
+  <td><code>mcribs-0f306a2f</code></td>
+  <td><code>mcribs-d902942d</code></td>
+</tr>
+
+<!-- XCP-D -->
+<tr>
+  <td rowspan="2"><strong>XCP-D</strong></td>
+  <td>M-CRIB-S</td>
+  <td><code>xcp_d-0f306a2f+0ef9c88a</code></td>
+  <td><code>xcp_d-d902942d+7a4c379b</code></td>
+</tr>
+<tr>
+  <td>Infant FreeSurfer</td>
+  <td><code>xcp_d-2afa9081+0ef9c88a</code></td>
+  <td><code>xcp_d-364caa63+7a4c379b</code></td>
+</tr>
+
+</tbody>
+</table>
+</div>
 
 
 ## 3.0 Resolved Known Issues & Updates
@@ -1115,6 +1127,7 @@ The table below summarizes the number of participants with available derivatives
 </tr>
 </tbody></table><!-- END RELEASE_ISSUES_TABLE -->
 
+
 ## Exclusion Criteria & Filters
 The following criteria determine which participants, visits, instrument records, variables, and values are included in the release.
 
@@ -1124,6 +1137,7 @@ The following criteria determine which participants, visits, instrument records,
 - Multiple Birth and Postnatal Recruitment profiles are included selectively, based on profile cleanup procedures.
 - Participants with a `Brain Rating` of `Abnormal` are excluded.
 - No sites are excluded as of Release 2.0.
+<!-- SUGGESTION: confirm this still holds for 3.0 and say so, e.g. "No sites are excluded in Releases 2.0 through 3.0." -->
 
 ### Visits
 Visit completion is indicated internally by a status of `LaunchPad Complete`, recording that the visit has closed. Only visits marked as `LaunchPad Complete` by the applicable release cutoff date are included. Cutoff dates per release are as follows:

@@ -449,3 +449,24 @@ h6 {
     color: rgb(0, 207, 207);
     border-bottom: 1px dotted #0056b3;
 }
+/* FOOTNOTES */
+.footnotes {
+    font-size: 0.85em;
+    color: #6b6b6b;
+    margin-top: 30px;
+    padding-top: 10px;
+    border-top: 1px solid #6b6b6b66;
+}
+.footnotes ol {
+    margin: 0;
+    padding-left: 1.5em;
+}
+.footnotes li {
+    margin-bottom: 6px;
+}
+.footnotes a {
+    color: #199bd6;
+}
+.footnotes li:target {
+    background-color: #199bd61a;
+}
