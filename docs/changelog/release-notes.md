@@ -146,13 +146,12 @@ caption.visually-hidden {
 
 Release 3.0 includes over 10 new study measures as well as new tables provided in more readily available formats for analysis for existing measures (e.g. ERICA, QSIRecon, and MRI Scanner Information).
 
-### Tabulated Data
 <table class="compact-table-no-vertical-lines" width="100%">
 <thead>
 <tr>
 <th>Domain</th>
-<th>Instrument</th>
-<th>Table name</th>
+<th>Instrument/Study Data</th>
+<th>Table name(s)</th>
 </tr>
 </thead>
 <tbody>
@@ -161,7 +160,9 @@ Release 3.0 includes over 10 new study measures as well as new tables provided i
 <i class="fa fa-people-arrows table-icon-left"></i>
 <a href="../../instruments/#behavior-caregiver-child-interaction">Behavior &amp; CH-CG Interaction</a></td>
 <td>ERICA<sup><a href="#fn1" id="fnref1">1</a></sup></td>
-<td><code>mh_cg_erica_3_9m_final</code>/<code>mh_cg_erica_fcm_adm_3_9m</code> <i>(Final/Admin)</i></td>
+<td><code>mh_cg_erica_3_9m_final</code> <br> <code>mh_cg_erica_fcm_adm_3_9m</code></td>
+<!-- <td><code>mh_cg_erica_3_9m_final</code> <i>(Final)</i><br>
+    <code>mh_cg_erica_fcm_adm_3_9m</code> <i>(Admin)</i></td> -->
 </tr>
 <tr>
 <td>MAPS-EASI (Toddler)</td>
@@ -179,6 +180,13 @@ Release 3.0 includes over 10 new study measures as well as new tables provided i
 <td><code>bio_bm_biosample_blood_results</code></td>
 </tr>
 <tr>
+<td>
+<i class="fa-solid fa-file-waveform table-icon-left"></i>
+<a href="../../instruments/#eeg">EEG</a></td>
+<td>Processed ECG data (HBCD-ECG pipeline)</td>
+<td><i>(File-based pipeline derivatives)</i></td>
+</tr>
+<tr>
 <td rowspan="2">
 <i class="fas fa-id-card table-icon-left"></i>
 <a href="../../instruments/#hbcd-general">HBCD General</a><sup><a href="#fn2" id="fnref2">2</a></sup></td>
@@ -194,7 +202,8 @@ Release 3.0 includes over 10 new study measures as well as new tables provided i
 <i class="fa-solid fa-puzzle-piece table-icon-left"></i>
 <a href="../../instruments/#neurocognition-language">Neurocognition &amp; Language</a></td>
 <td>MacArthur-Bates CDI-2 Language</td>
-<td><code>ncl_ch_cdiwsen</code>/<code>ncl_ch_cdiwses</code> <i>(English/Spanish)</i></td>
+<td><code>ncl_ch_cdiwsen</code> <br> <code>ncl_ch_cdiwses</code></td>
+<!-- <td><code>ncl_ch_cdiwsen</code>/<code>ncl_ch_cdiwses</code> <i>(EN/ES)</i></td> -->
 </tr>
 <tr>
 <td>Deferred Imitation Task</td>
@@ -221,10 +230,11 @@ Release 3.0 includes over 10 new study measures as well as new tables provided i
 </tr>
 <tr>
 <td rowspan="2">Infant Heart Rate</td>
-<td><code>nt_pa_gabi_rcpt</code>/<code>nt_pa_gabi_setup</code> <i>(Receipt/Setup)</i></td>
+<td><code>nt_pa_gabi_rcpt</code> <br> <code>nt_pa_gabi_setup</code></td>
+<!-- <td><code>nt_pa_gabi_rcpt</code>/<code>nt_pa_gabi_setup</code> <i>(Receipt/Setup)</i></td> -->
 </tr>
 <tr>
-<td>Raw file-based data in BIDS format</td>
+<td><i>(File-based raw BIDS data)</i></td>
 </tr>
 <tr>
 <td rowspan="2">
@@ -252,7 +262,7 @@ Release 3.0 includes over 10 new study measures as well as new tables provided i
 <td><code>sed_cg_tic</code></td>
 </tr>
 <tr>
-<td rowspan="3">
+<td rowspan="5">
 <i class="fa fa-brain table-icon-left"></i>
 <a href="../../instruments/#imaging">Imaging</a></td>
 <td>Diffusion MRI- QSIRecon tables</td>
@@ -295,6 +305,15 @@ Release 3.0 includes over 10 new study measures as well as new tables provided i
 </details></td>
 </tr>
 <tr>
+<td>Imaging DICOMs</td>
+<td><i>(File-based source data)</i></td>
+</tr>
+<tr>
+<td>XCP-D ModelArrayIO</td>
+<!-- <td>XCP-D ModelArrayIO pipeline outputs for XCP-D for efficient voxel-wise statistical modeling</td> -->
+<td><i>(File-based pipeline derivatives)</i></td>
+</tr>
+<tr>
 <td>MRI Scanner Information<sup><a href="#fn3" id="fnref3">3</a></sup></td>
 <td><code>mri_gd_info</code></td>
 </tr>
@@ -308,36 +327,6 @@ Release 3.0 includes over 10 new study measures as well as new tables provided i
 <li id="fn3">MRI scanner information in prior releases was only available within individual SCANS tsv files located in participant- and session-specific raw BIDS folders. This information is now additionally provided as single tsv file consolidated across the raw BIDS dataset.<a href="#fnref3" aria-label="Back to table">&#8617;</a></li>
 </ol>
 </div>
-
-### File-Based Data
-
-<table class="compact-table-no-vertical-lines" width="100%">
-<thead>
-<tr>
-<th>Domain</th>
-<th>Update</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>
-<i class="fa-solid fa-file-waveform table-icon-left"></i>
-<a href="../../instruments/#eeg">EEG</a></td>
-<td>Addition of ECG data processed through HBCD-ECG pipeline</td>
-</tr>
-<tr>
-<td rowspan="2"><i class="fa fa-brain table-icon-left"></i><a href="../../instruments/#imaging">Imaging</a></td>
-<td>Inclusion of source DICOMs for all imaging modalities</td>
-</tr>
-<tr>
-<td><a href="https://modelarrayio.readthedocs.io/en/latest/">ModelArrayIO</a> outputs for XCP-D for efficient voxel-wise statistical modeling</td>
-</tr>
-</tbody>
-</table>
-
-
-
-
 
 
 ## New Domain: HBCD General
