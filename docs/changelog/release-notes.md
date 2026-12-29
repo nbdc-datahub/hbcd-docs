@@ -609,7 +609,7 @@ All structural and functional MRI data were reprocessed with updated versions of
 <span class="arrow rotate">▸</span>
 </div>
 <div class="collapsible-content">
-<p>The table below summarizes the corresponding changes to derivative folder names between releases. Note that XCP-D derivative folder names include both the Infant fMRIPrep and XCP-D hash IDs, separated by a <code>+</code>, following the pattern <code>xcp_d-{Infant fMRIPrep hash}+{XCP-D hash}</code>. Note that Infant fMRIPrep is distributed as NiBabies and therefore appears as <code>nibabies-*</code> in derivative folder names.</p>
+<p>The table below summarizes the corresponding changes to derivative folder names between releases. Note that XCP-D derivative folder names include both the Infant fMRIPrep and XCP-D hash IDs, separated by a <code>+</code>, following the pattern <code>xcp_d-{Infant fMRIPrep hash}+{XCP-D hash}</code>.</p>
 <table class="table-no-vertical-lines" width="100%">
 <caption class="visually-hidden">Derivative folder names, Release 2 and Release 3</caption>
 <thead>
@@ -623,7 +623,7 @@ All structural and functional MRI data were reprocessed with updated versions of
 <tbody>
 <!-- Infant fMRIPrep -->
 <tr>
-  <td rowspan="2"><strong>Infant fMRIPrep</strong></td>
+  <td rowspan="2"><strong>Infant fMRIPrep ("NiBabies")</strong></td>
   <td>M-CRIB-S</td>
   <td><code>nibabies-0f306a2f</code></td>
   <td><code>nibabies-d902942d</code></td>
