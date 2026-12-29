@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>3.0 Resolved Known Issues &amp; Updates | HBCD Data Release Docs</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+<link rel="stylesheet" href="../css/custom.css">
+<link rel="stylesheet" href="../css/tables.css">
+<style>body { max-width: 1000px; margin: 0 auto; padding: 1.5em; font-family: Lato, sans-serif; }</style>
+</head>
+<body>
+<p><a href="release-notes/#30-resolved-known-issues-updates">&larr; Back to Release Notes</a></p>
+<h1>3.0 Resolved Known Issues &amp; Updates</h1>
+<p style="font-size: 1.1em; color: #555; text-align: center;">
+<i class="fas fa-bug" style="color: #f97316; font-size: 1em;" title="Resolved Known Issue"></i> = Resolved Known Issue &nbsp;&nbsp;&nbsp;
+<i class="fa-solid fa-rotate" style="color: #199bd6; font-size: 1em;" title="Data Enhancement"></i> = Data Enhancement</p>
+
+<div class="domain-heading">All Data</div>
+
+<table class="compact-table-no-vertical-lines">
+<colgroup><col style="width: 20%;"><col style="width: 80%;"></colgroup>
+<thead>
+<tr><th>Table/Topic</th><th>Summary</th></tr>
+</thead>
+<tbody>
+
+<tr>
+<td><i class="fas fa-bug" style="color: #f97316; font-size: 1em;" title="Resolved Known Issue"></i> Implausible GA</td>
+<td>Implausible <code>gestational_age</code> values resolved; GA values are now positive and &lt;45 weeks.</td>
+</tr>
+<tr>
+<td><i class="fas fa-bug" style="color: #f97316; font-size: 1em;" title="Resolved Known Issue"></i> Incorrect JSONs</td>
+<td>Corrected JSON metadata (e.g. <code>type_data</code>) for several instruments (APA 1/2, Bayley-4, EEG Form-2, etc.) to correspond with central data dictionary updates made for release 2.1.</td>
+</tr>
+</tbody></table>
+
+
+<div class="domain-heading">Behavior &amp; Child-Caregiver Interaction</div>
+
+<table class="compact-table-no-vertical-lines">
+<colgroup><col style="width: 20%;"><col style="width: 80%;"></colgroup>
+<thead>
+<tr><th>Table/Topic</th><th>Summary</th></tr>
+</thead>
+<tbody>
+
+<tr>
+<td><i class="fa-solid fa-rotate" style="color: #199bd6; font-size: 1em;" title="Data Enhancement"></i> CHAOS</td>
+<td>Shift item values to start with value of 1 instead of 0 for normalization.</td>
+</tr>
+<tr>
+<td><i class="fa-solid fa-rotate" style="color: #199bd6; font-size: 1em;" title="Data Enhancement"></i> ERICA</td>
+<td>Addition of age and <code>date_taken</code> fields.</td>
+</tr>
+<tr>
+<td><i class="fa-solid fa-rotate" style="color: #199bd6; font-size: 1em;" title="Data Enhancement"></i> ERICA</td>
+<td>Reliability codes are now included in the primary coding dataset; users no longer need to merge and clean data manually.</td>
+</tr>
+<tr>
+<td><i class="fas fa-bug" style="color: #f97316; font-size: 1em;" title="Resolved Known Issue"></i> FAD</td>
+<td>Corrected scores from <code>0</code> to null when fewer than 3 item responses (n=4, V06).</td>
+</tr>
+<tr>
+<td><i class="fa-solid fa-rotate" style="color: #199bd6; font-size: 1em;" title="Data Enhancement"></i> FAD</td>
+<td>Shift item values to start with value of 1 instead of 0 for normalization.</td>
+</tr>
+<tr>
+<td><i class="fa-solid fa-rotate" style="color: #199bd6; font-size: 1em;" title="Data Enhancement"></i> IBQ-R &amp; ECBQ</td>
+<td>Shift item values to start with value of 1 instead of 0 for normalization.</td>
+</tr>
+<tr>
+<td><i class="fa-solid fa-rotate" style="color: #199bd6; font-size: 1em;" title="Data Enhancement"></i> MAPS-EASI</td>
+<td>Addition of the MAPS-EASI- Toddler.</td>
+</tr>
+<tr>
+<td><i class="fa-solid fa-rotate" style="color: #199bd6; font-size: 1em;" title="Data Enhancement"></i> MAPS-TL</td>
+<td>Remove field <code>mh_cg_mapdb__inf_total_score_note</code>.</td>
+</tr>
+<tr>
+<td><i class="fas fa-bug" style="color: #f97316; font-size: 1em;" title="Resolved Known Issue"></i> MAPS-TL</td>
+<td>Text entered in score fields when scores are missing moved to the corresponding <code></code>notes` fields.</td>
+</tr>
+<tr>
+<td><i class="fas fa-bug" style="color: #f97316; font-size: 1em;" title="Resolved Known Issue"></i> MAPS-TL (&lt;1yr)</td>
+<td>Set score of <code>0</code> to null for participants with no item responses (n=4).</td>
+</tr>
+<tr>
+<td><i class="fa-solid fa-rotate" style="color: #199bd6; font-size: 1em;" title="Data Enhancement"></i> MAPS-TL (Tod)</td>
+<td>Pro-rated scoring for <code>mh_cg_mapdb__tod</code> implemented.</td>
+</tr>
+<tr>
+<td><i class="fa-solid fa-rotate" style="color: #199bd6; font-size: 1em;" title="Data Enhancement"></i> MAPS-TL, ecPROMIS</td>
+<td>Shift item values to start with value of 1 instead of 0 for normalization.</td>
+</tr>
+<tr>
+<td><i class="fa-solid fa-rotate" style="color: #199bd6; font-size: 1em;" title="Data Enhancement"></i> MCHAT</td>
+<td>Addition of the Modified Checklist for Autism in Toddlers (MCHAT).</td>
+</tr>
+<tr>
+<td><i class="fas fa-bug" style="color: #f97316; font-size: 1em;" title="Resolved Known Issue"></i> ecPROMIS CC</td>
+<td>Corrected <code>mh_cg_pms__cc__inf</code> scoring from '0' to 'null' for 12 V03 participants with &lt;3 item responses.</td>
+</tr>
+</tbody></table>
+
+
+<div class="domain-heading">Biospecimens &amp; Omics</div>
+
+<table class="compact-table-no-vertical-lines">
+<colgroup><col style="width: 20%;"><col style="width: 80%;"></colgroup>
+<thead>
+<tr><th>Table/Topic</th><th>Summary</th></tr>
+</thead>
+<tbody>
+
+<tr>
+<td><i class="fas fa-bug" style="color: #f97316; font-size: 1em;" title="Resolved Known Issue"></i> Nails</td>
+<td>Corrected nail type values in main results table *_nails_results (formerly all values of <code>4</code> / Unknown).</td>
+</tr>
+<tr>
+<td><i class="fa-solid fa-rotate" style="color: #199bd6; font-size: 1em;" title="Data Enhancement"></i> Nails</td>
+<td>When <code>c_ethanol_n</code> is 3 (Quantity Not Sufficient [QNS]), the corresponding <code>c_etoh_n</code> value is recoded to -999 to indicate that testing was not performed and no result is available.</td>
+</tr>
+</tbody></table>
+
+
+<div class="domain-heading">EEG</div>
+
+<table class="compact-table-no-vertical-lines">
+<colgroup><col style="width: 20%;"><col style="width: 80%;"></colgroup>
+<thead>
+<tr><th>Table/Topic</th><th>Summary</th></tr>
+</thead>
+<tbody>
+
+<tr>
+<td><i class="fa-solid fa-rotate" style="color: #199bd6; font-size: 1em;" title="Data Enhancement"></i> HBCD ECG</td>
+<td>Inaugural inclusion of ECG data processed through <a href="https://github.com/DCAN-Labs/HBCD_ECG_pipeline">HBCD ECG pipeline</a>.</td>
+</tr>
+<tr>
+<td><i class="fa-solid fa-rotate" style="color: #199bd6; font-size: 1em;" title="Data Enhancement"></i> MADE v1.7.0</td>
+<td>HBCD-MADE derivatives processed through updated version v1.7.0.</td>
+</tr>
+</tbody></table>
+
+
+<div class="domain-heading">HBCD General</div>
+
+<table class="compact-table-no-vertical-lines">
+<colgroup><col style="width: 20%;"><col style="width: 80%;"></colgroup>
+<thead>
+<tr><th>Table/Topic</th><th>Summary</th></tr>
+</thead>
+<tbody>
+
+<tr>
+<td><i class="fa-solid fa-rotate" style="color: #199bd6; font-size: 1em;" title="Data Enhancement"></i> FamilyPregnacyID</td>
+<td>Addition of 'FamilyPregnacyID' (<code>par_gd_stc_family_preg_id</code>) to identify pregnancies associated with the biological mother.</td>
+</tr>
+<tr>
+<td><i class="fas fa-bug" style="color: #f97316; font-size: 1em;" title="Resolved Known Issue"></i> MAV01</td>
+<td>Corrected Maternal Age at V01 values of 0 for N=14 participants.</td>
+</tr>
+<tr>
+<td><i class="fas fa-bug" style="color: #f97316; font-size: 1em;" title="Resolved Known Issue"></i> Static Participant Info</td>
+<td>Corrected values for the <code>screen_race_multi__*</code> variables (formerly were almost entirely coded as '0').</td>
+</tr>
+</tbody></table>
+
+
+<div class="domain-heading">Imaging</div>
+
+<table class="compact-table-no-vertical-lines">
+<colgroup><col style="width: 20%;"><col style="width: 80%;"></colgroup>
+<thead>
+<tr><th>Table/Topic</th><th>Summary</th></tr>
+</thead>
+<tbody>
+
+<tr>
+<td><i class="fa-solid fa-rotate" style="color: #199bd6; font-size: 1em;" title="Data Enhancement"></i> Anat-only</td>
+<td>Addition of processed derivatives for all MRI sessions with high quality structural data present, but missing functional data.</td>
+</tr>
+<tr>
+<td><i class="fas fa-bug" style="color: #f97316; font-size: 1em;" title="Resolved Known Issue"></i> Derivatives</td>
+<td>Validation was updated to exclude participant-session derivative folders that contained only log files and were missing expected pipeline outputs.</td>
+</tr>
+<tr>
+<td><i class="fa-solid fa-rotate" style="color: #199bd6; font-size: 1em;" title="Data Enhancement"></i> ModelArrayIO</td>
+<td>Addition of <a href="https://modelarrayio.readthedocs.io/en/latest/">ModelArray</a> outputs derived from XCP-D and QSIRecon.</td>
+</tr>
+<tr>
+<td><i class="fa-solid fa-rotate" style="color: #199bd6; font-size: 1em;" title="Data Enhancement"></i> QSIRecon</td>
+<td>Addition of tabulated QSIRecon derivatives.</td>
+</tr>
+<tr>
+<td><i class="fa-solid fa-rotate" style="color: #199bd6; font-size: 1em;" title="Data Enhancement"></i> Scanner info</td>
+<td>Scanner information from raw BIDS SCANS TSV files is now consolidated across participants/sessions into <code>mri_gd_info</code>.</td>
+</tr>
+<tr>
+<td><i class="fa-solid fa-rotate" style="color: #199bd6; font-size: 1em;" title="Data Enhancement"></i> Source DICOMs</td>
+<td>Addition of source DICOMs for all imaging modalities.</td>
+</tr>
+<tr>
+<td><i class="fa-solid fa-rotate" style="color: #199bd6; font-size: 1em;" title="Data Enhancement"></i> V04/V06</td>
+<td>Addition of processed V04 and V06 data with only T1w present (this is sufficient for this age range; T2w is not required).</td>
+</tr>
+<tr>
+<td><i class="fa-solid fa-rotate" style="color: #199bd6; font-size: 1em;" title="Data Enhancement"></i> XCP-D</td>
+<td>New XCP-D pipeline outputs processed with version 26.2.0 (as indicated by updated hash IDs).</td>
+</tr>
+<tr>
+<td><i class="fa-solid fa-rotate" style="color: #199bd6; font-size: 1em;" title="Data Enhancement"></i> fmap QC</td>
+<td>Frames containing line artifacts are removed from functional raw BIDS fmap files (in cases where the fmap file passes QC and is therefore used for data processing). Removed frames are documented in the relevant field map sidecar JSONs for which frame removal occurred. Three additional raw data QC fields used to identify frames to remove are now documented in the scans TSV metadata files (see fields containing <code>line2_*</code>). Finally, impacted sessions have been reprocessed post-frame removal.</td>
+</tr>
+</tbody></table>
+
+
+<div class="domain-heading">Neurocognition &amp; Language</div>
+
+<table class="compact-table-no-vertical-lines">
+<colgroup><col style="width: 20%;"><col style="width: 80%;"></colgroup>
+<thead>
+<tr><th>Table/Topic</th><th>Summary</th></tr>
+</thead>
+<tbody>
+
+<tr>
+<td><i class="fas fa-bug" style="color: #f97316; font-size: 1em;" title="Resolved Known Issue"></i> CDI</td>
+<td>Corrected percentile calculations for N=36 cases in which 'Adjusted Percentile' had been incorrectly parsed from 'Total Produced' rather than 'Total Produced Percentile-sex (adjusted).'</td>
+</tr>
+<tr>
+<td><i class="fa-solid fa-rotate" style="color: #199bd6; font-size: 1em;" title="Data Enhancement"></i> CDI</td>
+<td>Include <code>total_produced_percentile_both</code> and <code>total_produced_percentile_both_adjusted</code>.</td>
+</tr>
+<tr>
+<td><i class="fa-solid fa-rotate" style="color: #199bd6; font-size: 1em;" title="Data Enhancement"></i> CDI-2</td>
+<td>Addition of the MacArthur-Bates CDI-2 Language.</td>
+</tr>
+<tr>
+<td><i class="fa-solid fa-rotate" style="color: #199bd6; font-size: 1em;" title="Data Enhancement"></i> Deferred Imitation</td>
+<td>Addition Deferred Imitation Task: Gong and Berry-Go-Round instrument.</td>
+</tr>
+<tr>
+<td><i class="fas fa-bug" style="color: #f97316; font-size: 1em;" title="Resolved Known Issue"></i> SPM-2</td>
+<td>Text entered in score fields when scores are missing moved to the corresponding <code></code>notes` fields.</td>
+</tr>
+<tr>
+<td><i class="fas fa-bug" style="color: #f97316; font-size: 1em;" title="Resolved Known Issue"></i> SPM-2 Infant</td>
+<td>Resolve bug where T-score and 'Interpretive range' are not produced for TSS raw scores of 99 or 100 (for cases where all item-level data is present and values are in range).</td>
+</tr>
+<tr>
+<td><i class="fas fa-bug" style="color: #f97316; font-size: 1em;" title="Resolved Known Issue"></i> SPM-2 Toddler</td>
+<td>Replaced values of 0 with null for items with non-responses and blank corresponding raw and t-score field values (including 'Notes' field).</td>
+</tr>
+</tbody></table>
+
+
+<div class="domain-heading">Novel Tech &amp; Wearable Sensors</div>
+
+<table class="compact-table-no-vertical-lines">
+<colgroup><col style="width: 20%;"><col style="width: 80%;"></colgroup>
+<thead>
+<tr><th>Table/Topic</th><th>Summary</th></tr>
+</thead>
+<tbody>
+
+<tr>
+<td><i class="fa-solid fa-rotate" style="color: #199bd6; font-size: 1em;" title="Data Enhancement"></i> Axivity</td>
+<td>Addition of concatenated Axivity table.</td>
+</tr>
+<tr>
+<td><i class="fa-solid fa-rotate" style="color: #199bd6; font-size: 1em;" title="Data Enhancement"></i> GABI</td>
+<td>Addition of raw BIDS data for GABI (infant heart rate).</td>
+</tr>
+<tr>
+<td><i class="fas fa-bug" style="color: #f97316; font-size: 1em;" title="Resolved Known Issue"></i> GABI</td>
+<td><code>Source</code> changed from <code>Parent (Biological Father or Mother)</code> to <code>Child</code>.</td>
+</tr>
+</tbody></table>
+
+
+<div class="domain-heading">Physical Health</div>
+
+<table class="compact-table-no-vertical-lines">
+<colgroup><col style="width: 20%;"><col style="width: 80%;"></colgroup>
+<thead>
+<tr><th>Table/Topic</th><th>Summary</th></tr>
+</thead>
+<tbody>
+
+<tr>
+<td><i class="fas fa-bug" style="color: #f97316; font-size: 1em;" title="Resolved Known Issue"></i> Anthropometrics</td>
+<td>Addition of <code>average_bmi</code> and <code>bmi_for_length_{girls|boys}_z_score</code> fields.</td>
+</tr>
+<tr>
+<td><i class="fas fa-bug" style="color: #f97316; font-size: 1em;" title="Resolved Known Issue"></i> Anthropometrics</td>
+<td>Filter ranges will be updated to be visit-specific as current ranges allow biologically implausible values (see <a href="https://docs.hbcdstudy.org/latest/instruments/physhealth/growth/#warning">Range Checks</a>).</td>
+</tr>
+<tr>
+<td><i class="fas fa-bug" style="color: #f97316; font-size: 1em;" title="Resolved Known Issue"></i> Anthropometrics</td>
+<td>Conversion of implausible z scores outside of range +/-4 to null.</td>
+</tr>
+<tr>
+<td><i class="fa-solid fa-rotate" style="color: #199bd6; font-size: 1em;" title="Data Enhancement"></i> Child Nutrition</td>
+<td>Addition of the Child Nutrition Questionnaire.</td>
+</tr>
+<tr>
+<td><i class="fa-solid fa-rotate" style="color: #199bd6; font-size: 1em;" title="Data Enhancement"></i> PEDsQL</td>
+<td>Addition of the PEDsQL instrument.</td>
+</tr>
+<tr>
+<td><i class="fas fa-bug" style="color: #f97316; font-size: 1em;" title="Resolved Known Issue"></i> ecPROMIS-PAGS</td>
+<td>Text entered in score fields when scores are missing moved to the corresponding notes fields.</td>
+</tr>
+</tbody></table>
+
+
+<div class="domain-heading">Pregnancy &amp; Environmental Exposure</div>
+
+<table class="compact-table-no-vertical-lines">
+<colgroup><col style="width: 20%;"><col style="width: 80%;"></colgroup>
+<thead>
+<tr><th>Table/Topic</th><th>Summary</th></tr>
+</thead>
+<tbody>
+
+<tr>
+<td><i class="fas fa-bug" style="color: #f97316; font-size: 1em;" title="Resolved Known Issue"></i> EPDS</td>
+<td>Resolved inconsistent scoring either where (1) item responses present, but score null or (2) all items null, but score is <code>0</code>.</td>
+</tr>
+<tr>
+<td><i class="fa-solid fa-rotate" style="color: #199bd6; font-size: 1em;" title="Data Enhancement"></i> TLFB</td>
+<td>Change TLFB 'source' from Child to Biological Mother.</td>
+</tr>
+</tbody></table>
+
+
+<div class="domain-heading">Social &amp; Environmental Determinants</div>
+
+<table class="compact-table-no-vertical-lines">
+<colgroup><col style="width: 20%;"><col style="width: 80%;"></colgroup>
+<thead>
+<tr><th>Table/Topic</th><th>Summary</th></tr>
+</thead>
+<tbody>
+
+<tr>
+<td><i class="fa-solid fa-rotate" style="color: #199bd6; font-size: 1em;" title="Data Enhancement"></i> Demographics</td>
+<td>Addition of household roster fields capturing the sex of listed individuals (adult &amp; child tables).</td>
+</tr>
+<tr>
+<td><i class="fas fa-bug" style="color: #f97316; font-size: 1em;" title="Resolved Known Issue"></i> Demographics</td>
+<td>Relationship status questions were incorrectly administered at V02/V03 to all cohorts, but should have been restricted to Alternative Caregivers (ACG) when a change in caregiver occurred. Responses collected in error for non-ACG cohorts are now excluded.</td>
+</tr>
+<tr>
+<td><i class="fa-solid fa-rotate" style="color: #199bd6; font-size: 1em;" title="Data Enhancement"></i> Demographics</td>
+<td>Addition of V6 Adult and V6 Child Demographics.</td>
+</tr>
+<tr>
+<td><i class="fas fa-bug" style="color: #f97316; font-size: 1em;" title="Resolved Known Issue"></i> Demographics</td>
+<td>Corrected roster to restrict to V02 PNR and alternate caregiver cohorts (excluding inappropriate collection at V02/V03).</td>
+</tr>
+<tr>
+<td><i class="fa-solid fa-rotate" style="color: #199bd6; font-size: 1em;" title="Data Enhancement"></i> HOME-21</td>
+<td>Shift item values to start with value of 1 instead of 0 for normalization.</td>
+</tr>
+<tr>
+<td><i class="fas fa-bug" style="color: #f97316; font-size: 1em;" title="Resolved Known Issue"></i> PROMIS</td>
+<td>Score field names updated to distinguish between PSS4 (0–4) and PES (1–5) scales. PSS4: <code>total_score</code> → <code>pss4_total_score</code>; PES raw score: <code>total_raw_score</code> → <code>pes_total_raw_score</code>; PES T-score: <code>scale_score</code> → <code>pes_scale_t_score</code>.</td>
+</tr>
+<tr>
+<td><i class="fa-solid fa-rotate" style="color: #199bd6; font-size: 1em;" title="Data Enhancement"></i> TIC Questionnaire</td>
+<td>Addition of TIC Questionnaire instrument.</td>
+</tr>
+<tr>
+<td><i class="fas fa-bug" style="color: #f97316; font-size: 1em;" title="Resolved Known Issue"></i> eHITS</td>
+<td>Score set to null for participants missing all item responses.</td>
+</tr>
+<tr>
+<td><i class="fas fa-bug" style="color: #f97316; font-size: 1em;" title="Resolved Known Issue"></i> eHITS</td>
+<td>Assign sum score of null instead of 25 in cases where all items have score of 5.</td>
+</tr>
+</tbody></table>
+</body>
+</html>

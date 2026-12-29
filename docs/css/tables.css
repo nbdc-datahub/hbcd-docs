@@ -372,3 +372,15 @@ DERIVATIVES TABLES
 .derivatives-table.visits-3 thead tr:last-child th {
   width: 10%;
 }
+
+/* =========================================================
+   ACCESSIBILITY HELPERS
+========================================================= */
+caption.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+}

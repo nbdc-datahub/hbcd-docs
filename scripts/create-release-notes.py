@@ -13,36 +13,52 @@ os.chdir(os.path.dirname(os.path.abspath(__file__)))
 release="3"
 sheet_id = "1P6QFJaZjb-F5roWkzQXkoGFW1E95t9rge6RfNmmKozc"
 sheet_gid = "0"
-ISSUES_MD = "../docs/changelog/release-notes.md"
+# Standalone page linked from docs/changelog/release-notes.md
+ISSUES_HTML = "../docs/changelog/resolved-issues.html"
+PAGE_TITLE = "3.0 Resolved Known Issues & Updates"
+
+# Icons by source-data Type (Font Awesome; also used for the page legend)
+TYPE_ICONS = {
+    "known_issue": '<i class="fas fa-bug" style="color: #f97316; font-size: 1em;" title="Resolved Known Issue"></i>',
+    "pending_update": '<i class="fa-solid fa-rotate" style="color: #199bd6; font-size: 1em;" title="Data Enhancement"></i>',
+}
 
 # FUNCTIONS
-def insert_into_markdown(md_path, combined_html):
-    START_MARKER = "<!-- BEGIN RELEASE_ISSUES_TABLE -->"
-    END_MARKER = "<!-- END RELEASE_ISSUES_TABLE -->"
-
-    with open(md_path, "r", encoding="utf-8") as f:
-        content = f.read()
-
-    start_index = content.find(START_MARKER)
-    end_index = content.find(END_MARKER)
-    end_index += len(END_MARKER)
-
-    new_content = (
-        content[:start_index]
-        + START_MARKER
-        + combined_html
-        + END_MARKER
-        + content[end_index:]
+def write_html_page(html_path, combined_html):
+    legend = (
+        '<p style="font-size: 1.1em; color: #555; text-align: center;">\n'
+        f'{TYPE_ICONS["known_issue"]} = Resolved Known Issue &nbsp;&nbsp;&nbsp;\n'
+        f'{TYPE_ICONS["pending_update"]} = Data Enhancement</p>'
     )
-    with open(md_path, "w", encoding="utf-8") as f:
-        f.write(new_content)
-    print("Release notes table successfully updated.")
+    page = f"""<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{html.escape(PAGE_TITLE)} | HBCD Data Release Docs</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+<link rel="stylesheet" href="../css/custom.css">
+<link rel="stylesheet" href="../css/tables.css">
+<style>body {{ max-width: 1000px; margin: 0 auto; padding: 1.5em; font-family: Lato, sans-serif; }}</style>
+</head>
+<body>
+<p><a href="release-notes/#30-resolved-known-issues-updates">&larr; Back to Release Notes</a></p>
+<h1>{html.escape(PAGE_TITLE)}</h1>
+{legend}
+{combined_html}
+</body>
+</html>
+"""
+    with open(html_path, "w", encoding="utf-8") as f:
+        f.write(page)
+    print(f"Resolved issues page written to {html_path}.")
 
 # Generate HTML tables 
 def build_table(domain, rows):
     table_parts = []
 
-    table_parts.append(f"\n##### {html.escape(domain)}")
+    # Styled like h5 but not a heading, so it stays out of the nav/TOC
+    table_parts.append(f'\n<div class="domain-heading">{html.escape(domain)}</div>')
     table_parts.append("""
 <table class="compact-table-no-vertical-lines">
 <colgroup><col style="width: 20%;"><col style="width: 80%;"></colgroup>
@@ -52,9 +68,11 @@ def build_table(domain, rows):
 <tbody>
 """)
 
-    for table, summary_html in rows:
+    for table, summary_html, item_type in rows:
+        icon = TYPE_ICONS.get(item_type, "")
+        icon_prefix = f"{icon} " if icon else ""
         table_parts.append("<tr>")
-        table_parts.append(f"<td>{html.escape(str(table))}</td>")
+        table_parts.append(f"<td>{icon_prefix}{html.escape(str(table))}</td>")
         table_parts.append(f"<td>{summary_html}</td>")
         table_parts.append("</tr>")
     table_parts.append("</tbody></table>")
@@ -87,6 +105,7 @@ for _, row in df.iterrows():
     domain = row["Domain"]
     table = row["Table/Topic"]
     summary_md = row["Text"]
+    item_type = str(row.get("Type", "")).strip().lower()
 
     # Convert Markdown → HTML & strip outer <p>
     summary_html = markdown.markdown(
@@ -96,7 +115,7 @@ for _, row in df.iterrows():
     summary_html = re.sub(r'^<p>(.*)</p>$', r'\1', summary_html, flags=re.DOTALL)
 
     grouped_by_domain.setdefault(domain, []).append(
-        (table, summary_html)
+        (table, summary_html, item_type)
     )
 
 # Generate release notes tables for internal page
@@ -109,7 +128,7 @@ def build_combined_tables():
 
     return "\n\n".join(tables)
 
-# Make table and insert into markdown
+# Make tables and write standalone HTML page
 combined_tables_html_int = build_combined_tables()
-insert_into_markdown(ISSUES_MD, combined_tables_html_int)
+write_html_page(ISSUES_HTML, combined_tables_html_int)
 
