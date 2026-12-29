@@ -8,24 +8,13 @@
 <style>
 body {
   font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-  max-width: 1100px;
+  max-width: 1200px;
   margin: 0 auto;
   padding: 1.5rem;
   line-height: 1.5;
   color: #222;
 }
 code { font-size: 0.85em; background: #f1f3f5; padding: 0.1em 0.3em; border-radius: 3px; }
-
-
-
-/* Keep table names on one line; let the table size to its content */
-.compact-table-no-vertical-lines {
-  table-layout: auto;
-}
-.compact-table-no-vertical-lines td:first-child {
-  white-space: nowrap !important;
-}
-.table-scroll { overflow-x: auto; }
 
 .update-icon {
   display: inline-flex;
@@ -113,9 +102,66 @@ code { font-size: 0.85em; background: #f1f3f5; padding: 0.1em 0.3em; border-radi
     flex-basis: 100%;
   }
 }
+
+/* Table layout: keep table names on one line; header stays visible while scrolling */
+.compact-table-no-vertical-lines { table-layout: auto; }
+.compact-table-no-vertical-lines td:first-child { white-space: nowrap !important; }
+.compact-table-no-vertical-lines th:nth-child(3),
+.compact-table-no-vertical-lines td:nth-child(3) { text-align: center; width: 1%; white-space: nowrap; }
+.compact-table-no-vertical-lines thead th {
+  position: sticky;
+  top: 0;
+  z-index: 3;
+  background: #fff !important;
+  box-shadow: 0 1px 0 #ccc;
+}
+
+/* Expandable row listing every table name in a pattern */
+.expand-toggle {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 0.35em;
+  border: 0;
+  background: none;
+  font: inherit;
+  color: inherit;
+  padding: 0;
+  cursor: pointer;
+  text-align: left;
+}
+.expand-toggle:hover code { text-decoration: underline; }
+.expand-toggle:focus-visible { outline: 2px solid rgba(25, 155, 214, 0.5); outline-offset: 2px; }
+.expand-arrow { display: inline-block; width: 1em; color: #6b7280; }
+.compact-table-no-vertical-lines .expand-detail-row td { background-color: #f8f9fa !important; }
+.table-list {
+  margin: 0;
+  padding: 0.5rem 0.75rem;
+  max-width: 100%;
+  overflow-x: auto;
+  background: #fff;
+  border: 1px solid #e3e6e9;
+  border-radius: 4px;
+}
+.table-list code { display: block; background: none; padding: 0; font-size: 0.85em; line-height: 1.6; }
+.table-list .member { display: block; white-space: nowrap; }
+
+/* Legend, back link, search highlight */
+.back-link { margin: 0 0 0.5rem; font-size: 0.9rem; }
+.legend { margin: 0.75rem 0; font-size: 0.9rem; color: #444; display: flex; flex-wrap: wrap; gap: 1.25rem; }
+.legend span.item { display: inline-flex; align-items: center; gap: 0.4rem; }
+mark { background: #fff3a3; padding: 0; }
+
+/* Narrow screens: allow long table names to wrap instead of forcing a wide table */
+@media (max-width: 900px) {
+  .compact-table-no-vertical-lines td:first-child {
+    white-space: normal !important;
+    overflow-wrap: anywhere;
+  }
+}
 </style>
 </head>
 <body>
+<p class="back-link"><a href="release-notes/">&larr; Back to release notes</a></p>
 <h1>New and Removed Tables in Dataset</h1>
 
 <div class="archive-controls">
@@ -138,7 +184,11 @@ code { font-size: 0.85em; background: #f1f3f5; padding: 0.1em 0.3em; border-radi
 
 <div id="ki-empty" class="archive-empty">No matching tables found.</div>
 
-<div class="table-scroll">
+<div class="legend">
+<span class="item"><span class="update-icon update-new" data-type="New" title="New" aria-label="New">+</span> New table</span>
+<span class="item"><span class="update-icon update-removed" data-type="Removed" title="Removed" aria-label="Removed">&minus;</span> Removed table</span>
+</div>
+
 <table class="compact-table-no-vertical-lines" width="100%">
 <thead>
 <tr>
@@ -153,12 +203,12 @@ code { font-size: 0.85em; background: #f1f3f5; padding: 0.1em 0.3em; border-radi
 </tr>
 <tr>
 <td><code>mh_cg_erica_3_9m_final</code></td>
-<td>ERICA derived results</td>
+<td>ERICA <i>(3-9M Final Derived Codes)</i></td>
 <td><span class="update-icon update-new" data-type="New" title="New" aria-label="New">+</span></td>
 </tr>
 <tr>
 <td><code>mh_cg_erica_fcm_adm_3_9m</code></td>
-<td>ERICA language of administration</td>
+<td>ERICA <i>(3-9M Administration)</i></td>
 <td><span class="update-icon update-new" data-type="New" title="New" aria-label="New">+</span></td>
 </tr>
 <tr>
@@ -173,12 +223,12 @@ code { font-size: 0.85em; background: #f1f3f5; padding: 0.1em 0.3em; border-radi
 </tr>
 <tr>
 <td><code>mh_cg_erica_3_9m</code></td>
-<td>ERICA (integrated into new <code>*_final</code> table)</td>
+<td>ERICA <i>(3-9M Codes table)</i></td>
 <td><span class="update-icon update-removed" data-type="Removed" title="Removed" aria-label="Removed">&minus;</span></td>
 </tr>
 <tr>
 <td><code>mh_cg_erica_rel_3_9m</code></td>
-<td>ERICA (integrated into new <code>*_final</code> table)</td>
+<td>ERICA <i>(3-9M Codes Reliability table)</i></td>
 <td><span class="update-icon update-removed" data-type="Removed" title="Removed" aria-label="Removed">&minus;</span></td>
 </tr>
 <tr class="table-group-row">
@@ -194,12 +244,12 @@ code { font-size: 0.85em; background: #f1f3f5; padding: 0.1em 0.3em; border-radi
 </tr>
 <tr>
 <td><code>par_visit_data</code></td>
-<td>Visit Info (see new Dynamic Participant Info table)</td>
+<td>Visit Information</td>
 <td><span class="update-icon update-removed" data-type="Removed" title="Removed" aria-label="Removed">&minus;</span></td>
 </tr>
 <tr>
 <td><code>sed_basic_demographics</code></td>
-<td>Basic Demographics (see new Static Participant Info table)</td>
+<td>Basic Demographics</td>
 <td><span class="update-icon update-removed" data-type="Removed" title="Removed" aria-label="Removed">&minus;</span></td>
 </tr>
 <tr class="table-group-row">
@@ -241,35 +291,13 @@ code { font-size: 0.85em; background: #f1f3f5; padding: 0.1em 0.3em; border-radi
 <tr class="table-group-row">
 <td colspan="3">Novel Tech &amp; Wearable Sensors</td>
 </tr>
-<tr>
-<td><code>nt_ch_biosensor_desc-kinematics_recording-20_motion</code></td>
-<td>Infant Leg Motion</td>
+<tr class="expandable-row" data-count="6">
+<td><button type="button" class="expand-toggle" aria-expanded="false" aria-label="Show all 6 Infant Leg Motion table names"><span class="expand-arrow" aria-hidden="true">&#9656;</span> <code>nt_ch_biosensor_*</code></button></td>
+<td>Infant Leg Motion <i>(tabulated HBCD-Motion pipeline derivatives)</i></td>
 <td><span class="update-icon update-new" data-type="New" title="New" aria-label="New">+</span></td>
 </tr>
-<tr>
-<td><code>nt_ch_biosensor_desc-kinematics_recording-25_motion</code></td>
-<td>Infant Leg Motion</td>
-<td><span class="update-icon update-new" data-type="New" title="New" aria-label="New">+</span></td>
-</tr>
-<tr>
-<td><code>nt_ch_biosensor_leg-left_desc-accelerationpa_summary</code></td>
-<td>Infant Leg Motion</td>
-<td><span class="update-icon update-new" data-type="New" title="New" aria-label="New">+</span></td>
-</tr>
-<tr>
-<td><code>nt_ch_biosensor_leg-left_desc-jerkpa_summary</code></td>
-<td>Infant Leg Motion</td>
-<td><span class="update-icon update-new" data-type="New" title="New" aria-label="New">+</span></td>
-</tr>
-<tr>
-<td><code>nt_ch_biosensor_leg-right_desc-accelerationpa_summary</code></td>
-<td>Infant Leg Motion</td>
-<td><span class="update-icon update-new" data-type="New" title="New" aria-label="New">+</span></td>
-</tr>
-<tr>
-<td><code>nt_ch_biosensor_leg-right_desc-jerkpa_summary</code></td>
-<td>Infant Leg Motion</td>
-<td><span class="update-icon update-new" data-type="New" title="New" aria-label="New">+</span></td>
+<tr class="expand-detail-row" style="display:none">
+<td colspan="3"><pre class="table-list"><code><span class="member">nt_ch_biosensor_desc-kinematics_recording-20_motion</span><span class="member">nt_ch_biosensor_desc-kinematics_recording-25_motion</span><span class="member">nt_ch_biosensor_leg-left_desc-accelerationpa_summary</span><span class="member">nt_ch_biosensor_leg-left_desc-jerkpa_summary</span><span class="member">nt_ch_biosensor_leg-right_desc-accelerationpa_summary</span><span class="member">nt_ch_biosensor_leg-right_desc-jerkpa_summary</span></code></pre></td>
 </tr>
 <tr>
 <td><code>nt_pa_gabi_rcpt</code></td>
@@ -311,187 +339,24 @@ code { font-size: 0.85em; background: #f1f3f5; padding: 0.1em 0.3em; border-radi
 <td><span class="update-icon update-new" data-type="New" title="New" aria-label="New">+</span></td>
 </tr>
 <tr class="table-group-row">
-<td colspan="3">Tabular Imaging</td>
-</tr>
-<tr>
-<td><code>img_qsirecon-dipydki_space-acpc_bundles-dsistudio_scalarstats_dki_ad</code></td>
-<td>QSIRecon</td>
-<td><span class="update-icon update-new" data-type="New" title="New" aria-label="New">+</span></td>
-</tr>
-<tr>
-<td><code>img_qsirecon-dipydki_space-acpc_bundles-dsistudio_scalarstats_dki_ak</code></td>
-<td>QSIRecon</td>
-<td><span class="update-icon update-new" data-type="New" title="New" aria-label="New">+</span></td>
-</tr>
-<tr>
-<td><code>img_qsirecon-dipydki_space-acpc_bundles-dsistudio_scalarstats_dki_fa</code></td>
-<td>QSIRecon</td>
-<td><span class="update-icon update-new" data-type="New" title="New" aria-label="New">+</span></td>
-</tr>
-<tr>
-<td><code>img_qsirecon-dipydki_space-acpc_bundles-dsistudio_scalarstats_dki_kfa</code></td>
-<td>QSIRecon</td>
-<td><span class="update-icon update-new" data-type="New" title="New" aria-label="New">+</span></td>
-</tr>
-<tr>
-<td><code>img_qsirecon-dipydki_space-acpc_bundles-dsistudio_scalarstats_dki_md</code></td>
-<td>QSIRecon</td>
-<td><span class="update-icon update-new" data-type="New" title="New" aria-label="New">+</span></td>
-</tr>
-<tr>
-<td><code>img_qsirecon-dipydki_space-acpc_bundles-dsistudio_scalarstats_dki_mk</code></td>
-<td>QSIRecon</td>
-<td><span class="update-icon update-new" data-type="New" title="New" aria-label="New">+</span></td>
-</tr>
-<tr>
-<td><code>img_qsirecon-dipydki_space-acpc_bundles-dsistudio_scalarstats_dki_mkt</code></td>
-<td>QSIRecon</td>
-<td><span class="update-icon update-new" data-type="New" title="New" aria-label="New">+</span></td>
-</tr>
-<tr>
-<td><code>img_qsirecon-dipydki_space-acpc_bundles-dsistudio_scalarstats_dki_rd</code></td>
-<td>QSIRecon</td>
-<td><span class="update-icon update-new" data-type="New" title="New" aria-label="New">+</span></td>
-</tr>
-<tr>
-<td><code>img_qsirecon-dipydki_space-acpc_bundles-dsistudio_scalarstats_dki_rk</code></td>
-<td>QSIRecon</td>
-<td><span class="update-icon update-new" data-type="New" title="New" aria-label="New">+</span></td>
-</tr>
-<tr>
-<td><code>img_qsirecon-dsistudio_space-acpc_bundles-dsistudio_scalarstats_ad</code></td>
-<td>QSIRecon</td>
-<td><span class="update-icon update-new" data-type="New" title="New" aria-label="New">+</span></td>
-</tr>
-<tr>
-<td><code>img_qsirecon-dsistudio_space-acpc_bundles-dsistudio_scalarstats_dti_fa</code></td>
-<td>QSIRecon</td>
-<td><span class="update-icon update-new" data-type="New" title="New" aria-label="New">+</span></td>
-</tr>
-<tr>
-<td><code>img_qsirecon-dsistudio_space-acpc_bundles-dsistudio_scalarstats_gfa</code></td>
-<td>QSIRecon</td>
-<td><span class="update-icon update-new" data-type="New" title="New" aria-label="New">+</span></td>
-</tr>
-<tr>
-<td><code>img_qsirecon-dsistudio_space-acpc_bundles-dsistudio_scalarstats_iso</code></td>
-<td>QSIRecon</td>
-<td><span class="update-icon update-new" data-type="New" title="New" aria-label="New">+</span></td>
-</tr>
-<tr>
-<td><code>img_qsirecon-dsistudio_space-acpc_bundles-dsistudio_scalarstats_md</code></td>
-<td>QSIRecon</td>
-<td><span class="update-icon update-new" data-type="New" title="New" aria-label="New">+</span></td>
-</tr>
-<tr>
-<td><code>img_qsirecon-dsistudio_space-acpc_bundles-dsistudio_scalarstats_qa</code></td>
-<td>QSIRecon</td>
-<td><span class="update-icon update-new" data-type="New" title="New" aria-label="New">+</span></td>
-</tr>
-<tr>
-<td><code>img_qsirecon-dsistudio_space-acpc_bundles-dsistudio_scalarstats_rd</code></td>
-<td>QSIRecon</td>
-<td><span class="update-icon update-new" data-type="New" title="New" aria-label="New">+</span></td>
-</tr>
-<tr>
-<td><code>img_qsirecon-dsistudio_space-acpc_bundles-dsistudio_scalarstats_rd1</code></td>
-<td>QSIRecon</td>
-<td><span class="update-icon update-new" data-type="New" title="New" aria-label="New">+</span></td>
-</tr>
-<tr>
-<td><code>img_qsirecon-dsistudio_space-acpc_bundles-dsistudio_scalarstats_rd2</code></td>
-<td>QSIRecon</td>
-<td><span class="update-icon update-new" data-type="New" title="New" aria-label="New">+</span></td>
-</tr>
-<tr>
-<td><code>img_qsirecon-tortoise-model-mapmri_space-acpc_bundles-dsistudio_scalarstats_ad</code></td>
-<td>QSIRecon</td>
-<td><span class="update-icon update-new" data-type="New" title="New" aria-label="New">+</span></td>
-</tr>
-<tr>
-<td><code>img_qsirecon-tortoise-model-mapmri_space-acpc_bundles-dsistudio_scalarstats_fa</code></td>
-<td>QSIRecon</td>
-<td><span class="update-icon update-new" data-type="New" title="New" aria-label="New">+</span></td>
-</tr>
-<tr>
-<td><code>img_qsirecon-tortoise-model-mapmri_space-acpc_bundles-dsistudio_scalarstats_li</code></td>
-<td>QSIRecon</td>
-<td><span class="update-icon update-new" data-type="New" title="New" aria-label="New">+</span></td>
-</tr>
-<tr>
-<td><code>img_qsirecon-tortoise-model-mapmri_space-acpc_bundles-dsistudio_scalarstats_ng</code></td>
-<td>QSIRecon</td>
-<td><span class="update-icon update-new" data-type="New" title="New" aria-label="New">+</span></td>
-</tr>
-<tr>
-<td><code>img_qsirecon-tortoise-model-mapmri_space-acpc_bundles-dsistudio_scalarstats_ngpar</code></td>
-<td>QSIRecon</td>
-<td><span class="update-icon update-new" data-type="New" title="New" aria-label="New">+</span></td>
-</tr>
-<tr>
-<td><code>img_qsirecon-tortoise-model-mapmri_space-acpc_bundles-dsistudio_scalarstats_ngperp</code></td>
-<td>QSIRecon</td>
-<td><span class="update-icon update-new" data-type="New" title="New" aria-label="New">+</span></td>
-</tr>
-<tr>
-<td><code>img_qsirecon-tortoise-model-mapmri_space-acpc_bundles-dsistudio_scalarstats_pa</code></td>
-<td>QSIRecon</td>
-<td><span class="update-icon update-new" data-type="New" title="New" aria-label="New">+</span></td>
-</tr>
-<tr>
-<td><code>img_qsirecon-tortoise-model-mapmri_space-acpc_bundles-dsistudio_scalarstats_path</code></td>
-<td>QSIRecon</td>
-<td><span class="update-icon update-new" data-type="New" title="New" aria-label="New">+</span></td>
-</tr>
-<tr>
-<td><code>img_qsirecon-tortoise-model-mapmri_space-acpc_bundles-dsistudio_scalarstats_rd</code></td>
-<td>QSIRecon</td>
-<td><span class="update-icon update-new" data-type="New" title="New" aria-label="New">+</span></td>
-</tr>
-<tr>
-<td><code>img_qsirecon-tortoise-model-mapmri_space-acpc_bundles-dsistudio_scalarstats_rtap</code></td>
-<td>QSIRecon</td>
-<td><span class="update-icon update-new" data-type="New" title="New" aria-label="New">+</span></td>
-</tr>
-<tr>
-<td><code>img_qsirecon-tortoise-model-mapmri_space-acpc_bundles-dsistudio_scalarstats_rtop</code></td>
-<td>QSIRecon</td>
-<td><span class="update-icon update-new" data-type="New" title="New" aria-label="New">+</span></td>
-</tr>
-<tr>
-<td><code>img_qsirecon-tortoise-model-mapmri_space-acpc_bundles-dsistudio_scalarstats_rtpp</code></td>
-<td>QSIRecon</td>
-<td><span class="update-icon update-new" data-type="New" title="New" aria-label="New">+</span></td>
-</tr>
-<tr>
-<td><code>img_qsirecon-tortoise-model-tensor_space-acpc_bundles-dsistudio_scalarstats_ad</code></td>
-<td>QSIRecon</td>
-<td><span class="update-icon update-new" data-type="New" title="New" aria-label="New">+</span></td>
-</tr>
-<tr>
-<td><code>img_qsirecon-tortoise-model-tensor_space-acpc_bundles-dsistudio_scalarstats_fa</code></td>
-<td>QSIRecon</td>
-<td><span class="update-icon update-new" data-type="New" title="New" aria-label="New">+</span></td>
-</tr>
-<tr>
-<td><code>img_qsirecon-tortoise-model-tensor_space-acpc_bundles-dsistudio_scalarstats_li</code></td>
-<td>QSIRecon</td>
-<td><span class="update-icon update-new" data-type="New" title="New" aria-label="New">+</span></td>
-</tr>
-<tr>
-<td><code>img_qsirecon-tortoise-model-tensor_space-acpc_bundles-dsistudio_scalarstats_rd</code></td>
-<td>QSIRecon</td>
-<td><span class="update-icon update-new" data-type="New" title="New" aria-label="New">+</span></td>
+<td colspan="3">Imaging</td>
 </tr>
 <tr>
 <td><code>mri_gd_info</code></td>
 <td>MRI Scanner Information</td>
 <td><span class="update-icon update-new" data-type="New" title="New" aria-label="New">+</span></td>
 </tr>
+<tr class="expandable-row" data-count="34">
+<td><button type="button" class="expand-toggle" aria-expanded="false" aria-label="Show all 34 QSIRecon table names"><span class="expand-arrow" aria-hidden="true">&#9656;</span> <code>img_qsirecon-*</code></button></td>
+<td>Diffusion MRI <i>(tabulated QSIRecon pipeline derivatives)</i></td>
+<td><span class="update-icon update-new" data-type="New" title="New" aria-label="New">+</span></td>
+</tr>
+<tr class="expand-detail-row" style="display:none">
+<td colspan="3"><pre class="table-list"><code><span class="member">img_qsirecon-dipydki_space-acpc_bundles-dsistudio_scalarstats_dki_ad</span><span class="member">img_qsirecon-dipydki_space-acpc_bundles-dsistudio_scalarstats_dki_ak</span><span class="member">img_qsirecon-dipydki_space-acpc_bundles-dsistudio_scalarstats_dki_fa</span><span class="member">img_qsirecon-dipydki_space-acpc_bundles-dsistudio_scalarstats_dki_kfa</span><span class="member">img_qsirecon-dipydki_space-acpc_bundles-dsistudio_scalarstats_dki_md</span><span class="member">img_qsirecon-dipydki_space-acpc_bundles-dsistudio_scalarstats_dki_mk</span><span class="member">img_qsirecon-dipydki_space-acpc_bundles-dsistudio_scalarstats_dki_mkt</span><span class="member">img_qsirecon-dipydki_space-acpc_bundles-dsistudio_scalarstats_dki_rd</span><span class="member">img_qsirecon-dipydki_space-acpc_bundles-dsistudio_scalarstats_dki_rk</span><span class="member">img_qsirecon-dsistudio_space-acpc_bundles-dsistudio_scalarstats_ad</span><span class="member">img_qsirecon-dsistudio_space-acpc_bundles-dsistudio_scalarstats_dti_fa</span><span class="member">img_qsirecon-dsistudio_space-acpc_bundles-dsistudio_scalarstats_gfa</span><span class="member">img_qsirecon-dsistudio_space-acpc_bundles-dsistudio_scalarstats_iso</span><span class="member">img_qsirecon-dsistudio_space-acpc_bundles-dsistudio_scalarstats_md</span><span class="member">img_qsirecon-dsistudio_space-acpc_bundles-dsistudio_scalarstats_qa</span><span class="member">img_qsirecon-dsistudio_space-acpc_bundles-dsistudio_scalarstats_rd</span><span class="member">img_qsirecon-dsistudio_space-acpc_bundles-dsistudio_scalarstats_rd1</span><span class="member">img_qsirecon-dsistudio_space-acpc_bundles-dsistudio_scalarstats_rd2</span><span class="member">img_qsirecon-tortoise-model-mapmri_space-acpc_bundles-dsistudio_scalarstats_ad</span><span class="member">img_qsirecon-tortoise-model-mapmri_space-acpc_bundles-dsistudio_scalarstats_fa</span><span class="member">img_qsirecon-tortoise-model-mapmri_space-acpc_bundles-dsistudio_scalarstats_li</span><span class="member">img_qsirecon-tortoise-model-mapmri_space-acpc_bundles-dsistudio_scalarstats_ng</span><span class="member">img_qsirecon-tortoise-model-mapmri_space-acpc_bundles-dsistudio_scalarstats_ngpar</span><span class="member">img_qsirecon-tortoise-model-mapmri_space-acpc_bundles-dsistudio_scalarstats_ngperp</span><span class="member">img_qsirecon-tortoise-model-mapmri_space-acpc_bundles-dsistudio_scalarstats_pa</span><span class="member">img_qsirecon-tortoise-model-mapmri_space-acpc_bundles-dsistudio_scalarstats_path</span><span class="member">img_qsirecon-tortoise-model-mapmri_space-acpc_bundles-dsistudio_scalarstats_rd</span><span class="member">img_qsirecon-tortoise-model-mapmri_space-acpc_bundles-dsistudio_scalarstats_rtap</span><span class="member">img_qsirecon-tortoise-model-mapmri_space-acpc_bundles-dsistudio_scalarstats_rtop</span><span class="member">img_qsirecon-tortoise-model-mapmri_space-acpc_bundles-dsistudio_scalarstats_rtpp</span><span class="member">img_qsirecon-tortoise-model-tensor_space-acpc_bundles-dsistudio_scalarstats_ad</span><span class="member">img_qsirecon-tortoise-model-tensor_space-acpc_bundles-dsistudio_scalarstats_fa</span><span class="member">img_qsirecon-tortoise-model-tensor_space-acpc_bundles-dsistudio_scalarstats_li</span><span class="member">img_qsirecon-tortoise-model-tensor_space-acpc_bundles-dsistudio_scalarstats_rd</span></code></pre></td>
+</tr>
+
 </tbody>
 </table>
-</div>
-
 
 <script>
 document.addEventListener("DOMContentLoaded", function () {
@@ -505,63 +370,155 @@ document.addEventListener("DOMContentLoaded", function () {
 
   if (!searchInput || !table) return;
 
-  // Single table: a "table-group-row" subsection header precedes each domain's rows.
-  // Data columns: 0 Table name | 1 Instrument | 2 Update Type
+  // Rows: domain headers (.table-group-row), data rows, and for expandable rows
+  // (.expandable-row) a following .expand-detail-row listing every member name.
+  // Data columns: 0 Table name | 1 Instrument | 2 Update
+  const typeOf = row => row.cells[2]?.querySelector("[data-type]")?.dataset.type || "";
   const groups = [];
+  let group = null, last = null;
   table.querySelectorAll("tbody tr").forEach(row => {
     if (row.classList.contains("table-group-row")) {
-      groups.push({ header: row, domain: row.textContent.trim(), rows: [] });
-    } else if (groups.length) {
-      groups[groups.length - 1].rows.push(row);
+      group = { header: row, domain: row.textContent.trim(), items: [] };
+      groups.push(group);
+      last = null;
+    } else if (row.classList.contains("expand-detail-row")) {
+      const cell = row.cells[0];
+      cell.dataset.html = cell.innerHTML;
+      last.detail = row;
+      last.members = Array.from(row.querySelectorAll(".member"));
+      last.expanded = false;
+    } else if (group) {
+      [0, 1].forEach(i => { row.cells[i].dataset.html = row.cells[i].innerHTML; });
+      last = { row, count: parseInt(row.dataset.count || "1", 10), detail: null, members: [], expanded: false };
+      group.items.push(last);
     }
   });
 
-  groups.forEach(g => domainSelect.add(new Option(g.domain, g.domain)));
+  groups.forEach(g => {
+    const total = g.items.reduce((sum, it) => sum + it.count, 0);
+    domainSelect.add(new Option(`${g.domain} (${total})`, g.domain));
+  });
 
   const types = new Set();
-  groups.forEach(g => g.rows.forEach(row => {
-    const value = row.cells[2]?.querySelector("[data-type]")?.dataset.type;
-    if (value) types.add(value);
-  }));
+  groups.forEach(g => g.items.forEach(it => { if (typeOf(it.row)) types.add(typeOf(it.row)); }));
   Array.from(types)
     .sort((a, b) => a.localeCompare(b, undefined, { sensitivity: "base" }))
     .forEach(value => typeSelect.add(new Option(value, value)));
 
+  const plain = html => html.replace(/<[^>]*>/g, "");
   function normalize(value) {
     return value.toLowerCase().replace(/\s+/g, " ").trim();
   }
 
+  function highlight(cell, term) {
+    cell.innerHTML = cell.dataset.html;
+    if (!term) return;
+    const re = new RegExp(term.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"), "gi");
+    const walker = document.createTreeWalker(cell, NodeFilter.SHOW_TEXT);
+    const nodes = [];
+    while (walker.nextNode()) nodes.push(walker.currentNode);
+    nodes.forEach(node => {
+      const text = node.nodeValue;
+      re.lastIndex = 0;
+      if (!re.test(text)) return;
+      re.lastIndex = 0;
+      const frag = document.createDocumentFragment();
+      let lastIndex = 0, m;
+      while ((m = re.exec(text))) {
+        if (m[0] === "") { re.lastIndex++; continue; }
+        frag.append(text.slice(lastIndex, m.index));
+        const mark = document.createElement("mark");
+        mark.textContent = m[0];
+        frag.append(mark);
+        lastIndex = m.index + m[0].length;
+      }
+      frag.append(text.slice(lastIndex));
+      node.replaceWith(frag);
+    });
+  }
+
+  function writeHash() {
+    const params = new URLSearchParams();
+    if (searchInput.value.trim()) params.set("q", searchInput.value.trim());
+    if (domainSelect.value) params.set("domain", domainSelect.value);
+    if (typeSelect.value) params.set("type", typeSelect.value);
+    const str = params.toString();
+    history.replaceState(null, "", str ? "#" + str : location.pathname + location.search);
+  }
+
   function applyFilters() {
-    const search = normalize(searchInput.value);
+    const searchRaw = searchInput.value.trim();
+    const search = normalize(searchRaw);
     const domain = domainSelect.value;
     const type = typeSelect.value;
     let totalVisible = 0;
     let groupsVisible = 0;
 
     groups.forEach(g => {
-      let visible = 0;
-      g.rows.forEach(row => {
-        const name = row.cells[0]?.textContent || "";
-        const instrument = row.cells[1]?.textContent || "";
-        const typeValue = row.cells[2]?.querySelector("[data-type]")?.dataset.type || "";
+      const inDomain = !domain || g.domain === domain;
+      let groupCount = 0;
 
-        const show =
-          (!domain || g.domain === domain) &&
-          (!search || normalize(name).includes(search) || normalize(instrument).includes(search)) &&
-          (!type || typeValue === type);
+      g.items.forEach(it => {
+        const row = it.row;
+        const typeOk = !type || typeOf(row) === type;
+        const selfMatch = !search ||
+          normalize(plain(row.cells[0].dataset.html)).includes(search) ||
+          normalize(plain(row.cells[1].dataset.html)).includes(search);
 
-        row.style.display = show ? "" : "none";
-        if (show) visible++;
+        let count = 0, open = false;
+        if (it.detail) {
+          // Expandable row: it matches if its own text or any listed name matches.
+          const hits = it.members.map(m => !search || selfMatch || normalize(m.textContent).includes(search));
+          count = hits.filter(Boolean).length;
+          open = it.expanded || (!!search && !selfMatch);
+          it.members.forEach((m, i) => { m.style.display = hits[i] ? "" : "none"; });
+        } else {
+          count = selfMatch ? 1 : 0;
+        }
+        if (!inDomain || !typeOk) count = 0;
+
+        row.style.display = count > 0 ? "" : "none";
+        if (count > 0) { highlight(row.cells[0], searchRaw); highlight(row.cells[1], searchRaw); }
+
+        if (it.detail) {
+          const btn = row.querySelector(".expand-toggle");
+          if (btn) {
+            btn.setAttribute("aria-expanded", String(open));
+            btn.querySelector(".expand-arrow").innerHTML = open ? "&#9662;" : "&#9656;";
+          }
+          it.detail.style.display = count > 0 && open ? "" : "none";
+          if (count > 0 && open) {
+            highlight(it.detail.cells[0], searchRaw);
+            // the highlight reset rebuilds the names, so re-hide non-matching ones
+            it.detail.querySelectorAll(".member").forEach(m => {
+              const hit = !search || selfMatch || normalize(m.textContent).includes(search);
+              m.style.display = hit ? "" : "none";
+            });
+          }
+        }
+        groupCount += count;
       });
-      g.header.style.display = visible > 0 ? "" : "none";
-      if (visible > 0) groupsVisible++;
-      totalVisible += visible;
+
+      g.header.style.display = groupCount > 0 ? "" : "none";
+      if (groupCount > 0) groupsVisible++;
+      totalVisible += groupCount;
     });
 
     status.textContent =
       `Showing ${totalVisible} table${totalVisible === 1 ? "" : "s"} across ${groupsVisible} domain${groupsVisible === 1 ? "" : "s"}.`;
     emptyMessage.style.display = totalVisible === 0 ? "block" : "none";
+    writeHash();
   }
+
+  table.addEventListener("click", event => {
+    const btn = event.target.closest(".expand-toggle");
+    if (!btn) return;
+    for (const g of groups) {
+      const it = g.items.find(x => x.row === btn.closest("tr"));
+      if (it) { it.expanded = !it.expanded; break; }
+    }
+    applyFilters();
+  });
 
   [searchInput, domainSelect, typeSelect].forEach(control => {
     control.addEventListener("input", applyFilters);
@@ -574,6 +531,12 @@ document.addEventListener("DOMContentLoaded", function () {
     typeSelect.value = "";
     applyFilters();
   });
+
+  // Restore filters from the URL hash, e.g. #domain=Imaging&type=New&q=erica
+  const params = new URLSearchParams(location.hash.slice(1));
+  searchInput.value = params.get("q") || "";
+  if ([...domainSelect.options].some(o => o.value === params.get("domain"))) domainSelect.value = params.get("domain");
+  if ([...typeSelect.options].some(o => o.value === params.get("type"))) typeSelect.value = params.get("type");
 
   applyFilters();
 });

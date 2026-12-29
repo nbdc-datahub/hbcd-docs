@@ -138,7 +138,10 @@ Through Release 2.1, the Demographics domain included two tables containing deri
 
 ## New Study Data
 
-See [New & Removed Tables in Release Data](new-tables.html) for a comprehensive list of all new and removed tables.
+See [New & Removed Tables in Release Data](new-tables.html) for a comprehensive list of all new and removed tables:
+
+- ERICA tables for 2.1 were integrated to create a single derived table for 3.0.
+- The Demographics domain and associated tables (`par_visit_data` and `sed_basic_demographics`) were removed; this has been replaced with the HBCD General Domain containing Static and Dynamic Participant Information datasets that generally correspond to these.
 
 
 Release data now include the addition of the following measures, expanded data types, and/or versions:
