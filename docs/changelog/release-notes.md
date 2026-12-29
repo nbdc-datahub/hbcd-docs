@@ -137,6 +137,10 @@ Through Release 2.1, the Demographics domain included two tables containing deri
 - **Dynamic Participant Information**: information that may change over time and is therefore represented longitudinally
 
 ## New Study Data
+
+See [New & Removed Tables in Release Data](new-tables.html) for a comprehensive list of all new and removed tables.
+
+
 Release data now include the addition of the following measures, expanded data types, and/or versions:
 
 <table class="table-no-vertical-lines">
