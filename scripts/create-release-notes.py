@@ -37,6 +37,14 @@ FILTER_CSS = """
 }
 .archive-controls button { cursor: pointer; font-weight: 600; }
 .archive-controls button:hover { background: #f1f3f5; }
+.compact-table-no-vertical-lines { width: 100%; table-layout: fixed; border-collapse: collapse; }
+.compact-table-no-vertical-lines th, .compact-table-no-vertical-lines td { box-sizing: border-box; vertical-align: top; }
+.compact-table-no-vertical-lines code { overflow-wrap: anywhere; word-break: break-word; }
+.compact-table-no-vertical-lines tbody tr:not(.domain-row):hover { background-color: rgba(25, 155, 214, 0.08); }
+.compact-table-no-vertical-lines tr.domain-row td {
+  background-color: #e9eef3; font-weight: 700; font-size: 1.05em; text-align: left;
+  white-space: normal; padding-top: 0.6em; padding-bottom: 0.6em;
+}
 .archive-status { margin-top: 0.65rem; font-size: 0.85rem; color: #666; }
 .archive-empty { display: none; padding: 2rem 1rem; text-align: center; color: #777; font-size: 0.95rem; }
 @media (max-width: 700px) {
@@ -72,12 +80,14 @@ document.addEventListener("DOMContentLoaded", function () {
   const status = document.getElementById("ri-status");
   const emptyMessage = document.getElementById("ri-empty");
 
-  // Each domain section is a .domain-heading followed by its table.
-  const sections = Array.from(document.querySelectorAll(".domain-heading")).map(heading => {
-    let table = heading.nextElementSibling;
-    while (table && table.tagName !== "TABLE") table = table.nextElementSibling;
-    return { heading, table, domain: heading.textContent.trim() };
-  }).filter(section => section.table);
+  // One table; each domain is a .domain-row followed by its item rows.
+  const table = document.querySelector("table.compact-table-no-vertical-lines");
+  const domainRows = Array.from(table.querySelectorAll("tr.domain-row"));
+  const sections = domainRows.map(header => ({
+    header,
+    domain: header.dataset.domain,
+    rows: Array.from(table.querySelectorAll("tbody tr:not(.domain-row)")).filter(r => r.dataset.domain === header.dataset.domain)
+  }));
 
   sections.forEach(section => domainSelect.add(new Option(section.domain, section.domain)));
 
@@ -94,7 +104,7 @@ document.addEventListener("DOMContentLoaded", function () {
 
     sections.forEach(section => {
       let visibleInSection = 0;
-      section.table.querySelectorAll("tbody tr").forEach(row => {
+      section.rows.forEach(row => {
         const matchesDomain = !domain || section.domain === domain;
         const matchesType = !type || row.dataset.type === type;
         const matchesSearch = !search ||
@@ -105,12 +115,11 @@ document.addEventListener("DOMContentLoaded", function () {
         row.style.display = show ? "" : "none";
         if (show) visibleInSection++;
       });
-      const showSection = visibleInSection > 0;
-      section.heading.style.display = showSection ? "" : "none";
-      section.table.style.display = showSection ? "" : "none";
-      if (showSection) sectionsVisible++;
+      section.header.style.display = visibleInSection > 0 ? "" : "none";
+      if (visibleInSection > 0) sectionsVisible++;
       totalVisible += visibleInSection;
     });
+    table.style.display = totalVisible > 0 ? "" : "none";
 
     status.textContent = `Showing ${totalVisible} item${totalVisible === 1 ? "" : "s"} across ${sectionsVisible} domain${sectionsVisible === 1 ? "" : "s"}.`;
     emptyMessage.style.display = totalVisible === 0 ? "block" : "none";
@@ -163,31 +172,18 @@ def write_html_page(html_path, combined_html):
         f.write(page)
     print(f"Resolved issues page written to {html_path}.")
 
-# Generate HTML tables 
-def build_table(domain, rows):
-    table_parts = []
-
-    # Styled like h5 but not a heading, so it stays out of the nav/TOC
-    table_parts.append(f'\n<div class="domain-heading">{html.escape(domain)}</div>')
-    table_parts.append("""
-<table class="compact-table-no-vertical-lines">
-<colgroup><col style="width: 20%;"><col style="width: 80%;"></colgroup>
-<thead>
-<tr><th>Table/Topic</th><th>Summary</th></tr>
-</thead>
-<tbody>
-""")
-
+# Generate the domain header row and item rows for one domain
+def build_domain_rows(domain, rows):
+    d = html.escape(domain)
+    parts = [f'<tr class="domain-row" data-domain="{d}"><td colspan="2">{d}</td></tr>']
     for table, summary_html, item_type in rows:
         icon = TYPE_ICONS.get(item_type, "")
         icon_prefix = f"{icon} " if icon else ""
-        table_parts.append(f'<tr data-type="{html.escape(item_type)}">')
-        table_parts.append(f"<td>{icon_prefix}{html.escape(str(table))}</td>")
-        table_parts.append(f"<td>{summary_html}</td>")
-        table_parts.append("</tr>")
-    table_parts.append("</tbody></table>")
-
-    return "\n".join(table_parts)
+        parts.append(f'<tr data-type="{html.escape(item_type)}" data-domain="{d}">')
+        parts.append(f"<td>{icon_prefix}{html.escape(str(table))}</td>")
+        parts.append(f"<td>{summary_html}</td>")
+        parts.append("</tr>")
+    return "\n".join(parts)
 
 # WORK
 df = pd.read_csv(f"https://docs.google.com/spreadsheets/d/{sheet_id}/gviz/tq?tqx=out:csv&sheet={sheet_gid}&headers=1", dtype=str) 
@@ -228,15 +224,20 @@ for _, row in df.iterrows():
         (table, summary_html, item_type)
     )
 
-# Generate release notes tables for internal page
+# Build one table with domains as separate rows
 def build_combined_tables():
-    tables = []
-
-    for domain in sorted(grouped_by_domain.keys()):
-        rows = grouped_by_domain[domain]
-        tables.append(build_table(domain, rows))
-
-    return "\n\n".join(tables)
+    body = "\n".join(
+        build_domain_rows(domain, grouped_by_domain[domain])
+        for domain in sorted(grouped_by_domain.keys())
+    )
+    return f"""<table class="compact-table-no-vertical-lines">
+<colgroup><col style="width: 20%;"><col style="width: 80%;"></colgroup>
+<thead>
+<tr><th>Table/Topic</th><th>Summary</th></tr>
+</thead>
+<tbody>
+{body}
+</tbody></table>"""
 
 # Make tables and write standalone HTML page
 combined_tables_html_int = build_combined_tables()

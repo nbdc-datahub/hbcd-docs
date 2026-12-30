@@ -86,13 +86,22 @@
 }
 .archive-controls-row {
   display: flex;
-  flex-wrap: wrap;
+  flex-wrap: nowrap;
   gap: 0.6rem;
   align-items: center;
 }
 .archive-search {
-  flex: 1 1 280px;
-  min-width: 220px;
+  flex: 1 1 160px;
+  min-width: 120px;
+}
+.archive-controls select {
+  flex: 0 1 auto;
+  min-width: 0;
+  max-width: 200px;
+}
+.archive-controls button {
+  flex: 0 0 auto;
+  white-space: nowrap;
 }
 
 .archive-controls input,
@@ -136,7 +145,11 @@
 
 @media (max-width: 700px) {
   .archive-controls-row {
+    flex-wrap: wrap;
     align-items: stretch;
+  }
+  .archive-controls select {
+    max-width: none;
   }
   .archive-controls input,
   .archive-controls select,
