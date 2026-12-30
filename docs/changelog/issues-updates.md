@@ -201,12 +201,12 @@ The tables below summarize known issues affecting the current data release and p
 <td><span class='pill pill-tbd'>TBD</span></td>
 </tr>
 <tr data-type="pending_update" data-domain="All Data">
-<td><i class="fa-solid fa-rotate" aria-hidden="true" style="color: #199bd6; font-size: 1em;" title="Planned Data Enhancement"></i><span class="sr-only">Planned data enhancement: </span> Sequence Field</td>
-<td>The currently included Sequence field is blank across all instruments and will be removed.</td>
+<td><i class="fa-solid fa-rotate" aria-hidden="true" style="color: #199bd6; font-size: 1em;" title="Planned Data Enhancement"></i><span class="sr-only">Planned data enhancement: </span> Sequence&#x27;</td>
+<td>The Sequence field is blank across all instruments and will be removed.</td>
 <td><span class='pill pill-4-0'>4.0</span></td>
 </tr>
 <tr data-type="pending_update" data-domain="All Data">
-<td><i class="fa-solid fa-rotate" aria-hidden="true" style="color: #199bd6; font-size: 1em;" title="Planned Data Enhancement"></i><span class="sr-only">Planned data enhancement: </span> Sibling cohort</td>
+<td><i class="fa-solid fa-rotate" aria-hidden="true" style="color: #199bd6; font-size: 1em;" title="Planned Data Enhancement"></i><span class="sr-only">Planned data enhancement: </span> Siblings</td>
 <td>Family-level (i.e., non-child-specific) instrument fields are currently populated only for the Main Child, not sibling records (e.g., HBCD Multiple Birth – Sibling). Until resolved, users should obtain family-level values for sibling participants from the corresponding Main Child record. See the participant ID mapping in the <a href="https://hbcd-docs-private.lassoinformatics.com/#download">HBCD Private Release Notes</a>.</td>
 <td><span class='pill pill-tbd'>TBD</span></td>
 </tr>
@@ -217,7 +217,7 @@ The tables below summarize known issues affecting the current data release and p
 <td><span class='pill pill-tbd'>TBD</span></td>
 </tr>
 <tr data-type="known_issue" data-domain="Behavior &amp; Child-Caregiver Interaction">
-<td><i class="fas fa-bug" aria-hidden="true" style="color: #f97316; font-size: 1em;" title="Known Issue"></i><span class="sr-only">Known issue: </span> MAPS-TL (Tod)</td>
+<td><i class="fas fa-bug" aria-hidden="true" style="color: #f97316; font-size: 1em;" title="Known Issue"></i><span class="sr-only">Known issue: </span> MAPS-TL</td>
 <td>Correction of <code>mh_cg_mapstl__tod_036</code> data dictionary description to: "Have a “short fuse” (become angry quickly)”.</td>
 <td><span class='pill pill-tbd'>TBD</span></td>
 </tr>
@@ -338,13 +338,13 @@ The tables below summarize known issues affecting the current data release and p
 <td><span class='pill pill-tbd'>TBD</span></td>
 </tr>
 <tr data-type="pending_update" data-domain="Physical Health">
-<td><i class="fa-solid fa-rotate" aria-hidden="true" style="color: #199bd6; font-size: 1em;" title="Planned Data Enhancement"></i><span class="sr-only">Planned data enhancement: </span> Nutrition Questionnaire</td>
+<td><i class="fa-solid fa-rotate" aria-hidden="true" style="color: #199bd6; font-size: 1em;" title="Planned Data Enhancement"></i><span class="sr-only">Planned data enhancement: </span> Nutrition</td>
 <td>Convert <code>ph_cg_inq_002__01</code> field values to use a single consistent unit for time (weeks or months).</td>
 <td><span class='pill pill-tbd'>TBD</span></td>
 </tr>
 <tr data-type="pending_update" data-domain="Physical Health">
 <td><i class="fa-solid fa-rotate" aria-hidden="true" style="color: #199bd6; font-size: 1em;" title="Planned Data Enhancement"></i><span class="sr-only">Planned data enhancement: </span> Vision Screener</td>
-<td>Add more fields to <code>ph_ch_vs</code> (current release only includes completion status and overall screening results).</td>
+<td>Add more fields to <code>ph_ch_vs</code> beyond completion status and overall results.</td>
 <td><span class='pill pill-tbd'>TBD</span></td>
 </tr>
 <tr class="domain-row" data-domain="Pregnancy &amp; Environmental Exposure"><td colspan="3">Pregnancy &amp; Environmental Exposure <span class="domain-count"></span></td></tr>

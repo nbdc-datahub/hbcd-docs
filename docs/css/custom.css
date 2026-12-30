@@ -348,6 +348,10 @@ h6 {
 /* =========================================================
    KNOWN ISSUES PAGE + PILL BADGES
 ========================================================= */
+.compact-table-no-vertical-lines td > i.fa-bug,
+.compact-table-no-vertical-lines td > i.fa-rotate {
+  margin-right: 0.6em;
+}
 .icon-rotate {
   color: #199bd6;
   margin-right: 0.4em;
