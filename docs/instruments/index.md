@@ -213,6 +213,11 @@ This page lists all instruments included in the current release, organized by do
     <td>Global Functioning of Family Unit</td>
     <td><code>mh_cg_fad</code></td>
   </tr>
+    <tr>
+    <td><a href="bcgi/fua">Friendly Unfamiliar Adult</a></td>
+    <td>Behavioral Observation</td>
+    <td><code>mh_ch_fua</code></td>
+  </tr>
   <tr>
     <td><a href="bcgi/ibqr">IBQ-R (VSF)+BI</a></td>
     <td rowspan="2">

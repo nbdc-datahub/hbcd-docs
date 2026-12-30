@@ -4273,7 +4273,8 @@ vs100:
 fua:
   status: Work in progress
   table_name: mh_ch_fua
-  admin_notes: new for 3.0 - need more info
+  respondent_category: Child on Self
+  admin_notes: new for 3.0 - need README content
   primary_data_type: Tabulated data
   README:
     label: View
