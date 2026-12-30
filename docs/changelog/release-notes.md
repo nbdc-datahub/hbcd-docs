@@ -61,7 +61,7 @@ LUCI NOTES:
 <li><b>New datasets:</b> new study instruments datasets for existing measures. See <a href="#new-datasets">New Datasets</a>.</li>
 <li><b>New domain:</b> <i>Demographics</i> is replaced by <i>HBCD General</i> with new tables. See <a href="#new-domain-hbcd-general">New Domain: HBCD General</a>.</li>
 <li><b>Reprocessed:</b> updated pipeline versions, including Infant fMRIPrep and XCP-D. See <a href="#pipeline-derivative-updates">Pipeline &amp; Derivative Updates</a>.</li>
-<li><b>Added processing:</b> New pipelines including HBCD-ECG and XCP-D ModelArrayIO. See <a href="#pipeline-derivative-updates">Pipeline &amp; Derivative Updates</a>.</li>
+<li><b>Added processing:</b> New pipelines including HBCD-ECG and ModelArrayIO. See <a href="#pipeline-derivative-updates">Pipeline &amp; Derivative Updates</a>.</li>
 
 
 <!-- T1w-only sessions at V04 and V06, ECG pipeline outputs, XCP-D ModelArrayIO outputs. See <a href="#additional-t1w-only-processing">T1w-only processing</a> and <a href="#derivative-availability-by-visit">Derivative Availability by Visit</a>.-->
@@ -69,7 +69,6 @@ LUCI NOTES:
 <li><b>Resolved issues & data improvements:</b> see <a href="resolved-issues.html">3.0 Resolved Known Issues &amp; Updates</a>.</li>
 <li><b>Exclusion criteria:</b> see <a href="#exclusion-criteria-filters">Exclusion Criteria &amp; Filters</a>.</li>
 </ul>
-
 
 
 ## New Datasets
@@ -234,7 +233,7 @@ Release 3.0 includes over 10 new study measures as well as new tables provided i
 <td><i>File-based source data for all modalities</i></td>
 </tr>
 <tr>
-<td>XCP-D ModelArrayIO</td>
+<td>ModelArrayIO</td>
 <td><i>File-based pipeline derivatives</i></td>
 </tr>
 <tr>
@@ -275,19 +274,21 @@ The following table lists data that were either reprocessed with updated pipelin
 <tbody>
 <!-- Imaging -->
 <tr>
-  <td><strong>Structural & Functional Imaging</strong></td>
+  <td rowspan="3"><strong>Structural & Functional MRI</strong></td>
   <td><strong>Infant fMRIPrep</strong></td>
   <td><code>25.2.0</code> &rarr; <code>26.0.1</code></td>
 </tr>
-<tr>
-  <td rowspan="2"><strong>Functional MRI</strong></td>
-    <td><strong>XCP-D</strong></td>
+  <td><strong>XCP-D</strong></td>
   <td><code>0.12.0</code> &rarr; <code>26.2.0</code></td>
 </tr>
 <tr>
   <td><strong>XCP-D ModelArrayIO</strong></td>
   <td><i>New for 3.0</i>: <a href="https://hbcd-cbrain-processing.readthedocs.io/release_3.0/modelarrayio.html#xcp-d-hash-modelarrayio"><code>26.0.0rc2</code></a></td>
 </tr>
+<tr>
+  <td><strong>Diffusion MRI</strong></td>
+  <td><strong>QSIRecon ModelArrayIO</strong></td>
+  <td><i>New for 3.0</i>: <a href="https://hbcd-cbrain-processing.readthedocs.io/release_3.0/modelarrayio.html#qsirecon-modelarrayio"><code>26.0.0rc2</code></a></td></tr>
 <!-- EEG -->
 <tr>
   <td><strong>ECG</strong></td>
