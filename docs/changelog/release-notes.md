@@ -680,15 +680,39 @@ The full list of resolved known issues and data updates for Release 3.0, organiz
 ## Exclusion Criteria & Filters
 The following criteria determine which participants, visits, instrument records, variables, and values are included in the release.
 
-### Participants
+<div id="participant-exclusions" class="banner" onclick="toggleCollapse(this)">
+<span class="emoji">
+<i class="fa-solid fa-info-circle"></i>
+</span>
+<span class="text-with-link">
+    <span class="text">Participant Exclusions</span>
+    <a class="anchor-link" href="#participant-exclusions" title="Copy link">
+        <i class="fa-solid fa-link"></i>
+    </a>
+</span>
+<span class="arrow rotate">▸</span>
+</div>
+<div class="collapsible-content" markdown="1">
 - Only CH profiles are included. Profiles with PSCID prefixes `PI`, `QI`, `XI`, or `YI` are excluded.
 - Only participants with an `Active` status are included. A list of participants who withdrew consent to share data is available in the [HBCD Private Release Notes](https://hbcd-docs-private.lassoinformatics.com/#download).
 - Multiple Birth and Postnatal Recruitment profiles are included selectively, based on profile cleanup procedures.
 - Participants with a `Brain Rating` of `Abnormal` are excluded.
-- No sites are excluded as of Release 2.0.
-<!-- SUGGESTION: confirm this still holds for 3.0 and say so, e.g. "No sites are excluded in Releases 2.0 through 3.0." -->
+- No sites excluded (as of Release 2.0).
+</div>
 
-### Visits
+<div id="visit-exclusions" class="banner" onclick="toggleCollapse(this)">
+<span class="emoji">
+<i class="fa-solid fa-info-circle"></i>
+</span>
+<span class="text-with-link">
+    <span class="text">Visit Exclusions</span>
+    <a class="anchor-link" href="#visit-exclusions" title="Copy link">
+        <i class="fa-solid fa-link"></i>
+    </a>
+</span>
+<span class="arrow rotate">▸</span>
+</div>
+<div class="collapsible-content" markdown="1">
 Visit completion is indicated internally by a status of `LaunchPad Complete`, recording that the visit has closed. Only visits marked as `LaunchPad Complete` by the applicable release cutoff date are included. Cutoff dates per release are as follows:
 
 <table class="table-no-vertical-lines">
@@ -710,21 +734,48 @@ Visit completion is indicated internally by a status of `LaunchPad Complete`, re
 </tr>
 </tbody>
 </table>
+</div>
 
-### Instruments
+<div id="instrument-exclusions" class="banner" onclick="toggleCollapse(this)">
+<span class="emoji">
+<i class="fa-solid fa-info-circle"></i>
+</span>
+<span class="text-with-link">
+    <span class="text">Instrument Exclusions</span>
+    <a class="anchor-link" href="#instrument-exclusions" title="Copy link">
+        <i class="fa-solid fa-link"></i>
+    </a>
+</span>
+<span class="arrow rotate">▸</span>
+</div>
+<div class="collapsible-content" markdown="1">
 The following instruments are excluded:
 
 - Individual instrument records are excluded when the `Examiner` field for a REDCap survey is not set to `REDCap` (indicates that data were either modified between REDCap and LORIS or entered directly into LORIS).
 - Participant & RA Feedback: `adm_cg_fb`, `adm_ra_fb`
 - Urgent Events & Participant Alerts: `adm_fd_urgent`, `admin_alert`
+</div>
 
-### Variables & Values
+<div id="variable-exclusions" class="banner" onclick="toggleCollapse(this)">
+<span class="emoji">
+<i class="fa-solid fa-info-circle"></i>
+</span>
+<span class="text-with-link">
+    <span class="text">Variable & Value Exclusions</span>
+    <a class="anchor-link" href="#variable-exclusions" title="Copy link">
+        <i class="fa-solid fa-link"></i>
+    </a>
+</span>
+<span class="arrow rotate">▸</span>
+</div>
+<div class="collapsible-content" markdown="1">
 The following variables and values are excluded:
 
 - Informant (`informant`), Validity (`validity`), Duration (`duration`), and Window Difference (`window_difference`) fields.
 - Open-text, descriptive, and line variables.
 - Impossible values and extreme or outlier values identified based on defined ranges of acceptable values.
 - Select item- and score-level fields, as specified for each instrument.
+</div>
 
 ---
 
