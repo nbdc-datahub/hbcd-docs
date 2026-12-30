@@ -286,7 +286,7 @@ The following table lists data that were either reprocessed with updated pipelin
 </tr>
 <tr>
   <td><strong>XCP-D ModelArrayIO</strong></td>
-  <td><i>New for 3.0</i>: <a href="https://hbcd-cbrain-processing.readthedocs.io/release_3.0/modelarrayio.html#xcp-d-hash-modelarrayio"><code>26.0.0</code></a></td>
+  <td><i>New for 3.0</i>: <a href="https://hbcd-cbrain-processing.readthedocs.io/release_3.0/modelarrayio.html#xcp-d-hash-modelarrayio"><code>26.0.0rc2</code></a></td>
 </tr>
 <!-- EEG -->
 <tr>
