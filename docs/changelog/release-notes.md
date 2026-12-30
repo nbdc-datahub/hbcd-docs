@@ -51,21 +51,26 @@ LUCI NOTES:
 
 ## At a Glance
 
-<!-- SUGGESTION: readers currently reach the Release 2 -> 3 breaking change (hash IDs / folder names) only after ~350 lines. Surface it and the headline changes first. -->
 <div class="banner data-warning">
 <span class="emoji"><i class="fas fa-exclamation-triangle"></i></span>
-<span class="text"><b>Upgrading from Release 2?</b> Derivative hash IDs and folder names changed for all MRI data. Update any existing scripts before running them on Release 3 data. See <a href="#pipeline-version-hash-id-changes">Pipeline Version &amp; Hash ID Changes</a>.</span>
+<span class="text"><b>Upgrading from Release 2?</b>  All table names are now lower case and MRI derivative hash IDs have changed. Update any existing scripts before running them on Release 3 data. See <a href="#critical-name-changes">Critical Name Changes</a>.</span>
 </div>
 <p></p>
 
 <ul class="at-a-glance">
-<li><b>New datasets:</b> new tabulated tables and file-based data. See <a href="#new-datasets">New Datasets</a>.</li>
-<li><b>New domain:</b> <i>Demographics</i> is replaced by <i>HBCD General</i>. See <a href="#new-domain-hbcd-general">New Domain: HBCD General</a>.</li>
-<li><b>Reprocessed:</b> updated pipeline versions, including Infant fMRIPrep and XCP-D. See <a href="#updated-pipeline-versions">Updated Pipeline Versions</a>.</li>
-<li><b>Added processing:</b> T1w-only sessions at V04 and V06, ECG pipeline outputs, ModelArrayIO outputs. See <a href="#additional-t1w-only-processing">T1w-only processing</a>.</li>
-<li><b>Resolved issues:</b> see <a href="#30-resolved-known-issues-updates">3.0 Resolved Known Issues &amp; Updates</a>.</li>
-<li><b>Inclusion rules:</b> see <a href="#exclusion-criteria-filters">Exclusion Criteria &amp; Filters</a>.</li>
+<li><b>New datasets:</b> new study instruments datasets for existing measures. See <a href="#new-datasets">New Datasets</a>.</li>
+<li><b>New domain:</b> <i>Demographics</i> is replaced by <i>HBCD General</i> with new tables. See <a href="#new-domain-hbcd-general">New Domain: HBCD General</a>.</li>
+<li><b>Reprocessed:</b> updated pipeline versions, including Infant fMRIPrep and XCP-D. See <a href="#pipeline-derivative-updates">Pipeline &amp; Derivative Updates</a>.</li>
+<li><b>Added processing:</b> New pipelines including HBCD-ECG and XCP-D ModelArrayIO. See <a href="#pipeline-derivative-updates">Pipeline &amp; Derivative Updates</a>.</li>
+
+
+<!-- T1w-only sessions at V04 and V06, ECG pipeline outputs, XCP-D ModelArrayIO outputs. See <a href="#additional-t1w-only-processing">T1w-only processing</a> and <a href="#derivative-availability-by-visit">Derivative Availability by Visit</a>.-->
+<li><b>Naming changes:</b> new hash IDs for MRI derivatives, lower-case table names, etc. See <a href="#critical-name-changes">Critical Name Changes</a>.</li>
+<li><b>Resolved issues & data improvements:</b> see <a href="resolved-issues.html">3.0 Resolved Known Issues &amp; Updates</a>.</li>
+<li><b>Exclusion criteria:</b> see <a href="#exclusion-criteria-filters">Exclusion Criteria &amp; Filters</a>.</li>
 </ul>
+
+
 
 ## New Datasets
 Release 3.0 includes over 10 new study measures as well as new tables provided in more readily available formats for analysis for existing measures (e.g. ERICA, QSIRecon, and MRI Scanner Information).
