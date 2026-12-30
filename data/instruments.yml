@@ -4270,3 +4270,19 @@ vs100:
     url: https://form.fillout.com/t/qaNxHYsnPBus?id=reczm7zrouwQNALku
   measure: VS100 Spot Vision Screener
   construct: Vision
+fua:
+  status: Work in progress
+  table_name: mh_ch_fua
+  admin_notes: new for 3.0 - need more info
+  primary_data_type: Tabulated data
+  README:
+    label: View
+    url: null
+  Form Link: https://form.fillout.com/t/qaNxHYsnPBus?id=recgvkzLqrg2QKKrT
+  domain: Behavior & Caregiver-Child Interactions
+  release: 3.0 (new instrument/info required)
+  Form:
+    label: Form Link
+    url: https://form.fillout.com/t/qaNxHYsnPBus?id=recgvkzLqrg2QKKrT
+  measure: Friendly Unfamiliar Adult
+  construct: Behavioral Observation
