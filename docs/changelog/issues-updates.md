@@ -8,15 +8,15 @@
 /* Consistent column widths across every section */
 .compact-table-no-vertical-lines th:nth-child(1),
 .compact-table-no-vertical-lines td:nth-child(1) {
-  width: 15%;
+  width: 20%;
 }
 .compact-table-no-vertical-lines th:nth-child(2),
 .compact-table-no-vertical-lines td:nth-child(2) {
-  width: 80%;
+  width: 72%;
 }
 .compact-table-no-vertical-lines th:nth-child(3),
 .compact-table-no-vertical-lines td:nth-child(3) {
-  width: 5%;
+  width: 8%;
   text-align: center;
 }
 /* Keep long content from forcing columns wider */
@@ -34,6 +34,47 @@
 .compact-table-no-vertical-lines td:last-child {
   text-align: center;
   white-space: nowrap;
+}
+/* Zebra striping + row hover for easier scanning */
+.compact-table-no-vertical-lines tbody tr:not(.domain-row):hover {
+  background-color: rgba(25, 155, 214, 0.08);
+}
+/* Screen-reader-only text (type labels for the icons) */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+/* Hide this page's headers from the sidebar nav (page-scoped: only the current page's link has href="#") */
+.wy-menu-vertical a.current[href="#"] + ul {
+  display: none;
+}
+/* Target pills colored by value (fallback grey comes from .pill) */
+.pill-tbd { background-color: #8a8f98; }
+.pill-3-1 { background-color: #199bd6; }
+.pill-4-0 { background-color: #7b4fb8; }
+/* Domain group-header rows */
+.compact-table-no-vertical-lines tr.domain-row td {
+  background-color: #e9eef3;
+  font-weight: 700;
+  font-size: 1.05em;
+  text-align: left;
+  white-space: normal;
+  padding-top: 0.6em;
+  padding-bottom: 0.6em;
+}
+/* Per-domain item counts */
+.domain-count {
+  margin-left: 0.4em;
+  font-size: 0.7em;
+  font-weight: 400;
+  color: #777;
 }
 /* KNOWN ISSUES FILTER */
 .archive-controls {
@@ -121,10 +162,9 @@ The tables below summarize known issues affecting the current data release and p
 </p>
 
 ---
-<!-- <p style="font-size: 1.2em; color: #555; text-align: center; line-height: 2;">
-<i class="fas fa-bug" style="color: #f97316; font-size: 1em;"></i> = Known Issue &nbsp;&nbsp;&nbsp;
-<i class="fa-solid fa-rotate" style="color: #199bd6; font-size: 1em;"></i> = Pending Update
-</p> -->
+
+<i class="fas fa-bug" style="color: #f97316; font-size: 1em;" title="Resolved Known Issue"></i> = Known Issue &nbsp;&nbsp;&nbsp;
+<i class="fa-solid fa-rotate" style="color: #199bd6; font-size: 1em;" title="Data Enhancement"></i> = Planned Data Enhancement</p>
 
 <div class="archive-controls">
   <div class="archive-controls-row">
@@ -136,8 +176,10 @@ The tables below summarize known issues affecting the current data release and p
     <select id="ki-domain">
       <option value="">All domains</option>
     </select>
-    <select id="ki-target">
-      <option value="">All targets</option>
+    <select id="ki-type">
+      <option value="">All types</option>
+      <option value="known_issue">Known issues</option>
+      <option value="pending_update">Planned data enhancements</option>
     </select>
     <button id="ki-reset" type="button">Clear filters</button>
   </div>
@@ -147,375 +189,215 @@ The tables below summarize known issues affecting the current data release and p
 <div id="ki-empty" class="archive-empty">No matching issues or updates found.</div>
 
 <!-- BEGIN KNOWN_ISSUES_TABLE -->
-### Administrative
-
 <table class="compact-table-no-vertical-lines">
 <thead>
 <tr><th>Table/Topic</th><th>Summary</th><th>Target</th></tr>
 </thead>
 <tbody>
-
-<tr>
-<td>Study Navigator</td>
-<td>Make age-related variables more user-friendly (anchoring to EDD makes them difficult to interpret and potentially inaccurate).</td>
-<td><span class='pill'>3.1</span></td>
-</tr>
-</tbody></table>
-
-
-### All Data
-
-<table class="compact-table-no-vertical-lines">
-<thead>
-<tr><th>Table/Topic</th><th>Summary</th><th>Target</th></tr>
-</thead>
-<tbody>
-
-<tr>
-<td>Instruction</td>
+<tr class="domain-row" data-domain="All Data"><td colspan="3">All Data <span class="domain-count"></span></td></tr>
+<tr data-type="pending_update" data-domain="All Data">
+<td><i class="fa-solid fa-rotate" aria-hidden="true" style="color: #199bd6; font-size: 1em;" title="Planned Data Enhancement"></i><span class="sr-only">Planned data enhancement: </span> Instruction</td>
 <td>The 'instruction' data dictionary element is currently blank.</td>
-<td><span class='pill'>TBD</span></td>
+<td><span class='pill pill-tbd'>TBD</span></td>
 </tr>
-<tr>
-<td>Language field</td>
-<td>Back-populate <code>Language</code> field with default value of <code>English</code> for instances administered prior to 2026-10-31 (leadership approval required).</td>
-<td><span class='pill'>3.1</span></td>
-</tr>
-<tr>
-<td>Sequence Field</td>
+<tr data-type="pending_update" data-domain="All Data">
+<td><i class="fa-solid fa-rotate" aria-hidden="true" style="color: #199bd6; font-size: 1em;" title="Planned Data Enhancement"></i><span class="sr-only">Planned data enhancement: </span> Sequence Field</td>
 <td>The currently included Sequence field is blank across all instruments and will be removed.</td>
-<td><span class='pill'>4.0</span></td>
+<td><span class='pill pill-4-0'>4.0</span></td>
 </tr>
-<tr>
-<td>Sibling cohort</td>
+<tr data-type="pending_update" data-domain="All Data">
+<td><i class="fa-solid fa-rotate" aria-hidden="true" style="color: #199bd6; font-size: 1em;" title="Planned Data Enhancement"></i><span class="sr-only">Planned data enhancement: </span> Sibling cohort</td>
 <td>Family-level (i.e., non-child-specific) instrument fields are currently populated only for the Main Child, not sibling records (e.g., HBCD Multiple Birth – Sibling). Until resolved, users should obtain family-level values for sibling participants from the corresponding Main Child record. See the participant ID mapping in the <a href="https://hbcd-docs-private.lassoinformatics.com/#download">HBCD Private Release Notes</a>.</td>
-<td><span class='pill'>TBD</span></td>
+<td><span class='pill pill-tbd'>TBD</span></td>
 </tr>
-</tbody></table>
-
-
-### Behavior &amp; Child-Caregiver Interaction
-
-<table class="compact-table-no-vertical-lines">
-<thead>
-<tr><th>Table/Topic</th><th>Summary</th><th>Target</th></tr>
-</thead>
-<tbody>
-
-<tr>
-<td>ECHO</td>
-<td>Addition of the Early Child Care and Education</td>
-<td><span class='pill'>TBD</span></td>
-</tr>
-<tr>
-<td>ERICA</td>
-<td>A subset of participant data present in 2.1 are missing from release 3.0: ERICA Codes (3-9M) n=51; ERICA Codes (3-9M)-Reliability n=66.</td>
-<td><span class='pill'>TBD</span></td>
-</tr>
-<tr>
-<td>MAPS-EASI</td>
+<tr class="domain-row" data-domain="Behavior &amp; Child-Caregiver Interaction"><td colspan="3">Behavior &amp; Child-Caregiver Interaction <span class="domain-count"></span></td></tr>
+<tr data-type="pending_update" data-domain="Behavior &amp; Child-Caregiver Interaction">
+<td><i class="fa-solid fa-rotate" aria-hidden="true" style="color: #199bd6; font-size: 1em;" title="Planned Data Enhancement"></i><span class="sr-only">Planned data enhancement: </span> MAPS-EASI</td>
 <td>Addition of "impaired irritability" indicator/scoring.</td>
-<td><span class='pill'>TBD</span></td>
+<td><span class='pill pill-tbd'>TBD</span></td>
 </tr>
-<tr>
-<td>MAPS-TL (Tod)</td>
+<tr data-type="known_issue" data-domain="Behavior &amp; Child-Caregiver Interaction">
+<td><i class="fas fa-bug" aria-hidden="true" style="color: #f97316; font-size: 1em;" title="Known Issue"></i><span class="sr-only">Known issue: </span> MAPS-TL (Tod)</td>
 <td>Correction of <code>mh_cg_mapstl__tod_036</code> data dictionary description to: "Have a “short fuse” (become angry quickly)”.</td>
-<td><span class='pill'>TBD</span></td>
+<td><span class='pill pill-tbd'>TBD</span></td>
 </tr>
-</tbody></table>
-
-
-### Biospecimens &amp; Omics
-
-<table class="compact-table-no-vertical-lines">
-<thead>
-<tr><th>Table/Topic</th><th>Summary</th><th>Target</th></tr>
-</thead>
-<tbody>
-
-<tr>
-<td>Nails</td>
-<td>Update ethanol coding to discriminate 'Screen negative' from QNS <em>(Workgroup)</em>.</td>
-<td><span class='pill'>TBD</span></td>
-</tr>
-</tbody></table>
-
-
-### EEG
-
-<table class="compact-table-no-vertical-lines">
-<thead>
-<tr><th>Table/Topic</th><th>Summary</th><th>Target</th></tr>
-</thead>
-<tbody>
-
-<tr>
-<td>Age fields</td>
+<tr class="domain-row" data-domain="EEG"><td colspan="3">EEG <span class="domain-count"></span></td></tr>
+<tr data-type="known_issue" data-domain="EEG">
+<td><i class="fas fa-bug" aria-hidden="true" style="color: #f97316; font-size: 1em;" title="Known Issue"></i><span class="sr-only">Known issue: </span> Age fields</td>
 <td>Chronological and adjusted age fall outside of 3-9 months in N=74 V03 sessions (site entry errors); exclude age values prior to analysis.</td>
-<td><span class='pill'>3.1</span></td>
+<td><span class='pill pill-3-1'>3.1</span></td>
 </tr>
-</tbody></table>
-
-
-### HBCD General
-
-<table class="compact-table-no-vertical-lines">
-<thead>
-<tr><th>Table/Topic</th><th>Summary</th><th>Target</th></tr>
-</thead>
-<tbody>
-
-<tr>
-<td>Static Participant Information</td>
-<td>Add ADI (<code>adi_national_prcn</code>) (currently missing source data).</td>
-<td><span class='pill'>3.1</span></td>
-</tr>
-<tr>
-<td>TLFB</td>
-<td>PNR data were incorrectly reported using TLFB versions 1/2 and will be updated to <a href="https://docs.hbcdstudy.org/latest/instruments/pregexp/su/tlfb/#v3">version 3 specific to PNR</a></td>
-<td><span class='pill'>TBD</span></td>
-</tr>
-<tr>
-<td>Visit Info</td>
-<td>Harmonize participant status and withdrawal fields</td>
-<td><span class='pill'>3.1</span></td>
-</tr>
-</tbody></table>
-
-
-### Imaging
-
-<table class="compact-table-no-vertical-lines">
-<thead>
-<tr><th>Table/Topic</th><th>Summary</th><th>Target</th></tr>
-</thead>
-<tbody>
-
-<tr>
-<td>BME-X</td>
-<td>Provide BME-X outputs for all available T1w/T2w images regardless of raw data QC (release currently only includes outputs for passing scans).</td>
-<td><span class='pill'>3.1</span></td>
-</tr>
-<tr>
-<td>Cook&#x27;s Distance</td>
-<td>Addition Cook's distance values computed for fMRI.</td>
-<td><span class='pill'>TBD</span></td>
-</tr>
-<tr>
-<td>Excluded data</td>
-<td>A subset of MRI data was excluded from release 3.0 due to source data errors, including: 84 sessions associated with visits that were never marked <code>LaunchPad Complete</code>; 7 sessions with MRI scan session forms marked complete with no data entered; and 3 functional runs from a single participant’s V06 visit that were mislabeled.</td>
-<td><span class='pill'>3.1</span></td>
-</tr>
-<tr>
-<td>Raw QC Metrics</td>
-<td>Raw MR data QC metrics provided in the raw BIDS SCANS TSV files will be combined into a single table across participants/sessions.</td>
-<td><span class='pill'>3.1</span></td>
-</tr>
-<tr>
-<td>ReproTM</td>
-<td>Addition of individual functional network maps generated with template matching via ReproTM pipeline.</td>
-<td><span class='pill'>3.1</span></td>
-</tr>
-<tr>
-<td>Run ID</td>
-<td>The <code>run-{X}</code> field may not reflect chronological acquisition order. While this affects both <strong>raw BIDS and derivatives</strong>, data remain internally consistent (i.e. run IDs match between raw and processed datasets).</td>
-<td><span class='pill'>TBD</span></td>
-</tr>
-<tr>
-<td>Scan Summary</td>
-<td>Ensure that all variable descriptions in DD provide contextual information.</td>
-<td><span class='pill'>TBD</span></td>
-</tr>
-<tr>
-<td>T1w/T2w</td>
-<td>Provide information on whether a T1w, T2w, or both T1w and T2w were used for MRI processing in tabulated form.</td>
-<td><span class='pill'>3.1</span></td>
-</tr>
-<tr>
-<td>dMRI metadata</td>
-<td><code>LargeDelta</code> and <code>SmallDelta</code> in the sidecars currently are set to vendor-specific values (which aren't always correct because the models have their own values) and will be updated to reflect accurate values.</td>
-<td><span class='pill'>TBD</span></td>
-</tr>
-</tbody></table>
-
-
-### Neurocognition &amp; Language
-
-<table class="compact-table-no-vertical-lines">
-<thead>
-<tr><th>Table/Topic</th><th>Summary</th><th>Target</th></tr>
-</thead>
-<tbody>
-
-<tr>
-<td>Bayley</td>
-<td>Remove invalid scores of <code>-9999</code>; until resolved, users should remove this participant data prior to analysis.</td>
-<td><span class='pill'>3.1</span></td>
-</tr>
-<tr>
-<td>Deferred Imitation</td>
-<td>Some instances appear as ‘Complete/All’, but contain no data. Under review to address for 3.1.</td>
-<td><span class='pill'>3.1</span></td>
-</tr>
-<tr>
-<td>Deferred Imitation</td>
-<td>Fields <code>fev2_007</code> and <code>sev_007</code> were added on October 23, 2025, after data collection had begun. As a result, unchecked checkboxes were not captured in the data. The Shadow Matrix will be updated to include the note "Field not available at time of administration" when the form is marked "Complete/All," was administered before October 23, 2025, and the field is blank.</td>
-<td><span class='pill'>3.1</span></td>
-</tr>
-<tr>
-<td>MLDS</td>
-<td>Total non-parental hours/week (<code>ncl_ch_mlds_arr_hr_wk</code>) includes implausible values due to data entry errors. Exclude values &gt;168 hours from analysis.</td>
-<td><span class='pill'>TBD</span></td>
-</tr>
-<tr>
-<td>VABS</td>
-<td>Include item-level data/scores.</td>
-<td><span class='pill'>3.1</span></td>
-</tr>
-<tr>
-<td>VIA</td>
-<td>Correct shadow matrix (all values currently null).</td>
-<td><span class='pill'>3.1</span></td>
-</tr>
-</tbody></table>
-
-
-### Novel Tech &amp; Wearable Sensors
-
-<table class="compact-table-no-vertical-lines">
-<thead>
-<tr><th>Table/Topic</th><th>Summary</th><th>Target</th></tr>
-</thead>
-<tbody>
-
-<tr>
-<td>GABI</td>
-<td>Change <code>nt_pa_gabi_rcpt</code> to <code>nt_ch_gabi_rcpt</code> to accurately label source/respondent.</td>
-<td><span class='pill'>3.1</span></td>
-</tr>
-</tbody></table>
-
-
-### Physical Health
-
-<table class="compact-table-no-vertical-lines">
-<thead>
-<tr><th>Table/Topic</th><th>Summary</th><th>Target</th></tr>
-</thead>
-<tbody>
-
-<tr>
-<td>Anthropometrics</td>
-<td>Adjusted age contains N=303 "unknown missing" values that are also missing 'Date of Administration'.</td>
-<td><span class='pill'>3.1</span></td>
-</tr>
-<tr>
-<td>Anthropometrics</td>
-<td>Add sex-specific birth weight to <code>ph_ch_anthro</code> (see <a href="https://docs.hbcdstudy.org/latest/instruments/physhealth/growth/#warning">Sex-Specific Birthweight for GA</a>).</td>
-<td><span class='pill'>3.1</span></td>
-</tr>
-<tr>
-<td>BISQ-SF</td>
-<td>Add Infant Sleep (IS) sub-scale score to <code>ph_cg_bisq</code>.</td>
-<td><span class='pill'>TBD</span></td>
-</tr>
-<tr>
-<td>Vision Screener</td>
-<td>Add more fields to <code>ph_ch_vs</code> (current release only includes completion status and overall screening results).</td>
-<td><span class='pill'>TBD</span></td>
-</tr>
-</tbody></table>
-
-
-### Pregnancy &amp; Environmental Exposure
-
-<table class="compact-table-no-vertical-lines">
-<thead>
-<tr><th>Table/Topic</th><th>Summary</th><th>Target</th></tr>
-</thead>
-<tbody>
-
-<tr>
-<td>ASSIST V1</td>
-<td>Change data type for fields <code>pre_during__use__amount_{002 - 009}</code> from categorical to numeric.</td>
-<td><span class='pill'>3.1</span></td>
-</tr>
-<tr>
-<td>Healthv2 Preg</td>
-<td>Note that items about aspirin use (<code>pex_bm_healthv2_preg__exp__pnv_{011|012}</code>) are largely blank.</td>
-<td><span class='pill'>TBD</span></td>
-</tr>
-<tr>
-<td>Healthv2 Preg</td>
-<td>The field for the date when PNV was stopped (<code>pex_bm_healthv2_preg__exp__pnv_007__01</code>) is blank, despite participants having reported stopping.</td>
-<td><span class='pill'>TBD</span></td>
-</tr>
-<tr>
-<td>LMP Calculation</td>
-<td>Review calculation of LMP and pregnancy recognition: using gestational weeks results in values that are too early.</td>
-<td><span class='pill'>3.1</span></td>
-</tr>
-<tr>
-<td>PEX Health</td>
-<td>ICD codes for the <code>pex_bm_health*</code> tables are inconsistently provided, sometimes missing corresponding names/labels. For example, medication names are present for the <em>Health V1- Medications</em>, while the <em>Health V2- Pregnancy</em> instrument only has medication codes without corresponding labels. Until resolved, users can use external packages to merge ICD labels if needed: <a href="https://www.stata.com/features/overview/icd/">Stata</a>, <a href="https://hcup-us.ahrq.gov/toolssoftware/ccsr/dxccsr.jsp">SAS</a>, <a href="https://www.rdocumentation.org/packages/icd/versions/3.3">R</a></td>
-<td><span class='pill'>3.1</span></td>
-</tr>
-</tbody></table>
-
-
-### Social &amp; Environmental Determinants
-
-<table class="compact-table-no-vertical-lines">
-<thead>
-<tr><th>Table/Topic</th><th>Summary</th><th>Target</th></tr>
-</thead>
-<tbody>
-
-<tr>
-<td>HOME-21</td>
-<td>The physical discipline frequency item (<code>sed_cg_home_it_008</code>) skips Data Dictionary level 2. This does not impact scoring, but will be adjusted in the future for standardization.</td>
-<td><span class='pill'>TBD</span></td>
-</tr>
-<tr>
-<td>TIC</td>
+<tr class="domain-row" data-domain="HBCD General"><td colspan="3">HBCD General <span class="domain-count"></span></td></tr>
+<tr data-type="pending_update" data-domain="HBCD General">
+<td><i class="fa-solid fa-rotate" aria-hidden="true" style="color: #199bd6; font-size: 1em;" title="Planned Data Enhancement"></i><span class="sr-only">Planned data enhancement: </span> TIC Flag</td>
 <td>Add Transition in Care flags.</td>
-<td><span class='pill'>3.1</span></td>
+<td><span class='pill pill-3-1'>3.1</span></td>
 </tr>
-</tbody></table>
-
-
-### UNSURE
-
-<table class="compact-table-no-vertical-lines">
-<thead>
-<tr><th>Table/Topic</th><th>Summary</th><th>Target</th></tr>
-</thead>
-<tbody>
-
-<tr>
-<td></td>
-<td></td>
-<td><span class='pill'>TBD</span></td>
+<tr data-type="known_issue" data-domain="HBCD General">
+<td><i class="fas fa-bug" aria-hidden="true" style="color: #f97316; font-size: 1em;" title="Known Issue"></i><span class="sr-only">Known issue: </span> TLFB</td>
+<td>PNR data were incorrectly reported using TLFB versions 1/2 and will be updated to <a href="https://docs.hbcdstudy.org/latest/instruments/pregexp/su/tlfb/#v3">version 3 specific to PNR</a></td>
+<td><span class='pill pill-tbd'>TBD</span></td>
 </tr>
-<tr>
-<td></td>
-<td></td>
-<td><span class='pill'>TBD</span></td>
+<tr data-type="known_issue" data-domain="HBCD General">
+<td><i class="fas fa-bug" aria-hidden="true" style="color: #f97316; font-size: 1em;" title="Known Issue"></i><span class="sr-only">Known issue: </span> Visit Info</td>
+<td>Harmonize participant status and withdrawal fields</td>
+<td><span class='pill pill-3-1'>3.1</span></td>
 </tr>
-<tr>
-<td></td>
-<td></td>
-<td><span class='pill'>TBD</span></td>
+<tr class="domain-row" data-domain="Imaging"><td colspan="3">Imaging <span class="domain-count"></span></td></tr>
+<tr data-type="pending_update" data-domain="Imaging">
+<td><i class="fa-solid fa-rotate" aria-hidden="true" style="color: #199bd6; font-size: 1em;" title="Planned Data Enhancement"></i><span class="sr-only">Planned data enhancement: </span> BME-X</td>
+<td>Provide BME-X outputs for all available T1w/T2w images regardless of raw data QC (release currently only includes outputs for passing scans).</td>
+<td><span class='pill pill-3-1'>3.1</span></td>
 </tr>
-<tr>
-<td></td>
-<td></td>
-<td><span class='pill'>TBD</span></td>
+<tr data-type="pending_update" data-domain="Imaging">
+<td><i class="fa-solid fa-rotate" aria-hidden="true" style="color: #199bd6; font-size: 1em;" title="Planned Data Enhancement"></i><span class="sr-only">Planned data enhancement: </span> Cook&#x27;s Distance</td>
+<td>Addition Cook's distance values computed for fMRI.</td>
+<td><span class='pill pill-tbd'>TBD</span></td>
 </tr>
-<tr>
-<td></td>
-<td></td>
-<td><span class='pill'>TBD</span></td>
+<tr data-type="known_issue" data-domain="Imaging">
+<td><i class="fas fa-bug" aria-hidden="true" style="color: #f97316; font-size: 1em;" title="Known Issue"></i><span class="sr-only">Known issue: </span> Excluded data</td>
+<td>A subset of MRI data was excluded from release 3.0 due to source data errors, including: 84 sessions associated with visits that were never marked <code>LaunchPad Complete</code>; 7 sessions with MRI scan session forms marked complete with no data entered; and 3 functional runs from a single participant’s V06 visit that were mislabeled.</td>
+<td><span class='pill pill-3-1'>3.1</span></td>
+</tr>
+<tr data-type="pending_update" data-domain="Imaging">
+<td><i class="fa-solid fa-rotate" aria-hidden="true" style="color: #199bd6; font-size: 1em;" title="Planned Data Enhancement"></i><span class="sr-only">Planned data enhancement: </span> MRI Data Summary Form</td>
+<td>Fix incorrect and missing descriptions in Data Dictionary (e.g., descriptions for <code>005_1-40</code> and <code>011_1-2</code> should be <code>Sequence# Time Interrupted?</code> and <code>Image Acquired Checkbox</code>, respectively).</td>
+<td><span class='pill pill-tbd'>TBD</span></td>
+</tr>
+<tr data-type="pending_update" data-domain="Imaging">
+<td><i class="fa-solid fa-rotate" aria-hidden="true" style="color: #199bd6; font-size: 1em;" title="Planned Data Enhancement"></i><span class="sr-only">Planned data enhancement: </span> Raw QC Metrics</td>
+<td>Raw MR data QC metrics provided in the raw BIDS SCANS TSV files will be combined into a single table across participants/sessions.</td>
+<td><span class='pill pill-3-1'>3.1</span></td>
+</tr>
+<tr data-type="pending_update" data-domain="Imaging">
+<td><i class="fa-solid fa-rotate" aria-hidden="true" style="color: #199bd6; font-size: 1em;" title="Planned Data Enhancement"></i><span class="sr-only">Planned data enhancement: </span> ReproTM</td>
+<td>Addition of individual functional network maps generated with template matching via ReproTM pipeline.</td>
+<td><span class='pill pill-3-1'>3.1</span></td>
+</tr>
+<tr data-type="known_issue" data-domain="Imaging">
+<td><i class="fas fa-bug" aria-hidden="true" style="color: #f97316; font-size: 1em;" title="Known Issue"></i><span class="sr-only">Known issue: </span> Run ID</td>
+<td>The <code>run-{X}</code> field may not reflect chronological acquisition order. While this affects both <strong>raw BIDS and derivatives</strong>, data remain internally consistent (i.e. run IDs match between raw and processed datasets).</td>
+<td><span class='pill pill-tbd'>TBD</span></td>
+</tr>
+<tr data-type="pending_update" data-domain="Imaging">
+<td><i class="fa-solid fa-rotate" aria-hidden="true" style="color: #199bd6; font-size: 1em;" title="Planned Data Enhancement"></i><span class="sr-only">Planned data enhancement: </span> T1w/T2w</td>
+<td>Provide information on whether a T1w, T2w, or both T1w and T2w were used for MRI processing in tabulated form.</td>
+<td><span class='pill pill-3-1'>3.1</span></td>
+</tr>
+<tr data-type="known_issue" data-domain="Imaging">
+<td><i class="fas fa-bug" aria-hidden="true" style="color: #f97316; font-size: 1em;" title="Known Issue"></i><span class="sr-only">Known issue: </span> dMRI metadata</td>
+<td><code>LargeDelta</code> and <code>SmallDelta</code> in the sidecars currently are set to vendor-specific values (which aren't always correct because the models have their own values) and will be updated to reflect accurate values.</td>
+<td><span class='pill pill-tbd'>TBD</span></td>
+</tr>
+<tr class="domain-row" data-domain="Neurocognition &amp; Language"><td colspan="3">Neurocognition &amp; Language <span class="domain-count"></span></td></tr>
+<tr data-type="pending_update" data-domain="Neurocognition &amp; Language">
+<td><i class="fa-solid fa-rotate" aria-hidden="true" style="color: #199bd6; font-size: 1em;" title="Planned Data Enhancement"></i><span class="sr-only">Planned data enhancement: </span> BTB</td>
+<td>BTB variable names will be shorted to fewer than 64 characters to prevent data upload issues in certain statistical software environments.</td>
+<td><span class='pill pill-tbd'>TBD</span></td>
+</tr>
+<tr data-type="known_issue" data-domain="Neurocognition &amp; Language">
+<td><i class="fas fa-bug" aria-hidden="true" style="color: #f97316; font-size: 1em;" title="Known Issue"></i><span class="sr-only">Known issue: </span> Bayley</td>
+<td>Remove invalid scores of <code>-9999</code>; until resolved, users should remove this participant data prior to analysis.</td>
+<td><span class='pill pill-3-1'>3.1</span></td>
+</tr>
+<tr data-type="known_issue" data-domain="Neurocognition &amp; Language">
+<td><i class="fas fa-bug" aria-hidden="true" style="color: #f97316; font-size: 1em;" title="Known Issue"></i><span class="sr-only">Known issue: </span> MLDS</td>
+<td>Total non-parental hours/week (<code>ncl_ch_mlds_arr_hr_wk</code>) includes implausible values due to data entry errors. Exclude values &gt;168 hours from analysis.</td>
+<td><span class='pill pill-tbd'>TBD</span></td>
+</tr>
+<tr data-type="pending_update" data-domain="Neurocognition &amp; Language">
+<td><i class="fa-solid fa-rotate" aria-hidden="true" style="color: #199bd6; font-size: 1em;" title="Planned Data Enhancement"></i><span class="sr-only">Planned data enhancement: </span> VABS</td>
+<td>Include item-level data/scores.</td>
+<td><span class='pill pill-3-1'>3.1</span></td>
+</tr>
+<tr data-type="pending_update" data-domain="Neurocognition &amp; Language">
+<td><i class="fa-solid fa-rotate" aria-hidden="true" style="color: #199bd6; font-size: 1em;" title="Planned Data Enhancement"></i><span class="sr-only">Planned data enhancement: </span> VIA</td>
+<td>The shadow matrix is currently blank and will be populated in a future release.</td>
+<td><span class='pill pill-3-1'>3.1</span></td>
+</tr>
+<tr class="domain-row" data-domain="Novel Tech &amp; Wearable Sensors"><td colspan="3">Novel Tech &amp; Wearable Sensors <span class="domain-count"></span></td></tr>
+<tr data-type="pending_update" data-domain="Novel Tech &amp; Wearable Sensors">
+<td><i class="fa-solid fa-rotate" aria-hidden="true" style="color: #199bd6; font-size: 1em;" title="Planned Data Enhancement"></i><span class="sr-only">Planned data enhancement: </span> GABI</td>
+<td>Change <code>nt_pa_gabi_rcpt</code> to <code>nt_ch_gabi_rcpt</code> to accurately label source/respondent.</td>
+<td><span class='pill pill-3-1'>3.1</span></td>
+</tr>
+<tr class="domain-row" data-domain="Physical Health"><td colspan="3">Physical Health <span class="domain-count"></span></td></tr>
+<tr data-type="pending_update" data-domain="Physical Health">
+<td><i class="fa-solid fa-rotate" aria-hidden="true" style="color: #199bd6; font-size: 1em;" title="Planned Data Enhancement"></i><span class="sr-only">Planned data enhancement: </span> Anthropometrics</td>
+<td>Add sex-specific birth weight to <code>ph_ch_anthro</code> (see <a href="https://docs.hbcdstudy.org/latest/instruments/physhealth/growth/#warning">Sex-Specific Birthweight for GA</a>).</td>
+<td><span class='pill pill-3-1'>3.1</span></td>
+</tr>
+<tr data-type="known_issue" data-domain="Physical Health">
+<td><i class="fas fa-bug" aria-hidden="true" style="color: #f97316; font-size: 1em;" title="Known Issue"></i><span class="sr-only">Known issue: </span> Anthropometrics</td>
+<td>Adjusted age contains N=303 "unknown missing" values that are also missing 'Date of Administration'.</td>
+<td><span class='pill pill-3-1'>3.1</span></td>
+</tr>
+<tr data-type="pending_update" data-domain="Physical Health">
+<td><i class="fa-solid fa-rotate" aria-hidden="true" style="color: #199bd6; font-size: 1em;" title="Planned Data Enhancement"></i><span class="sr-only">Planned data enhancement: </span> BISQ-SF</td>
+<td>Add Infant Sleep (IS) sub-scale score to <code>ph_cg_bisq</code>.</td>
+<td><span class='pill pill-tbd'>TBD</span></td>
+</tr>
+<tr data-type="pending_update" data-domain="Physical Health">
+<td><i class="fa-solid fa-rotate" aria-hidden="true" style="color: #199bd6; font-size: 1em;" title="Planned Data Enhancement"></i><span class="sr-only">Planned data enhancement: </span> Nutrition Questionnaire</td>
+<td>Convert <code>ph_cg_inq_002__01</code> field values to use a single consistent unit for time (weeks or months).</td>
+<td><span class='pill pill-tbd'>TBD</span></td>
+</tr>
+<tr data-type="pending_update" data-domain="Physical Health">
+<td><i class="fa-solid fa-rotate" aria-hidden="true" style="color: #199bd6; font-size: 1em;" title="Planned Data Enhancement"></i><span class="sr-only">Planned data enhancement: </span> Vision Screener</td>
+<td>Add more fields to <code>ph_ch_vs</code> (current release only includes completion status and overall screening results).</td>
+<td><span class='pill pill-tbd'>TBD</span></td>
+</tr>
+<tr class="domain-row" data-domain="Pregnancy &amp; Environmental Exposure"><td colspan="3">Pregnancy &amp; Environmental Exposure <span class="domain-count"></span></td></tr>
+<tr data-type="pending_update" data-domain="Pregnancy &amp; Environmental Exposure">
+<td><i class="fa-solid fa-rotate" aria-hidden="true" style="color: #199bd6; font-size: 1em;" title="Planned Data Enhancement"></i><span class="sr-only">Planned data enhancement: </span> APA 1/2</td>
+<td>Repetitive Behavior is missing all total scores even though there are item-level data.</td>
+<td><span class='pill pill-tbd'>TBD</span></td>
+</tr>
+<tr data-type="pending_update" data-domain="Pregnancy &amp; Environmental Exposure">
+<td><i class="fa-solid fa-rotate" aria-hidden="true" style="color: #199bd6; font-size: 1em;" title="Planned Data Enhancement"></i><span class="sr-only">Planned data enhancement: </span> ASSIST V1</td>
+<td>Change data type for fields <code>pre_during__use__amount_{002 - 009}</code> from categorical to numeric.</td>
+<td><span class='pill pill-3-1'>3.1</span></td>
+</tr>
+<tr data-type="known_issue" data-domain="Pregnancy &amp; Environmental Exposure">
+<td><i class="fas fa-bug" aria-hidden="true" style="color: #f97316; font-size: 1em;" title="Known Issue"></i><span class="sr-only">Known issue: </span> EPDS</td>
+<td>One or two records per visit are missing total scores despite having sufficient item-level data to calculate them.</td>
+<td><span class='pill pill-tbd'>TBD</span></td>
+</tr>
+<tr data-type="known_issue" data-domain="Pregnancy &amp; Environmental Exposure">
+<td><i class="fas fa-bug" aria-hidden="true" style="color: #f97316; font-size: 1em;" title="Known Issue"></i><span class="sr-only">Known issue: </span> Healthv2 Preg</td>
+<td>Note that items about aspirin use (<code>pex_bm_healthv2_preg__exp__pnv_{011|012}</code>) are largely blank.</td>
+<td><span class='pill pill-tbd'>TBD</span></td>
+</tr>
+<tr data-type="known_issue" data-domain="Pregnancy &amp; Environmental Exposure">
+<td><i class="fas fa-bug" aria-hidden="true" style="color: #f97316; font-size: 1em;" title="Known Issue"></i><span class="sr-only">Known issue: </span> Healthv2 Preg</td>
+<td>The field for the date when PNV was stopped (<code>pex_bm_healthv2_preg__exp__pnv_007__01</code>) is blank, despite participants having reported stopping.</td>
+<td><span class='pill pill-tbd'>TBD</span></td>
+</tr>
+<tr data-type="pending_update" data-domain="Pregnancy &amp; Environmental Exposure">
+<td><i class="fa-solid fa-rotate" aria-hidden="true" style="color: #199bd6; font-size: 1em;" title="Planned Data Enhancement"></i><span class="sr-only">Planned data enhancement: </span> LMP Calculation</td>
+<td>Review calculation of LMP and pregnancy recognition: using gestational weeks results in values that are too early.</td>
+<td><span class='pill pill-3-1'>3.1</span></td>
+</tr>
+<tr data-type="pending_update" data-domain="Pregnancy &amp; Environmental Exposure">
+<td><i class="fa-solid fa-rotate" aria-hidden="true" style="color: #199bd6; font-size: 1em;" title="Planned Data Enhancement"></i><span class="sr-only">Planned data enhancement: </span> PEX Health</td>
+<td>ICD codes for the <code>pex_bm_health*</code> tables are inconsistently provided, sometimes missing corresponding names/labels. For example, medication names are present for the <em>Health V1- Medications</em>, while the <em>Health V2- Pregnancy</em> instrument only has medication codes without corresponding labels. Until resolved, users can use external packages to merge ICD labels if needed: <a href="https://www.stata.com/features/overview/icd/">Stata</a>, <a href="https://hcup-us.ahrq.gov/toolssoftware/ccsr/dxccsr.jsp">SAS</a>, <a href="https://www.rdocumentation.org/packages/icd/versions/3.3">R</a></td>
+<td><span class='pill pill-3-1'>3.1</span></td>
+</tr>
+<tr data-type="known_issue" data-domain="Pregnancy &amp; Environmental Exposure">
+<td><i class="fas fa-bug" aria-hidden="true" style="color: #f97316; font-size: 1em;" title="Known Issue"></i><span class="sr-only">Known issue: </span> TLFB</td>
+<td>Select participants (N=8) were recruited postnatally, but not administered the V1 portion of the TLFB. When this was recognized, the participants were administered the TLFB at the next in-person visit, resulting in a longer recall period than specified in the protocol.</td>
+<td><span class='pill pill-tbd'>TBD</span></td>
+</tr>
+<tr class="domain-row" data-domain="Social &amp; Environmental Determinants"><td colspan="3">Social &amp; Environmental Determinants <span class="domain-count"></span></td></tr>
+<tr data-type="pending_update" data-domain="Social &amp; Environmental Determinants">
+<td><i class="fa-solid fa-rotate" aria-hidden="true" style="color: #199bd6; font-size: 1em;" title="Planned Data Enhancement"></i><span class="sr-only">Planned data enhancement: </span> GLED</td>
+<td>Addition of Geocoded Linkage from Home and Work Addresses.</td>
+<td><span class='pill pill-3-1'>3.1</span></td>
+</tr>
+<tr data-type="pending_update" data-domain="Social &amp; Environmental Determinants">
+<td><i class="fa-solid fa-rotate" aria-hidden="true" style="color: #199bd6; font-size: 1em;" title="Planned Data Enhancement"></i><span class="sr-only">Planned data enhancement: </span> HOME-21</td>
+<td>The physical discipline frequency item (<code>sed_cg_home_it_008</code>) skips Data Dictionary level 2. This does not impact scoring, but will be adjusted in the future for standardization.</td>
+<td><span class='pill pill-tbd'>TBD</span></td>
 </tr>
 </tbody></table><!-- END KNOWN_ISSUES_TABLE -->
 
@@ -525,49 +407,21 @@ document.addEventListener("DOMContentLoaded", function () {
 
   const searchInput = document.getElementById("ki-search");
   const domainSelect = document.getElementById("ki-domain");
-  const targetSelect = document.getElementById("ki-target");
+  const typeSelect = document.getElementById("ki-type");
   const resetButton = document.getElementById("ki-reset");
   const status = document.getElementById("ki-status");
   const emptyMessage = document.getElementById("ki-empty");
 
   if (!searchInput) return;
 
-  // Each domain section is an <h3> heading immediately followed (in document
-  // order) by its known-issues table.
-  const sections = Array.from(container.querySelectorAll("h3"))
-    .map(heading => {
-      let table = heading.nextElementSibling;
-      while (table && table.tagName !== "TABLE") {
-        table = table.nextElementSibling;
-      }
-      const clone = heading.cloneNode(true);
-      clone.querySelectorAll(".headerlink").forEach(link => link.remove());
-      return { heading, table, domain: clone.textContent.trim() };
-    })
-    .filter(section => section.table && section.table.classList.contains("compact-table-no-vertical-lines"));
+  const table = document.querySelector("table.compact-table-no-vertical-lines");
+  if (!table) return;
 
-  sections.forEach(section => {
-    domainSelect.add(new Option(section.domain, section.domain));
-  });
-
-  const targets = new Set();
-  sections.forEach(section => {
-    section.table.querySelectorAll("tbody tr").forEach(row => {
-      const value = row.cells[2]?.textContent.trim();
-      if (value) targets.add(value);
-    });
-  });
-
-  Array.from(targets)
-    .sort((a, b) => {
-      const numA = parseFloat(a.replace(/^R/i, ""));
-      const numB = parseFloat(b.replace(/^R/i, ""));
-      if (!Number.isNaN(numA) && !Number.isNaN(numB) && a.toUpperCase() !== "TBD" && b.toUpperCase() !== "TBD") {
-        return numA - numB;
-      }
-      return a.localeCompare(b, undefined, { numeric: true, sensitivity: "base" });
-    })
-    .forEach(value => targetSelect.add(new Option(value, value)));
+  // Rows are grouped by domain: a .domain-row header followed by its item rows.
+  const domainRows = Array.from(table.querySelectorAll("tr.domain-row"));
+  const itemRows = Array.from(table.querySelectorAll("tbody tr:not(.domain-row)"));
+  const domains = domainRows.map(r => r.dataset.domain);
+  domains.forEach(d => domainSelect.add(new Option(d, d)));
 
   function normalize(value) {
     return value.toLowerCase().replace(/\s+/g, " ").trim();
@@ -576,44 +430,37 @@ document.addEventListener("DOMContentLoaded", function () {
   function applyFilters() {
     const search = normalize(searchInput.value);
     const domain = domainSelect.value;
-    const target = targetSelect.value;
+    const type = typeSelect.value;
 
+    const counts = {};
     let totalVisible = 0;
-    let sectionsVisible = 0;
 
-    sections.forEach(section => {
-      if (domain && section.domain !== domain) {
-        section.heading.style.display = "none";
-        section.table.style.display = "none";
-        return;
+    itemRows.forEach(row => {
+      const topicValue = row.cells[0]?.textContent.trim() || "";
+      const summaryValue = row.cells[1]?.textContent.trim() || "";
+
+      const matchesDomain = !domain || row.dataset.domain === domain;
+      const matchesType = !type || row.dataset.type === type;
+      const matchesSearch =
+        !search ||
+        normalize(topicValue).includes(search) ||
+        normalize(summaryValue).includes(search) ||
+        normalize(row.dataset.domain).includes(search);
+
+      const show = matchesDomain && matchesType && matchesSearch;
+      row.style.display = show ? "" : "none";
+      if (show) {
+        counts[row.dataset.domain] = (counts[row.dataset.domain] || 0) + 1;
+        totalVisible++;
       }
+    });
 
-      let visibleInSection = 0;
-
-      section.table.querySelectorAll("tbody tr").forEach(row => {
-        const topicValue = row.cells[0]?.textContent.trim() || "";
-        const summaryValue = row.cells[1]?.textContent.trim() || "";
-        const targetValue = row.cells[2]?.textContent.trim() || "";
-
-        const matchesSearch =
-          !search ||
-          normalize(topicValue).includes(search) ||
-          normalize(summaryValue).includes(search) ||
-          normalize(section.domain).includes(search);
-
-        const matchesTarget = !target || targetValue === target;
-
-        const show = matchesSearch && matchesTarget;
-        row.style.display = show ? "" : "none";
-        if (show) visibleInSection++;
-      });
-
-      const showSection = visibleInSection > 0;
-      section.heading.style.display = showSection ? "" : "none";
-      section.table.style.display = showSection ? "" : "none";
-
-      if (showSection) sectionsVisible++;
-      totalVisible += visibleInSection;
+    let sectionsVisible = 0;
+    domainRows.forEach(row => {
+      const n = counts[row.dataset.domain] || 0;
+      row.style.display = n > 0 ? "" : "none";
+      row.querySelector(".domain-count").textContent = `(${n})`;
+      if (n > 0) sectionsVisible++;
     });
 
     status.textContent =
@@ -621,7 +468,7 @@ document.addEventListener("DOMContentLoaded", function () {
     emptyMessage.style.display = totalVisible === 0 ? "block" : "none";
   }
 
-  [searchInput, domainSelect, targetSelect].forEach(control => {
+  [searchInput, domainSelect, typeSelect].forEach(control => {
     control.addEventListener("input", applyFilters);
     control.addEventListener("change", applyFilters);
   });
@@ -629,7 +476,7 @@ document.addEventListener("DOMContentLoaded", function () {
   resetButton.addEventListener("click", function () {
     searchInput.value = "";
     domainSelect.value = "";
-    targetSelect.value = "";
+    typeSelect.value = "";
     applyFilters();
   });
 
