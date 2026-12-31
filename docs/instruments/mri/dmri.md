@@ -61,7 +61,9 @@ In brief, the DWI protocol acquires roughly 140 diffusion-weighted echo planar i
 
 <div class="banner" style="margin-bottom: 1em;"> <span class="emoji"><i class="fa-solid fa-circle-info"></i><i class="fa fa-person-cane"></i></span> <span class="text">See the {{ hbcd_processing_site }} for full pipeline configuration and processing details.</span> </div>
 
-Diffusion MRI data are preprocessed through [QSIPrep](https://qsiprep.readthedocs.io/en/stable/), which performs motion and distortion correction, MP-PCA denoising, co-registration to T1w images, spatial normalization (ANTs), and tissue segmentation ([Cieslak et al. 2021](https://doi.org/10.1038/s41592-021-01185-5), [Cieslak et al. 2026](https://doi.org/10.1016/j.dcn.2026.101838)). Preprocessed QSIPrep outputs are passed to [QSIRecon](https://qsirecon.readthedocs.io/en/stable/), which runs curated reconstruction workflows, including ODF/FOD reconstruction, tractography, Fixel estimation, and regional connectivity. The diffusion encoding provided via the multiple QSIRecon derivative folders enable the estimation of multiple diffusion MRI models to create the derived data, outlined below. Full details of HBCD diffusion MRI processing and methods are described in [Cieslak et al. 2026](https://doi.org/10.1016/j.dcn.2026.101838).
+Diffusion MRI data are preprocessed through [QSIPrep](https://qsiprep.readthedocs.io/en/stable/) and these outputs passed to [QSIRecon](https://qsirecon.readthedocs.io/en/stable/) to run curated reconstruction workflows, each output to a unique QSIRecon derivative folder in the derivatives. Full details of HBCD diffusion MRI processing methods are described in [Cieslak et al. 2026](https://doi.org/10.1016/j.dcn.2026.101838).
+
+<!-- Diffusion MRI data are preprocessed through [QSIPrep](https://qsiprep.readthedocs.io/en/stable/) and these outputs passed to [QSIRecon](https://qsirecon.readthedocs.io/en/stable/), which runs curated reconstruction workflows, including ODF/FOD reconstruction, tractography, Fixel estimation, and regional connectivity. The diffusion encoding provided via the multiple QSIRecon derivative folders enable the estimation of multiple diffusion MRI models to create the derived data, outlined below. Full details of HBCD diffusion MRI processing and methods are described in [Cieslak et al. 2026](https://doi.org/10.1016/j.dcn.2026.101838). -->
 
 <table class="table-no-vertical-lines"> 
 <thead> <th>Pipeline</th> <th>Folder</th> <th>Description</th> </thead> 
@@ -80,10 +82,11 @@ Diffusion MRI data are preprocessed through [QSIPrep](https://qsiprep.readthedoc
 </tbody> </table> 
 
 #### QSIPrep
+Diffusion MRI data are preprocessed through [QSIPrep](https://qsiprep.readthedocs.io/en/stable/), which performs motion and distortion correction, MP-PCA denoising, co-registration to T1w images, spatial normalization (ANTs), and tissue segmentation ([Cieslak et al. 2021](https://doi.org/10.1038/s41592-021-01185-5), [Cieslak et al. 2026](https://doi.org/10.1016/j.dcn.2026.101838)). Preprocessed QSIPrep outputs are passed to [QSIRecon](https://qsirecon.readthedocs.io/en/stable/), which runs curated reconstruction workflows.
 
 <div id="qsiprep-derivs" class="banner" onclick="toggleCollapse(this)">
 <span class="emoji">
-<i class="fa-solid fa-diagram-project"></i>
+<i class="fa fa-folder-tree"></i>
 </span>
 <span class="text-with-link">
     <span class="text">QSIPrep Derivatives</span>
@@ -133,92 +136,24 @@ Diffusion MRI data are preprocessed through [QSIPrep](https://qsiprep.readthedoc
 </div>
 <p></p>
 
-
-#### QSIRecon
-
-The table below summarizes the QSIRecon parametric microstructure maps generated for HBCD. Click to expand the infoboxes below for more information and to view the derivative outputs for each of the model outputs.
-
-##### Model Parameters
-<table class="compact-table-no-vertical-lines">
-<thead>
-<tr>
-<th>QSIRecon Workflow</th>
-<th>Model (Shells)</th>
-<th>Parameters</th>
-<th>Description</th>
-</tr>
-</thead>
-<tbody>
-<!-- DSI Studio -->
-<tr>
-<td rowspan="3"><b>DSI Studio</b></td>
-<td rowspan="3"><b>gqi</b> (Full shells)</td>
-<td>gfa</td><td>Generalized fractional anisotropy</td>
-</tr>
-<tr><td>iso</td><td>Isotropic diffusion component</td></tr>
-<tr><td>qa</td><td>Quantitative anisotropy</td></tr>
-<tr>
-<td rowspan="5"><b>DSI Studio</b></td>
-<td rowspan="5"><b>tensor</b> (Inner shells)</td>
-<td>fa</td><td>Fractional anisotropy</td>
-</tr>
-<tr><td>ad / md / rd</td><td>Axial / Mean / Radial diffusivity</td></tr>
-<tr><td>rd1 / rd2</td><td>Second and third eigenvalues (λ₂ / λ₃)</td></tr>
-<tr><td>ha</td><td>Helix angle</td></tr>
-<tr><td>txx / txy / txz / tyy / tyz / tzz</td><td>Diffusion tensor elements</td></tr>
-<!-- DIPY DKI -->
-<tr>
-<td rowspan="4"><b>DIPY DKI</b></td>
-<td rowspan="4"><b>dki</b> (Full shells)</td>
-<td>ad / ak</td><td>Axial diffusivity / Axial kurtosis</td>
-</tr>
-<tr><td>fa / kfa</td><td>Fractional anisotropy / Kurtosis FA</td></tr>
-<tr><td>md / mk / mkt</td><td>Mean diffusivity / Mean kurtosis / Mean kurtosis tensor</td></tr>
-<tr><td>rd / rk</td><td>Radial diffusivity / Radial kurtosis</td></tr>
-<!-- TORTOISE MAPMRI -->
-<tr>
-<td rowspan="4"><b>TORTOISE-MAPMRI</b></td>
-<td rowspan="4"><b>mapmri</b> (Full shells)</td>
-<td>ng / ngpar / ngperp</td><td>Non-Gaussianity / Parallel NG / Perpendicular NG</td>
-</tr>
-<tr><td>fa / kfa</td><td>Fractional anisotropy / Kurtosis FA</td></tr>
-<tr><td>pa / path</td><td>Propagator anisotropy / Thresholded PA</td></tr>
-<tr><td>rtap / rtop / rtpp</td><td>Return-to-axis / origin / plane probability</td></tr>
-<tr>
-<td rowspan="3"><b>TORTOISE-MAPMRI</b></td>
-<td rowspan="3"><b>tensor</b> (Inner shells)</td>
-<td>ad / rd</td><td>Axial / Radial diffusivity</td>
-</tr>
-<tr><td>am / fa</td><td>A0 (mean signal) / Fractional anisotropy</td></tr>
-<tr><td>li</td><td>Lattice index</td></tr>
-<!-- TORTOISE Tensor -->
-<tr>
-<td rowspan="5"><b>TORTOISE-Tensor</b></td>
-<td rowspan="5"><b>tensor</b> (Full shells)</td>
-<td>ad / rd</td><td>Axial / Radial diffusivity</td>
-</tr>
-<tr><td>am / fa</td><td>A0 (mean signal) / Fractional anisotropy</td></tr>
-<tr><td>li</td><td>Lattice index</td></tr>
-</tbody>
-</table>
-
----
+#### QSIRecon-DSIStudio - *Diffusion Tensor Imaging (DTI)*
+DSI Studio models diffusion with a 3D Gaussian distribution of water displacements. Key outputs include fractional anisotropy (FA), i.e. anisotropic diffusion (typically higher in white matter bundles with dense, parallel fibers) and mean diffusivity (MD), i.e. directionally averaged apparent diffusion coefficient (inversely related to cellular membrane density) (<a href="https://doi.org/10.1016/S0006-3495(94)80775-1">Basser 1994</a>).
 
 <!-- DSI STUDIO DERIVS -->
 <div id="dti-derivs" class="banner" onclick="toggleCollapse(this)">
 <span class="emoji">
-<i class="fa-solid fa-diagram-project"></i>
+<i class="fa fa-folder-tree"></i>
 </span>
 <span class="text-with-link">
-    <span class="text">Diffusion Tensor Imaging (DTI) - DSI Studio Model</span>
+    <span class="text">Derivatives & Model Parameters</span>
     <a class="anchor-link" href="#dti-derivs" title="Copy link">
         <i class="fa-solid fa-link"></i>
     </a>
 </span>
 <span class="arrow rotate">▸</span>
 </div>
-<div class="collapsible-content">      
-DSI Studio models diffusion with a 3D Gaussian distribution of water displacements. Key outputs include fractional anisotropy (FA), i.e. anisotropic diffusion (typically higher in white matter bundles with dense, parallel fibers) and mean diffusivity (MD), i.e. directionally averaged apparent diffusion coefficient (inversely related to cellular membrane density) (<a href="https://doi.org/10.1016/S0006-3495(94)80775-1">Basser 1994</a>).
+<div class="collapsible-content">     
+<p><strong>Derivatives</strong></p>
 <pre class="folder-tree">
 hbcd/
 └── derivatives/
@@ -237,22 +172,100 @@ hbcd/
     │           ├── figures/*
     │           └── sub-[ID]_ses-[V0X].html
 
-<span class="hashtag"># ── Parameter Legend ───────────────────────────────────────</span>
+<span class="hashtag"># ── LEGEND ─────────────────────────────</span>
 <span class="var">BUNDLE</span>: <a href="../dmri.html">see full list</a>
-<span class="var">PARAM</span>: See DSI Studio → tensor values in <a href="#model-parameters">Model Parameters</a> table <i>(fa → t*)</i>
-
-<span class="hashtag"># ── Session-dependent values ─────────────────────────────</span>
-<span class="var">SPACE</span>: ACPC, MNIInfant+1 (ses-V02), MNIInfant+3 (ses-V03), MNIInfant+5 (ses-V04), MNIInfant+7 (ses-V05)
+<span class="var">PARAM</span>: <i>See table below</i>
+<span class="var">SPACE</span>: ACPC, MNIInfant+1 <i>(ses-V02)</i>, MNIInfant+3 <i>(ses-V03)</i>, MNIInfant+5 <i>(ses-V04)</i>, MNIInfant+7 <i>(ses-V05)</i>
 </pre>
-</div>
 
+<p><strong>Model Parameters</strong></p>
+<table class="compact-table-no-vertical-lines">
+<thead>
+<tr>
+  <th>Model</th>
+  <th>Category</th>
+  <th>Parameter (<code style="color: blue;">{PARAM}</code>)</th>
+  <th>Description</th>
+</tr>
+</thead>
+<tbody>
+<!-- GQI: Diffusion Anisotropy -->
+<tr>
+  <td rowspan="2"><strong>GQI (Full shells)</strong></td>
+  <td rowspan="2"><strong>Diffusion Anisotropy</strong></td>
+  <td><code>gfa</code></td>
+  <td>Generalized fractional anisotropy</td>
+</tr>
+<tr>
+  <td><code>qa</code></td>
+  <td>Quantitative anisotropy</td>
+</tr>
+<!-- GQI: Other -->
+<tr style="border-top: 2px solid #ddd;">
+  <td><strong>GQI (Full shells)</strong></td>
+  <td><strong>Other</strong></td>
+  <td><code>iso</code></td>
+  <td>Isotropic diffusion</td>
+</tr>
+<!-- Tensor: Mean Diffusivity -->
+<tr style="border-top: 2px solid #ddd;">
+  <td rowspan="5"><strong>Tensor (Inner shells)</strong></td>
+  <td rowspan="5"><strong>Mean Diffusivity</strong></td>
+  <td><code>ad</code></td>
+  <td>Axial diffusivity (first eigenvalue) from a tensor fit</td>
+</tr>
+<tr>
+  <td><code>md</code></td>
+  <td>Mean diffusivity from a tensor fit</td>
+</tr>
+<tr>
+  <td><code>rd</code></td>
+  <td>Radial diffusivity from a tensor fit</td>
+</tr>
+<tr>
+  <td><code>rd1</code></td>
+  <td>Lambda 2 (second eigenvalue) from a tensor fit</td>
+</tr>
+<tr>
+  <td><code>rd2</code></td>
+  <td>Lambda 3 (third eigenvalue) from a tensor fit</td>
+</tr>
+<!-- Tensor: Diffusion Anisotropy -->
+<tr style="border-top: 2px solid #ddd;">
+  <td><strong>Tensor (Inner shells)</strong></td>
+  <td><strong>Diffusion Anisotropy</strong></td>
+  <td><code>fa</code></td>
+  <td>Fractional anisotropy from a tensor fit</td>
+</tr>
+<!-- Tensor: Tensor Components -->
+<tr style="border-top: 2px solid #ddd;">
+  <td><strong>Tensor (Inner shells)</strong></td>
+  <td><strong>Tensor Components</strong></td>
+  <td><code>txx</code>/<code>txy</code>/<code>txz</code>/<code>tyy</code>/<code>tyz</code>/<code>tzz</code></td>
+  <td>Tensor fit txx / txy / txz / tyy / tyz / tzz</td>
+</tr>
+<!-- Tensor: Other -->
+<tr style="border-top: 2px solid #ddd;">
+  <td><strong>Tensor (Inner shells)</strong></td>
+  <td><strong>Other</strong></td>
+  <td><code>ha</code></td>
+  <td>Helix angle from a tensor fit</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p></p>
+
+<!-- Diffusion Kurtosis Imaging (DKI)-->
+#### QSIRecon-DIPYDKI - *Diffusion Kurtosis Imaging (DKI)*
+DKI extends DTI to capture non-Gaussian diffusion. The main metric is mean kurtosis (MK), which is more sensitive to complex or restricted diffusion and often higher in dense white matter (<a href="https://doi.org/10.1002/mrm.20508">Jensen 2005</a>). See table below for model parameters that fill the <code style="color: blue;">{PARAM}</code> values within the file tree.
 
 <div id="dki-derivs" class="banner" onclick="toggleCollapse(this)">
 <span class="emoji">
-<i class="fa-solid fa-diagram-project"></i>
+<i class="fa fa-folder-tree"></i>
 </span>
 <span class="text-with-link">
-    <span class="text">Diffusion Kurtosis Imaging (DKI) - DIPY DKI</span>
+    <span class="text">Derivatives & Model Parameters</span>
     <a class="anchor-link" href="#dki-derivs" title="Copy link">
         <i class="fa-solid fa-link"></i>
     </a>
@@ -260,8 +273,7 @@ hbcd/
 <span class="arrow rotate">▸</span>
 </div>
 <div class="collapsible-content">   
-DKI extends DTI to capture non-Gaussian diffusion. The main metric is mean kurtosis (MK), which is more sensitive to complex or restricted diffusion and often higher in dense white matter (<a href="https://doi.org/10.1002/mrm.20508">Jensen 2005</a>).
-
+<p><strong>Derivatives</strong></p>
 <pre class="folder-tree">
     ├── qsirecon-DIPYDKI/
     │   └── sub-[ID]/
@@ -274,20 +286,79 @@ DKI extends DTI to capture non-Gaussian diffusion. The main metric is mean kurto
     │           ├── figures/*
     │           └── sub-[ID]_ses-[V0X].html
 
-<span class="hashtag"># ── Parameter Legend ───────────────────────────────────────</span>
-<span class="var">PARAM</span>: See DIPY DKI values in <a href="#model-parameters">Model Parameters</a> table <i>(ad → rk)</i>
-
-<span class="hashtag"># ── Session-dependent values ─────────────────────────────</span>
-<span class="var">SPACE</span>: ACPC, MNIInfant+1 (ses-V02), MNIInfant+3 (ses-V03), MNIInfant+5 (ses-V04), MNIInfant+7 (ses-V05)
+<span class="hashtag"># ── LEGEND ─────────────────────────────</span>
+<span class="var">PARAM</span>: <i>See table below</i>
+<span class="var">SPACE</span>: ACPC, MNIInfant+1 <i>(ses-V02)</i>, MNIInfant+3 <i>(ses-V03)</i>, MNIInfant+5 <i>(ses-V04)</i>, MNIInfant+7 <i>(ses-V05)</i>
 </pre>
+
+<p><strong>Model Parameters</strong></p>
+<table class="compact-table-no-vertical-lines">
+<thead>
+<tr>
+  <th>Model</th>
+  <th>Category</th>
+  <th>Parameter (<code style="color: blue;">{PARAM}</code>)</th>
+  <th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td rowspan="3"><strong>DKI</strong> (Full shells)</td>
+  <td rowspan="3"><strong>Complex Diffusivity</strong></td>
+  <td><code>ad</code></td>
+  <td>Axial diffusivity</td>
+</tr>
+<tr>
+  <td><code>md</code></td>
+  <td>Mean diffusivity</td>
+</tr>
+<tr>
+  <td><code>rd</code></td>
+  <td>Radial diffusivity</td>
+</tr>
+<tr style="border-top: 2px solid #ddd;">
+  <td><strong>DKI</strong> (Full shells)</td>
+  <td><strong>Diffusion Anisotropy</strong></td>
+  <td><code>fa</code></td>
+  <td>Fractional anisotropy</td>
+</tr>
+<tr style="border-top: 2px solid #ddd;">
+  <td rowspan="5"><strong>DKI</strong> (Full shells)</td>
+  <td rowspan="5"><strong>Diffusion Kurtosis</strong></td>
+  <td><code>ak</code></td>
+  <td>Axial kurtosis</td>
+</tr>
+<tr>
+  <td><code>kfa</code></td>
+  <td>Kurtosis fractional anisotropy</td>
+</tr>
+<tr>
+  <td><code>mk</code></td>
+  <td>Mean kurtosis</td>
+</tr>
+<tr>
+  <td><code>mkt</code></td>
+  <td>Mean kurtosis tensor</td>
+</tr>
+<tr>
+  <td><code>rk</code></td>
+  <td>Radial kurtosis</td>
+</tr>
+</tbody>
+</table>
 </div>
+<p></p>
+
+<!-- TORTOISE -->
+#### QSIRecon-TORTOISE - *Mean Apparent Propagator MRI (MAP-MRI)*
+MAP-MRI Extends DTI by estimating the full spatial probability distribution (propagator) of water diffusion without assuming Gaussian distribution. This enables quantification of non-Gaussian diffusion and more accurate measures of directionality and anisotropy (<a href="https://doi.org/10.1016/j.neuroimage.2013.04.016">Özarslan 2013</a>). The file tree below includes derivatives from both <code>qsirecon-TORTOISE_model-MAPMRI</code> and <code>qsirecon-TORTOISE_model-tensor</code>. 
 
 <div id="map-mri-derivs" class="banner" onclick="toggleCollapse(this)">
 <span class="emoji">
-<i class="fa-solid fa-diagram-project"></i>
+<i class="fa fa-folder-tree"></i>
 </span>
 <span class="text-with-link">
-    <span class="text">Mean Apparent Propagator MRI (MAP-MRI) - TORTOISE</span>
+    <span class="text">Derivatives & Model Parameters</span>
     <a class="anchor-link" href="#map-mri-derivs" title="Copy link">
         <i class="fa-solid fa-link"></i>
     </a>
@@ -295,7 +366,7 @@ DKI extends DTI to capture non-Gaussian diffusion. The main metric is mean kurto
 <span class="arrow rotate">▸</span>
 </div>
 <div class="collapsible-content">  
-The file tree below displays derivatives for both TORTOISE derivative folders, <code>qsirecon-TORTOISE_model-MAPMRI/</code> and <code>qsirecon-TORTOISE_model-tensor/</code>. MAP-MRI Extends DTI by estimating the full spatial probability distribution (propagator) of water diffusion without assuming Gaussian distribution. This enables quantification of non-Gaussian diffusion and more accurate measures of directionality and anisotropy (<a href="https://doi.org/10.1016/j.neuroimage.2013.04.016">Özarslan 2013</a>). The 
+<p><strong>Derivatives</strong></p>
 <pre class="folder-tree">
     ├── qsirecon-TORTOISE_model-MAPMRI/
     │   └── sub-[ID]/
@@ -314,60 +385,137 @@ The file tree below displays derivatives for both TORTOISE derivative folders, <
                     ├── *_space-ACPC_bundles-DSIStudio_scalarstats.tsv
                     └── *_space-{SPACE}_model-tensor_param-<span class="var">{TENSOR}</span>_dwimap.nii.g
 
-
-<span class="hashtag"># ── Parameter Legend ───────────────────────────────────────</span>
-<span class="var">MAPMRI</span>: See TORTOISE-MAPMRI values in <a href="#model-parameters">Model Parameters</a> table <i>(ng → rtpp)</i>
-<span class="var">TENSOR</span>: See TORTOISE-Tensor values in <a href="#model-parameters">Model Parameters</a> table <i>(ad → li)</i>
-
-<span class="hashtag"># ── Session-dependent values ─────────────────────────────</span>
-<span class="var">SPACE</span>: ACPC, MNIInfant+1 (ses-V02), MNIInfant+3 (ses-V03), MNIInfant+5 (ses-V04), MNIInfant+7 (ses-V05)
+<span class="hashtag"># ── LEGEND ─────────────────────────────</span>
+<span class="var">MAPMRI</span>: <i>See MAPMRI in table below</i>
+<span class="var">TENSOR</span>: <i>See Tensor in table below</i>
+<span class="var">SPACE</span>: ACPC, MNIInfant+1 <i>(ses-V02)</i>, MNIInfant+3 <i>(ses-V03)</i>, MNIInfant+5 <i>(ses-V04)</i>, MNIInfant+7 <i>(ses-V05)</i>
 </pre>
 
+<p><strong>Model Parameters</strong></p>
+<p><i>MAP-MRI parameters are calculated using the full set of shells. Tensor parameters are calculated using the inner and full set of shells for model-MAPMRI and model-Tensor, respectively.</i></p>
+
 <table class="compact-table-no-vertical-lines">
-<thead>  <tr>    <th>Metric</th>    <th>Description</th>  </tr></thead>
+<thead>
+<tr>
+  <th>Category</th>
+  <th>Parameter (<code style="color: blue;">{PARAM}</code>)</th>
+  <th>Description</th>
+</tr>
+</thead>
 <tbody>
-<tr><td>Propagator Anisotropy (PA)</td>
-  <td>Quantifies anisotropy by computing the dissimilarity of the full MAP-MRI propagator from its fully isotropic counterpart. More accurate than FA.</td>
+<tr><td colspan="3"><b>MODEL: MAP-MRI</b></td></tr>
+<!-- Diffusion Kurtosis -->
+<tr>
+  <td rowspan="5" style="vertical-align: top; white-space: nowrap;">
+    <strong>Diffusion Kurtosis</strong>
+  </td>
+  <td><code>ng</code></td>
+  <td>
+    <strong>Non-Gaussianity</strong><br>
+    Quantifies the overall deviation from Gaussian diffusion.
+  </td>
 </tr>
-<tr><td>Non-Gaussianity (NG)</td>
-  <td>Quantifies deviation from Gaussian diffusion. <strong>NG</strong> measures overall deviation, <strong>NGpar</strong> along the primary diffusion axis (fiber direction in white matter), and <strong>NGperp</strong> perpendicular to it (often related to restriction).</td>
+<tr>
+  <td><code>ngpar</code></td>
+  <td>
+    <strong>Parallel non-Gaussianity</strong><br>
+    Quantifies deviation from Gaussian diffusion along the principal
+    diffusion axis (fiber direction in white matter).
+  </td>
 </tr>
-<tr><td>Return To Origin Probability (RTOP)</td>
-  <td>Probability that a water molecule returns to its starting point. Low in unrestricted diffusion (large cells), high in restricted diffusion (small or impermeable cells). Inversely related to pore volume.</td>
+<tr>
+  <td><code>ngperp</code></td>
+  <td>
+    <strong>Perpendicular non-Gaussianity</strong><br>
+    Quantifies deviation from Gaussian diffusion perpendicular to
+    the principal diffusion axis, often associated with restricted diffusion.
+  </td>
 </tr>
-<tr><td>Return To Axis Probability (RTAP)</td>
- <td>Probability that a water molecule returns to the principal diffusion axis (primary eigenvector).</td>
+<tr>
+  <td><code>pa</code></td>
+  <td>
+    <strong>Propagator anisotropy</strong><br>
+    Quantifies anisotropy by measuring the dissimilarity between the
+    full MAP-MRI propagator and its fully isotropic counterpart. More accurate than FA.
+  </td>
 </tr>
-<tr><td>Return To Plane Probability (RTPP)</td>
-<td>Reciprocal of mean cylinder length and inversely proportional to axial diffusivity; Related to diffusion taking place within coherently oriented cylinders.</td>
+<tr>
+  <td><code>path</code></td>
+  <td>
+    <strong>Thresholded propagator anisotropy</strong>
+  </td>
 </tr>
+<!-- Mean Diffusivity -->
+<tr style="border-top: 2px solid #ddd;">
+  <td rowspan="3" style="vertical-align: top; white-space: nowrap;">
+    <strong>Mean Diffusivity</strong>
+  </td>
+  <td><code>rtap</code></td>
+  <td>
+    <strong>Return-to-axis probability</strong><br>
+    Measures the probability density of a water molecule returning to
+    the principal diffusion axis (primary eigenvector).
+  </td>
+</tr>
+<tr>
+  <td><code>rtop</code></td>
+  <td>
+    <strong>Return-to-origin probability</strong><br>
+    Measures the probability density of a water molecule returning to
+    its starting point. Higher values generally indicate more restricted
+    diffusion (e.g., small or impermeable cells). Inversely related to pore volume.
+  </td>
+</tr>
+<tr>
+  <td><code>rtpp</code></td>
+  <td>
+    <strong>Return-to-plane probability</strong><br>
+    Measures the probability density of a water molecule returning to
+    the plane perpendicular to the principal diffusion axis. Reflects
+    diffusion along the axis of coherently oriented cylindrical structures.
+  </td>
+</tr>
+
+<tr><td colspan="3"><b>MODEL: TENSOR</b></td></tr>
+<!-- Tensor: Mean Diffusivity -->
+<tr>
+  <td><strong>Mean Diffusivity</strong></td>
+  <td><code>ad</code> / <code>rd</code></td>
+  <td>Axial diffusivity / Radial diffusivity</td>
+</tr>
+<!-- Tensor: Diffusion Anisotropy -->
+<tr style="border-top: 2px solid #ddd;">
+  <td><strong>Diffusion Anisotropy</strong></td>
+  <td><code>fa</code> / <code>li</code></td>
+  <td>Fractional anisotropy / Lattice index</td>
+</tr>
+<!-- Tensor: Other -->
+<tr style="border-top: 2px solid #ddd;">
+  <td><strong>Other</strong></td>
+  <td><code>am</code></td>
+  <td>A0 from a tensor fit</td>
+</tr>
+
 </tbody>
 </table>
 </div>
+<p></p>
 
 
-## ModelArrayIO
+#### ModelArrayIO
 Mass-univariate statistical modeling for large neuroimaging datasets, or [ModelArrayIO](https://modelarrayio.readthedocs.io/en/latest/), is a Python package that converts neuroimaging file formats to HDF5 (`.h5`) for compatibility with the [ModelArray R package](https://github.com/ModelArray/ModelArray). For HBCD diffusion data, ModelArrayIO is used as a downstream aggregation step, converting subject-level MRI scalar maps across QSIRecon reconstruction methods into cohort-level arrays. This enables efficient, large-scale statistical analyses via ModelArray without having to load individual subject files. See the [HBCD Processing Documentation 3.0](https://hbcd-cbrain-processing.readthedocs.io/release_3.0/modelarrayio.html#qsirecon-modelarrayio) for processing, paramater, and execution details.
 
-The QSIRecon-ModelArrayIO outputs include scalar maps from all four reconstruction methods.
-<!-- 
-- DIPYDKI
-- DSI Studio
-- TORTOISE model-tensor
-- TORTOISE MAPMRI -->
-
-
-<!-- <div id="modelarray" class="banner" onclick="toggleCollapse(this)" style="background-color: #f0dcfb;">
+<div id="modelarray" class="banner" onclick="toggleCollapse(this)">
   <span class="emoji"><i class="fa fa-folder-tree"></i></span>
   <span class="text-with-link">
-    <span class="text">ModelArrayIO Derivatives</span>
+    <span class="text">Derivatives</span>
     <a class="anchor-link" href="#modelarray" title="Copy link">
       <i class="fa-solid fa-link"></i>
     </a>
   </span>
   <span class="arrow">▸</span>
 </div>
-<div class="collapsible-content"> -->
+<div class="collapsible-content">
 <pre style="font-size: 11px;" class="folder-tree">
 hbcd/
 └── derivatives/
@@ -617,8 +765,7 @@ hbcd/
 </tbody>
 </table>
 </div>
-
-<!-- </div> -->
+</div>
 
 ---
 
