@@ -6,7 +6,7 @@ HBCD includes magnetic resonance imaging (**MRI**) and spectroscopy (**MRS**) da
 
 HBCD Study MRI protocols and acquisition parameters are described in <a href="https://doi.org/10.1016/j.dcn.2024.101452">Dean et al. 2024</a>. See the external [HBCD Study MRI Protocols](https://hbcdsequences.readthedocs.io) documentation for full protocols, sequence installation, and operation instructions.       
 
-**Click the links below to view high-level summaries for each modality:**
+**Click the links below to view documentation for each modality:**
 
 - [**sMRI** — Structural MRI](smri.md)
 - [**qMRI** — Quantitative MRI](qmri.md)

@@ -359,16 +359,16 @@ The EEG/ECG datasets include task data from Auditory Mismatch Negativity (MMN), 
 ### <i class="fa fa-brain header-icon"></i> Imaging
 HBCD acquires multimodal brain imaging at visits V02–V04, V06, V08, and V10–V14. The imaging modalities are:
 
-- **Structural MRI (sMRI)**: T1-weighted and T2-weighted anatomical images
-- **Quantitative MRI (qMRI)**: QALAS-based quantitative T1/T2 mapping
-- **Functional MRI (fMRI)**: BOLD resting-state and task-based functional imaging
-- **Diffusion MRI (dMRI)**: diffusion-weighted imaging of white matter microstructure and connectivity
-- **MR Spectroscopy (MRS)**: regional neurochemical (metabolite) measurements
+- **[Structural MRI (sMRI)](mri/smri.md)**: T1-weighted and T2-weighted anatomical images
+- **[Quantitative MRI (qMRI)](mri/qmri.md)**: QALAS-based quantitative T1/T2 mapping
+- **[Functional MRI (fMRI)](mri/fmri.md)**: BOLD resting-state and task-based functional imaging
+- **[Diffusion MRI (dMRI)](mri/dmri.md)**: diffusion-weighted imaging of white matter microstructure and connectivity
+- **[MR Spectroscopy (MRS)](mri/mrs.md)**: regional neurochemical (metabolite) measurements
 
 Imaging data are released in three forms:
 
 - **Raw BIDS**: unprocessed images in BIDS format
-- **Derivatives**: outputs from processing pipelines (e.g., BIBSNet, FreeSurfer, MCRIBS, Nibabies, XCP-D, QSIPrep, QSIRecon, OSPREY)
+- **Derivatives**: outputs from processing pipelines (e.g., BIBSNet, Infant fMRIPrep, XCP-D, QSIPrep, QSIRecon, OSPREY)
 - **Tabular Imaging**: tabulated pipeline derivatives, scan-session questionnaires and technician forms, and quality-control metrics. These are listed below.
 
 See [MR Protocols & Release Data](mri/index.md) for acquisition details and file-based data, and the supplemental [Tabulated Derivatives for OSPREY, QSIRecon, and XCP-D pipelines](mri/tables/tabulated-derivatives.html) for the full list of pipeline tables (filter by pipeline name).
@@ -380,7 +380,7 @@ See [MR Protocols & Release Data](mri/index.md) for acquisition details and file
   </span>
 </div>
 
-<table class="compact-table-no-vertical-lines wide-name-col"> 
+<table class="compact-table-no-vertical-lines wide-name-col no-sort"> 
 <thead>
 <tr>
   <th>Table</th>
@@ -389,64 +389,90 @@ See [MR Protocols & Release Data](mri/index.md) for acquisition details and file
 </tr>
 </thead>
 <tbody>
+<tr class="table-group-row">
+  <td colspan="3"> [ Structural MRI (sMRI) ]</td>
+</tr>
 <tr>
 <td>
 <a href="mri/smri/#bibsnet">BIBSNet</a><i class="fa-solid fa-diagram-project simple-icon" title="Tabulated pipeline derivative"></i></td>
   <td>Brain ROI Volumes</td>
-  <td><code>img_bibsnet_space-<span class="blue-text">{T1w|T2w}</span>_desc-aseg_volumes</code></td>
+  <td style="white-space: nowrap;"><code>img_bibsnet_space-<span class="blue-text">{t1w|t2w}</span>_desc-aseg_volumes</code></td>
+</tr>
+<tr>
+  <td><a href="mri/smri/#mriqc">MRIQC</a><i class="fa-solid fa-diagram-project simple-icon" title="Tabulated pipeline derivative"></i></td>
+  <td>Raw BIDS QC Metrics</td>
+  <td style="white-space: nowrap;"><code>img_mriqc_<span class="blue-text">{t1w|t2w}</span></code></td>
 </tr>
 <tr>
   <td><a href="mri/qc/#brainswipes">BrainSwipes</a></td>
   <td>Manual QC</td>
-  <td>
-    <code>img_brainswipes_xcpd_hash-d902942d+7a4c379b_<span class="blue-text">{T2w|bold}</span></code><br>
-    <code>img_brainswipes_xcpd_hash-364caa63+7a4c379b_<span class="blue-text">{T1w|bold}</span></code>
+  <td style="white-space: nowrap;">
+  <code>img_brainswipes_xcpd_hash-364caa63+7a4c379b_t1w</code><br>
+    <code>img_brainswipes_xcpd_hash-d902942d+7a4c379b_t2w</code><br>
+  </td>
+</tr>
+<tr class="table-group-row">
+  <td colspan="3"> [ Functional MRI (fMRI) ]</td>
+</tr>
+<tr> 
+  <td><a href="mri/fmri/#xcp-d">XCP-D</a><i class="fa-solid fa-diagram-project simple-icon" title="Tabulated pipeline derivative"></i></td>
+  <td>Morph/fMRI metrics</td>
+  <td style="white-space: nowrap;">
+    <code>img_xcpd_hash-<span class="blue-text">{HASH}</span>_space-fsLR_seg-<span class="blue-text">{PARC}</span>_stat-*</code> <a href="mri/tables/tabulated-derivatives.html">→ View full file list</a>
   </td>
 </tr>
 <tr>
   <td><a href="mri/smri/#mriqc">MRIQC</a><i class="fa-solid fa-diagram-project simple-icon" title="Tabulated pipeline derivative"></i></td>
   <td>Raw BIDS QC Metrics</td>
-  <td><code>img_mriqc_<span class="blue-text">{T1w|T2w|bold}</span></code></td>
+  <td style="white-space: nowrap;"><code>img_mriqc_bold</code></td>
 </tr>
 <tr>
-  <td>MRI Scanner Information</td>
-  <td>Scanner information</td>
-  <td><code>mri_gd_info</code></td>
+  <td><a href="mri/qc/#brainswipes">BrainSwipes</a></td>
+  <td>Manual QC</td>
+  <td style="white-space: nowrap;">
+    <code>img_brainswipes_xcpd_hash-<span class="blue-text">{HASH}</span>_bold</code></td>
 </tr>
-<tr>
-  <td><a href="mri/mri-forms/#mri-scan-session-data-summary-forms">MRI Summary Forms</a></td>
-  <td>Pre/Post-Scan Checklists</td>
-  <td><code>mri_ra_chkl_scan</code> / <code>mri_ra_chkl_data</code></td>
-</tr>
-<tr>
-  <td><a href="mri/mrs/#derivatives">OSPREY-BIDS</a><i class="fa-solid fa-diagram-project simple-icon" title="Tabulated pipeline derivative"></i></td>
-  <td>Metabolites</td>
-  <td>
-    <code>img_osprey_<span class="blue-text">{HERCULES|unedited}</span>_*</code>
-    <a href="mri/tables/tabulated-derivatives.html">→ View full file list</a>
-  </td>
-</tr>
-<tr>
-  <td><a href="mri/mri-forms/#pre-scan-questionnaire">Pre-Scan Questionnaire</a></td>
-  <td>Infant Sleep Environment</td>
-  <td><code>mri_ra_prep</code></td>
+<tr class="table-group-row">
+  <td colspan="3"> [ Diffusion MRI (dMRI) ]</td>
 </tr>
 <tr>
   <td><a href="mri/dmri/#qsiprep">QSIPrep</a><i class="fa-solid fa-diagram-project simple-icon" title="Tabulated pipeline derivative"></i></td>
   <td>QSIPrep QC Metrics</td>
-  <td><code>img_qsiprep_space-ACPC_desc-image_qc</code></td> 
+  <td style="white-space: nowrap;"><code>img_qsiprep_space-ACPC_desc-image_qc</code></td> 
 </tr>
 <tr>
   <td><a href="mri/dmri/#qsirecon">QSIRecon</a><i class="fa-solid fa-diagram-project simple-icon" title="Tabulated pipeline derivative"></i></td>
   <td>QSIRecon Metrics</td>
-  <td><code>img_qsirecon-*</code> <a href="mri/tables/tabulated-derivatives.html">→ View full file list</a></td> 
+  <td style="white-space: nowrap;"><code>img_qsirecon-*</code> <a href="mri/tables/tabulated-derivatives.html">→ View full file list</a></td> 
 </tr>
-<tr> 
-  <td><a href="mri/fmri/#xcp-d">XCP-D</a><i class="fa-solid fa-diagram-project simple-icon" title="Tabulated pipeline derivative"></i></td>
-  <td>Morph/fMRI metrics</td>
-  <td>
-    <code>img_xcpd_hash-<span class="blue-text">{HASH}</span>_space-fsLR_seg-<span class="blue-text">{PARC}</span>_stat-*</code> <a href="mri/tables/tabulated-derivatives.html">→ View full file list</a>
+<tr class="table-group-row">
+  <td colspan="3"> [ MR Spectroscopy (MRS) ]</td>
+</tr>
+<tr>
+  <td><a href="mri/mrs/#derivatives">OSPREY-BIDS</a><i class="fa-solid fa-diagram-project simple-icon" title="Tabulated pipeline derivative"></i></td>
+  <td>Metabolites</td>
+  <td style="white-space: nowrap;">
+    <code>img_osprey_<span class="blue-text">{HERCULES|unedited}</span>_*</code>
+    <a href="mri/tables/tabulated-derivatives.html">→ View full file list</a>
   </td>
+</tr>
+<tr class="table-group-row">
+  <td colspan="3"> [ All modalities (scan session) ]</td>
+</tr>
+<tr>
+  <td>MRI Scanner Information</td>
+  <td>Scanner information</td>
+  <td style="white-space: nowrap;"><code>mri_gd_info</code></td>
+</tr>
+<tr>
+  <td><a href="mri/mri-forms/#mri-scan-session-data-summary-forms">MRI Summary Forms</a></td>
+  <td>Pre/Post-Scan Checklists</td>
+  <td style="white-space: nowrap;"><code>mri_ra_chkl_scan</code> / <code>mri_ra_chkl_data</code></td>
+</tr>
+<tr>
+  <td><a href="mri/mri-forms/#pre-scan-questionnaire">Pre-Scan Questionnaire</a></td>
+  <td>Infant Sleep Environment</td>
+  <td style="white-space: nowrap;"><code>mri_ra_prep</code></td>
 </tr>
 </tbody>
 </table>
@@ -1205,7 +1231,9 @@ document.addEventListener("DOMContentLoaded", function () {
     });
   }
 
-  container.querySelectorAll(tableSelector).forEach(addTableSorting);
+  container.querySelectorAll(tableSelector).forEach(table => {
+    if (!table.classList.contains("no-sort")) addTableSorting(table);
+  });
 
   function filterTable(table, search) {
     const groups = buildRowGroups(Array.from(table.querySelectorAll("tbody > tr")));
