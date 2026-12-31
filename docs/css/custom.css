@@ -151,6 +151,23 @@ h6 {
   font-size: 0.95em;
 }
 
+/* PIPELINE DERIVATIVE ROW HIGHLIGHT */
+.pipeline-row td:not([rowspan]) {
+  background-color: #e8f4fb;
+}
+.pipeline-row td.pipeline-name {
+  box-shadow: inset 4px 0 0 #199bd6;
+}
+.legend-swatch {
+  display: inline-block;
+  width: 1.4em;
+  height: 0.9em;
+  background-color: #e8f4fb;
+  box-shadow: inset 4px 0 0 #199bd6;
+  border: 1px solid #c9e3f2;
+  border-radius: 2px;
+}
+
 /* EXPAND WIDTH OF MAIN CONTENT */
 /* Shrink the width of the right-hand blank area */
 .wy-nav-content {

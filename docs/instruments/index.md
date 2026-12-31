@@ -357,26 +357,75 @@ The EEG/ECG datasets include task data from Auditory Mismatch Negativity (MMN), 
 
 
 ### <i class="fa fa-brain header-icon"></i> Imaging
-HBCD acquires multimodal brain imaging at visits V02–V04, V06, V08, and V10–V14. The imaging modalities are:
 
-- **[Structural MRI (sMRI)](mri/smri.md)**: T1-weighted and T2-weighted anatomical images
-- **[Quantitative MRI (qMRI)](mri/qmri.md)**: QALAS-based quantitative T1/T2 mapping
-- **[Functional MRI (fMRI)](mri/fmri.md)**: BOLD resting-state and task-based functional imaging
-- **[Diffusion MRI (dMRI)](mri/dmri.md)**: diffusion-weighted imaging of white matter microstructure and connectivity
-- **[MR Spectroscopy (MRS)](mri/mrs.md)**: regional neurochemical (metabolite) measurements
+#### Modalities
+HBCD acquires multimodal brain imaging - see [MR Protocols & Release Data](mri/index.md) for full details. Modalities include:
+<!-- 
+HBCD acquires multimodal brain imaging released as both file-based and tabulated data - see overviews in sections below and [MR Protocols & Release Data](mri/index.md) for full details. Modalities include: -->
 
-Imaging data are released in three forms:
+<style>#imaging-modalities-table th:nth-child(2), #imaging-modalities-table td:nth-child(2) { white-space: nowrap !important; width: auto; }</style>
+<table id="imaging-modalities-table" class="compact-table-no-vertical-lines no-sort" style="table-layout: auto;">
+<thead>
+<tr>
+  <th>Modality</th>
+  <th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td><strong><a href="mri/smri.md">Structural MRI</a> (sMRI)</strong></td>
+  <td>T1-weighted and T2-weighted anatomical images</td>
+</tr>
+<tr>
+  <td><strong><a href="mri/qmri.md">Quantitative MRI</a> (qMRI)</strong></td>
+  <td>QALAS-based quantitative T1/T2 mapping</td>
+</tr>
+<tr>
+  <td><strong><a href="mri/fmri.md">Functional MRI</a> (fMRI)</strong></td>
+  <td>BOLD resting-state functional imaging</td>
+</tr>
+<tr>
+  <td><strong><a href="mri/dmri.md">Diffusion MRI</a> (dMRI)</strong></td>
+  <td>Diffusion-weighted imaging of white matter microstructure and connectivity</td>
+</tr>
+<tr>
+  <td><strong><a href="mri/mrs.md">MR Spectroscopy</a> (MRS)</strong></td>
+  <td>Regional neurochemical (metabolite) measurements</td>
+</tr>
+</tbody>
+</table>
 
-- **Raw BIDS**: unprocessed images in BIDS format
-- **Derivatives**: outputs from processing pipelines (e.g., BIBSNet, Infant fMRIPrep, XCP-D, QSIPrep, QSIRecon, OSPREY)
-- **Tabular Imaging**: tabulated pipeline derivatives, scan-session questionnaires and technician forms, and quality-control metrics. These are listed below.
+#### File-Based Data
+File-based imaging data includes raw data and processed, analysis-ready pipeline derivatives:
 
-See [MR Protocols & Release Data](mri/index.md) for acquisition details and file-based data, and the supplemental [Tabulated Derivatives for OSPREY, QSIRecon, and XCP-D pipelines](mri/tables/tabulated-derivatives.html) for the full list of pipeline tables (filter by pipeline name).
+<style>#imaging-modalities-table th:nth-child(2), #imaging-modalities-table td:nth-child(2) { white-space: nowrap !important; width: auto; }</style>
+<table id="imaging-modalities-table" class="compact-table-no-vertical-lines no-sort" style="table-layout: auto;">
+<thead>
+<tr>
+  <th>Data Type</th>
+  <th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td><strong><a href="mri/index.md#raw-mr-bids">Raw BIDS</a></strong></td>
+  <td>Unprocessed images in BIDS format</td>
+</tr>
+<tr>
+  <td><strong><a href="mri/index.md#derivatives">Derivatives</a></strong></td>
+  <td>Outputs from processing pipelines (e.g., BIBSNet, Infant fMRIPrep, XCP-D, QSIPrep, QSIRecon, OSPREY)</td>
+</tr>
+</tbody>
+</table>
+
+
+#### Tabulated Data
+The **Tabular Imaging** domain includes tabulated pipeline derivatives, scan-session questionnaires and technician forms, and quality-control metrics. 
 
 <div class="table-legend">
   <span class="legend-item">
-    <i class="fa-solid fa-diagram-project legend-icon"></i>
-    Tabulated pipeline derivatives
+    <span class="legend-swatch"></span>
+    Tabulated pipeline derivatives - see the <a href="mri/tables/tabulated-derivatives.html">Tabulated Pipeline Derivatives</a> for the full list of pipeline tables (filter by pipeline name).
   </span>
 </div>
 
@@ -390,15 +439,15 @@ See [MR Protocols & Release Data](mri/index.md) for acquisition details and file
 </tr>
 </thead>
 <tbody>
-<tr>
+<tr class="pipeline-row">
 <td rowspan="3"><strong>sMRI</strong></td>
-<td>
-<a href="mri/smri/#bibsnet">BIBSNet</a><i class="fa-solid fa-diagram-project simple-icon" title="Tabulated pipeline derivative"></i></td>
+<td class="pipeline-name">
+<a href="mri/smri/#bibsnet">BIBSNet</a></td>
   <td>Brain ROI Volumes</td>
   <td style="white-space: nowrap;"><code>img_bibsnet_space-<span class="blue-text">{t1w|t2w}</span>_desc-aseg_volumes</code></td>
 </tr>
-<tr>
-  <td><a href="mri/smri/#mriqc">MRIQC</a><i class="fa-solid fa-diagram-project simple-icon" title="Tabulated pipeline derivative"></i></td>
+<tr class="pipeline-row">
+  <td class="pipeline-name"><a href="mri/smri/#mriqc">MRIQC</a></td>
   <td>Raw BIDS QC Metrics</td>
   <td style="white-space: nowrap;"><code>img_mriqc_<span class="blue-text">{t1w|t2w}</span></code></td>
 </tr>
@@ -410,15 +459,17 @@ See [MR Protocols & Release Data](mri/index.md) for acquisition details and file
     <code>img_brainswipes_xcpd_hash-d902942d+7a4c379b_t2w</code><br>
   </td>
 </tr>
-<tr> 
+<tr class="pipeline-row"> 
 <td rowspan="3"><strong>fMRI</strong></td>
-  <td><a href="mri/fmri/#xcp-d">XCP-D</a><i class="fa-solid fa-diagram-project simple-icon" title="Tabulated pipeline derivative"></i></td>
+  <td class="pipeline-name"><a href="mri/fmri/#xcp-d">XCP-D</a></td>
   <td>Morph/fMRI metrics</td>
   <td style="white-space: nowrap;">
-    <code>img_xcpd_hash-<span class="blue-text">{HASH}</span>_space-fsLR_seg-<span class="blue-text">{PARC}</span>_stat-*</code></td>
+    <code>img_xcpd_hash-364caa63-7a4c379b_*</code><br>
+    <code>img_xcpd_hash-d902942d-7a4c379b_*</code>
+    </td>
 </tr>
-<tr>
-  <td><a href="mri/smri/#mriqc">MRIQC</a><i class="fa-solid fa-diagram-project simple-icon" title="Tabulated pipeline derivative"></i></td>
+<tr class="pipeline-row">
+  <td class="pipeline-name"><a href="mri/smri/#mriqc">MRIQC</a></td>
   <td>Raw BIDS QC Metrics</td>
   <td style="white-space: nowrap;"><code>img_mriqc_bold</code></td>
 </tr>
@@ -426,35 +477,37 @@ See [MR Protocols & Release Data](mri/index.md) for acquisition details and file
   <td><a href="mri/qc/#brainswipes">BrainSwipes</a></td>
   <td>Manual QC</td>
   <td style="white-space: nowrap;">
-    <code>img_brainswipes_xcpd_hash-<span class="blue-text">{HASH}</span>_bold</code></td>
+      <code>img_brainswipes_xcpd_hash-364caa63-7a4c379b_bold</code><br>
+    <code>img_brainswipes_xcpd_hash-d902942d-7a4c379b_bold</code>
+</td>
 </tr>
-<tr>
+<tr class="pipeline-row">
 <td rowspan="2"><strong>dMRI</strong></td>
-  <td><a href="mri/dmri/#qsiprep">QSIPrep</a><i class="fa-solid fa-diagram-project simple-icon" title="Tabulated pipeline derivative"></i></td>
+  <td class="pipeline-name"><a href="mri/dmri/#qsiprep">QSIPrep</a></td>
   <td>QSIPrep QC Metrics</td>
   <td style="white-space: nowrap;"><code>img_qsiprep_space-ACPC_desc-image_qc</code></td> 
 </tr>
-<tr>
-  <td><a href="mri/dmri/#qsirecon">QSIRecon</a><i class="fa-solid fa-diagram-project simple-icon" title="Tabulated pipeline derivative"></i></td>
+<tr class="pipeline-row">
+  <td class="pipeline-name"><a href="mri/dmri/#qsirecon">QSIRecon</a></td>
   <td>QSIRecon Metrics</td>
   <td style="white-space: nowrap;"><code>img_qsirecon-*</code></td> 
 </tr>
-<tr>
+<tr class="pipeline-row">
 <td rowspan="1"><strong>MRS</strong></td>
-  <td><a href="mri/mrs/#derivatives">OSPREY-BIDS</a><i class="fa-solid fa-diagram-project simple-icon" title="Tabulated pipeline derivative"></i></td>
+  <td class="pipeline-name"><a href="mri/mrs/#derivatives">OSPREY-BIDS</a></td>
   <td>Metabolites</td>
   <td style="white-space: nowrap;"><code>img_osprey_<span class="blue-text">{HERCULES|unedited}</span>_*</code></td>
 </tr>
 <tr>
 <td rowspan="3"><strong>All</strong></td>
-  <td>MRI Scanner Information</td>
+  <td><a href="mri/#mri-scanner-information">MRI Scanner Information</a></td>
   <td>Scanner information</td>
   <td style="white-space: nowrap;"><code>mri_gd_info</code></td>
 </tr>
 <tr>
   <td><a href="mri/mri-forms/#mri-scan-session-data-summary-forms">MRI Summary Forms</a></td>
   <td>Pre/Post-Scan Checklists</td>
-  <td style="white-space: nowrap;"><code>mri_ra_chkl_scan</code> / <code>mri_ra_chkl_data</code></td>
+  <td style="white-space: nowrap;"><code>mri_ra_chkl_scan</code>; <code>mri_ra_chkl_data</code></td>
 </tr>
 <tr>
   <td><a href="mri/mri-forms/#pre-scan-questionnaire">Pre-Scan Questionnaire</a></td>
@@ -657,7 +710,7 @@ Wearable sensor data includes raw BIDS and processed <a href="sensors/wearsensor
 
 <div class="table-legend">
   <span class="legend-item">
-    <i class="fa-solid fa-diagram-project legend-icon"></i>
+    <span class="legend-swatch"></span>
     Tabulated HBCD-Motion pipeline derivatives
   </span>
 </div>
@@ -693,36 +746,36 @@ Wearable sensor data includes raw BIDS and processed <a href="sensors/wearsensor
 <td><code>nt_pa_gabi_setup</code></td>
 </tr>
 
-<tr>
+<tr class="pipeline-row">
 
-<td><a href="sensors/wearsensors/">HBCD-Motion</a> <i class="fa-solid fa-diagram-project simple-icon" title="Tabulated pipeline derivative"></i></td>
+<td class="pipeline-name"><a href="sensors/wearsensors/">HBCD-Motion</a></td>
 <td>Acceleration PA (Left Leg)</td>
 <td><code>nt_ch_biosensor_leg-left_desc-accelerationpa_summary</code></td>
 </tr>
-<tr>
-<td><a href="sensors/wearsensors/">HBCD-Motion</a> <i class="fa-solid fa-diagram-project simple-icon" title="Tabulated pipeline derivative"></i></td>
+<tr class="pipeline-row">
+<td class="pipeline-name"><a href="sensors/wearsensors/">HBCD-Motion</a></td>
 <td>Acceleration PA (Right Leg)</td>
 <td><code>nt_ch_biosensor_leg-right_desc-accelerationpa_summary</code></td>
 </tr>
 
-<tr>
-<td><a href="sensors/wearsensors/">HBCD-Motion</a> <i class="fa-solid fa-diagram-project simple-icon" title="Tabulated pipeline derivative"></i></td>
+<tr class="pipeline-row">
+<td class="pipeline-name"><a href="sensors/wearsensors/">HBCD-Motion</a></td>
 <td>Jerk PA (Left Leg)</td>
 <td><code>nt_ch_biosensor_leg-left_desc-jerkpa_summary</code></td>
 </tr>
-<tr>
-<td><a href="sensors/wearsensors/">HBCD-Motion</a> <i class="fa-solid fa-diagram-project simple-icon" title="Tabulated pipeline derivative"></i></td>
+<tr class="pipeline-row">
+<td class="pipeline-name"><a href="sensors/wearsensors/">HBCD-Motion</a></td>
 <td>Jerk PA (Right Leg)</td>
 <td><code>nt_ch_biosensor_leg-right_desc-jerkpa_summary</code></td>
 </tr>
 
-<tr>
-<td><a href="sensors/wearsensors/">HBCD-Motion</a> <i class="fa-solid fa-diagram-project simple-icon" title="Tabulated pipeline derivative"></i></td>
+<tr class="pipeline-row">
+<td class="pipeline-name"><a href="sensors/wearsensors/">HBCD-Motion</a></td>
 <td>Kinematics-20Hz</td>
 <td style="white-space: nowrap;"><code>nt_ch_biosensor_desc-kinematics_recording-20_motion</code></td>
 </tr>
-<tr>
-<td><a href="sensors/wearsensors/">HBCD-Motion</a> <i class="fa-solid fa-diagram-project simple-icon" title="Tabulated pipeline derivative"></i></td>
+<tr class="pipeline-row">
+<td class="pipeline-name"><a href="sensors/wearsensors/">HBCD-Motion</a></td>
 <td>Kinematics-25Hz</td>
 <td><code>nt_ch_biosensor_desc-kinematics_recording-25_motion</code></td>
 </tr>
