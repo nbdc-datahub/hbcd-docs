@@ -355,10 +355,23 @@ The EEG/ECG datasets include task data from Auditory Mismatch Negativity (MMN), 
 </tbody>
 </table>
 
-### <i class="fa fa-brain header-icon"></i> Imaging
-Imaging includes Magnetic Resonance Imaging (structural, functional, quantitative, and diffusion MRI) as well as MR Spectroscopy (MRS) datasets. File-based data include raw BIDS and pipeline derivatives; see [MR Protocols & Release Data](mri/index.md) for details. Tabular Imaging includes tabulated pipeline derivatives, questionnaire/form data, and quality-control metrics:
 
-**See the supplemental [Tabulated Derivatives for OSPREY, QSIRecon, and XCP-D pipelines](mri/tables/tabulated-derivatives.html) for the full list of tables included for these pipelines (filter by pipeline name).**
+### <i class="fa fa-brain header-icon"></i> Imaging
+HBCD acquires multimodal brain imaging at visits V02–V04, V06, V08, and V10–V14. The imaging modalities are:
+
+- **Structural MRI (sMRI)**: T1-weighted and T2-weighted anatomical images
+- **Quantitative MRI (qMRI)**: QALAS-based quantitative T1/T2 mapping
+- **Functional MRI (fMRI)**: BOLD resting-state and task-based functional imaging
+- **Diffusion MRI (dMRI)**: diffusion-weighted imaging of white matter microstructure and connectivity
+- **MR Spectroscopy (MRS)**: regional neurochemical (metabolite) measurements
+
+Imaging data are released in three forms:
+
+- **Raw BIDS**: unprocessed images in BIDS format
+- **Derivatives**: outputs from processing pipelines (e.g., BIBSNet, FreeSurfer, MCRIBS, Nibabies, XCP-D, QSIPrep, QSIRecon, OSPREY)
+- **Tabular Imaging**: tabulated pipeline derivatives, scan-session questionnaires and technician forms, and quality-control metrics. These are listed below.
+
+See [MR Protocols & Release Data](mri/index.md) for acquisition details and file-based data, and the supplemental [Tabulated Derivatives for OSPREY, QSIRecon, and XCP-D pipelines](mri/tables/tabulated-derivatives.html) for the full list of pipeline tables (filter by pipeline name).
 
 <div class="table-legend">
   <span class="legend-item">
