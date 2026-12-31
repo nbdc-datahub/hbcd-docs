@@ -383,16 +383,15 @@ See [MR Protocols & Release Data](mri/index.md) for acquisition details and file
 <table class="compact-table-no-vertical-lines wide-name-col no-sort"> 
 <thead>
 <tr>
+  <th>Modality</th>
   <th>Table</th>
   <th>Construct</th>
 <th style="white-space: nowrap;">Table Name</th>
 </tr>
 </thead>
 <tbody>
-<tr class="table-group-row">
-  <td colspan="3"> [ Structural MRI (sMRI) ]</td>
-</tr>
 <tr>
+<td rowspan="3"><strong>sMRI</strong></td>
 <td>
 <a href="mri/smri/#bibsnet">BIBSNet</a><i class="fa-solid fa-diagram-project simple-icon" title="Tabulated pipeline derivative"></i></td>
   <td>Brain ROI Volumes</td>
@@ -411,15 +410,12 @@ See [MR Protocols & Release Data](mri/index.md) for acquisition details and file
     <code>img_brainswipes_xcpd_hash-d902942d+7a4c379b_t2w</code><br>
   </td>
 </tr>
-<tr class="table-group-row">
-  <td colspan="3"> [ Functional MRI (fMRI) ]</td>
-</tr>
 <tr> 
+<td rowspan="3"><strong>fMRI</strong></td>
   <td><a href="mri/fmri/#xcp-d">XCP-D</a><i class="fa-solid fa-diagram-project simple-icon" title="Tabulated pipeline derivative"></i></td>
   <td>Morph/fMRI metrics</td>
   <td style="white-space: nowrap;">
-    <code>img_xcpd_hash-<span class="blue-text">{HASH}</span>_space-fsLR_seg-<span class="blue-text">{PARC}</span>_stat-*</code> <a href="mri/tables/tabulated-derivatives.html">→ View full file list</a>
-  </td>
+    <code>img_xcpd_hash-<span class="blue-text">{HASH}</span>_space-fsLR_seg-<span class="blue-text">{PARC}</span>_stat-*</code></td>
 </tr>
 <tr>
   <td><a href="mri/smri/#mriqc">MRIQC</a><i class="fa-solid fa-diagram-project simple-icon" title="Tabulated pipeline derivative"></i></td>
@@ -432,10 +428,8 @@ See [MR Protocols & Release Data](mri/index.md) for acquisition details and file
   <td style="white-space: nowrap;">
     <code>img_brainswipes_xcpd_hash-<span class="blue-text">{HASH}</span>_bold</code></td>
 </tr>
-<tr class="table-group-row">
-  <td colspan="3"> [ Diffusion MRI (dMRI) ]</td>
-</tr>
 <tr>
+<td rowspan="2"><strong>dMRI</strong></td>
   <td><a href="mri/dmri/#qsiprep">QSIPrep</a><i class="fa-solid fa-diagram-project simple-icon" title="Tabulated pipeline derivative"></i></td>
   <td>QSIPrep QC Metrics</td>
   <td style="white-space: nowrap;"><code>img_qsiprep_space-ACPC_desc-image_qc</code></td> 
@@ -443,23 +437,16 @@ See [MR Protocols & Release Data](mri/index.md) for acquisition details and file
 <tr>
   <td><a href="mri/dmri/#qsirecon">QSIRecon</a><i class="fa-solid fa-diagram-project simple-icon" title="Tabulated pipeline derivative"></i></td>
   <td>QSIRecon Metrics</td>
-  <td style="white-space: nowrap;"><code>img_qsirecon-*</code> <a href="mri/tables/tabulated-derivatives.html">→ View full file list</a></td> 
-</tr>
-<tr class="table-group-row">
-  <td colspan="3"> [ MR Spectroscopy (MRS) ]</td>
+  <td style="white-space: nowrap;"><code>img_qsirecon-*</code></td> 
 </tr>
 <tr>
+<td rowspan="1"><strong>MRS</strong></td>
   <td><a href="mri/mrs/#derivatives">OSPREY-BIDS</a><i class="fa-solid fa-diagram-project simple-icon" title="Tabulated pipeline derivative"></i></td>
   <td>Metabolites</td>
-  <td style="white-space: nowrap;">
-    <code>img_osprey_<span class="blue-text">{HERCULES|unedited}</span>_*</code>
-    <a href="mri/tables/tabulated-derivatives.html">→ View full file list</a>
-  </td>
-</tr>
-<tr class="table-group-row">
-  <td colspan="3"> [ All modalities (scan session) ]</td>
+  <td style="white-space: nowrap;"><code>img_osprey_<span class="blue-text">{HERCULES|unedited}</span>_*</code></td>
 </tr>
 <tr>
+<td rowspan="3"><strong>All</strong></td>
   <td>MRI Scanner Information</td>
   <td>Scanner information</td>
   <td style="white-space: nowrap;"><code>mri_gd_info</code></td>

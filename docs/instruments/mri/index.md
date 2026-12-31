@@ -177,3 +177,6 @@ hbcd/
     └── osprey/
 </pre>
 
+## MRI Scanner Form
+The release now includes MRI scanner information combined across raw BIDS metadata into a single tabulated file. 
+
