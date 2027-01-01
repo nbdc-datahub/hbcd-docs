@@ -13,7 +13,7 @@
 
 {{ instrument_description(instruments.smri) }}
 
-## Processing
+## Processing & Derivatives
 <div class="banner" style="margin-bottom: 1em;"> <span class="emoji"><i class="fa-solid fa-circle-info"></i></span> <span class="text">See the {{ hbcd_processing_site }} for full pipeline configuration and processing details.</span> </div>
 
 ### File selection for processing

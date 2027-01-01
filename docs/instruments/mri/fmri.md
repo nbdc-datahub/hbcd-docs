@@ -5,19 +5,22 @@
 {{ data_warning(instruments.fmri) }}
 {{ issues_banner() }}
 
-## Overview
-#### Acquisition
+## Protocol
+
+<div class="banner">
+<span class="emoji"><i class="fa-regular fa-lightbulb"></i></span>
+<span class="text">See <a href="https://hbcdsequences.readthedocs.io">HBCD Study MRI Protocols</a> for full protocols and sequence installation, and operation instructions.</span>
+</div>
 
 {{ instrument_description(instruments.fmri) }}
 
-#### Processing & Derivatives
+## Processing & Derivatives
 
 <div class="banner" style="margin-bottom: 1em;"> <span class="emoji"><i class="fa-solid fa-circle-info"></i><i class="fa fa-person-cane"></i></span> <span class="text">See the {{ hbcd_processing_site }} for full pipeline configuration and processing details.</span> </div>
 
 See the remaining sections on this page for an overview of the multiple processed derivatives for functional MRI included in the release as well as the [Derivatives Guide](derivatives-guide.md) for a general introduction to what the different files are and how they can be used for analysis.
 
-## Infant fMRIPrep
-
+### Infant fMRIPrep
 <a href="https://nibabies.readthedocs.io/en/latest/">Infant-fMRIPrep</a> (also known as NiBabies) performs minimal structural and functional MRI processing. It is an adapted version of <em>fMRIPrep</em> optimized for infant data processing, using age-appropriate templates and surface reconstruction methods optimized for early development (<a href="https://doi.org/10.1101/2025.05.14.654069">Goncalves et al., 2025</a>). Pipeline outputs include visual quality assessment reports, preprocessed derivatives, and confounds used for denoising in subsequent processing steps.
 
 <div id="nibabies" class="banner" onclick="toggleCollapse(this)">
@@ -147,7 +150,7 @@ File Prefixes (func/): sub-[ID]_ses-[V0X]_hash-{HASH}_task-rest_dir-PA_run-[X]
 </pre>
 </div>
 
-## XCP-D
+### XCP-D
 <a href="https://xcp-d.readthedocs.io/en/latest/">XCP-D</a> performs functional MRI post-processing and noise regression from Infant-fMRIPrep derivatives, producing cleaned and parcellated data (<a href="#parc">see parcellation atlases</a>) ready for analysis.
 
 <div id="xcpd" class="banner" onclick="toggleCollapse(this)">
@@ -238,7 +241,7 @@ hbcd/
 </pre>
 </div>
 
-## ModelArrayIO
+### ModelArrayIO
 
 Mass-univariate statistical modeling for large neuroimaging datasets, or [ModelArrayIO](https://modelarrayio.readthedocs.io/en/latest/), is a Python package that converts neuroimaging file formats to HDF5 (`.h5`) for compatibility with the [ModelArray R package](https://github.com/ModelArray/ModelArray). For HBCD, ModelArrayIO is used as a downstream aggregation step to convert subject-level XCP-D outputs into cohort-level arrays, enabling efficient large-scale statistical analysis without loading individual subject files. See the [HBCD Processing Documentation 3.0](https://hbcd-cbrain-processing.readthedocs.io/release_3.0/modelarrayio.html#xcp-d-hash-modelarrayio) for processing, paramater, and execution details.
 

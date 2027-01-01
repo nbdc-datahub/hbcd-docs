@@ -1909,10 +1909,7 @@ ksad:
   measure: KSAD
   construct: Mental Health
 qmri:
-  supp2_text: |-
-    ## Processing & Derivatives
-
-    qMRI data are processed via [SyMRI](https://syntheticmr.com/products/symri-neuro/) followed by minimal post-processing through [qMRI PostProc](https://hbcd-symri-postproc.readthedocs.io/en/latest/index.html). SyMRI derives synthetic T1w/T2w images and quantitative relaxometry maps from 3D-QALAS acquisitions by reintroducing estimated T1/T2 relaxation times into the MR signal equation (Bloch equations).
+  supp2_text: null
   status: Complete / Stable
   warning1_title: Varying Motion Degradation Criteria Across Sites
   full_name: Quantitative MRI
@@ -1952,16 +1949,7 @@ qmri:
   Form:
     label: Form Link
     url: https://form.fillout.com/t/qaNxHYsnPBus?id=recRLPMN2ca51nBml
-  supp1_text: |-
-    ## Acquisition
-
-    ### QALAS
-
-    QALAS is a multi-contrast MRI sequence that produces five brain volumes using turbo-flash readouts with varying T1 and T2 weightings (acquisition time ~5 min for Siemens and ~4 min for GE/Philips). These volumes are combined to estimate T1, T2, and proton density (PD) maps. The sequence starts with a T2-preparation pulse, which adds T2 weighting to the first volume. An inversion pulse follows, imparting T1 weighting to the next four volumes. See the 3D-QALAS Sequence in [Fujita et. al, 2024](https://onlinelibrary.wiley.com/doi/10.1002/mrm.29939) ([Figure. 1](https://onlinelibrary.wiley.com/cms/asset/d6169e7c-9f2f-4c21-8b35-2ce495b265e8/mrm29939-fig-0001-m.jpg)).
-
-    ### B1+ Fieldmaps
-
-    The HBCD protocol includes a short B1+ field map acquisition (~30–45 seconds across all scanner types) to calibrate flip angle measurements, which can vary spatially due to B1+ field inhomogeneity. This calibration is required for accurate T1, T2, and PD estimation. Because the transmit B1+ field varies smoothly across space, coarse spatial resolution is sufficient, enabling rapid acquisition. Vendor-specific implementations in the HBCD protocol include Actual Flip Angle Imaging (AFI) for GE and Philips, and a pre-saturation turbo-FLASH readout for Siemens ([Yarnykh 2007](https://doi.org/10.1002/mrm.21120)).
+  supp1_text: qMRI data are processed via [SyMRI](https://syntheticmr.com/products/symri-neuro/) followed by minimal post-processing through [qMRI PostProc](https://hbcd-symri-postproc.readthedocs.io/en/latest/index.html). SyMRI derives synthetic T1w/T2w images and quantitative relaxometry maps from 3D-QALAS acquisitions by reintroducing estimated T1/T2 relaxation times into the MR signal equation (Bloch equations).
   measure: Quantitative MRI
   data_warning_URL: https://docs.hbcdstudy.org/3.0-readmes/instruments/mri/qmri/#data-warning
 dynamic:
@@ -4271,19 +4259,24 @@ vs100:
   measure: VS100 Spot Vision Screener
   construct: Vision
 fua:
-  status: Work in progress
+  status: Not started
+  full_name: Friendly Unfamiliar Adult
+  assessment_type: Behavioral observation
   table_name: mh_ch_fua
   respondent_category: Child on Self
-  admin_notes: new for 3.0 - need README content
+  admin_notes: |-
+    new for 3.0 - need README content
+    Identify SME to contact with Stephanie's help
+  README URL: https://docs.hbcdstudy.org/3.0-readmes/instruments/bcgi/fua/
   primary_data_type: Tabulated data
   README:
     label: View
-    url: null
+    url: https://docs.hbcdstudy.org/3.0-readmes/instruments/bcgi/fua/
   Form Link: https://form.fillout.com/t/qaNxHYsnPBus?id=recgvkzLqrg2QKKrT
   domain: Behavior & Caregiver-Child Interactions
   release: 3.0 (new instrument/info required)
+  administration: In-person
   Form:
     label: Form Link
     url: https://form.fillout.com/t/qaNxHYsnPBus?id=recgvkzLqrg2QKKrT
   measure: Friendly Unfamiliar Adult
-  construct: Behavioral Observation

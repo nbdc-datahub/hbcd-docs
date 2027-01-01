@@ -114,7 +114,12 @@
   padding: 10px 14px; 
   border: 3px solid #3333331a;
   border-top: none;
-  margin-bottom: 10px;
+  margin-bottom: 16px;
+}
+
+/* No gap between a banner and its expanded content */
+.banner:has(+ .collapsible-content.open) {
+  margin-bottom: 0;
 }
 
 .collapsible-content p {

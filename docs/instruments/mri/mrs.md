@@ -6,22 +6,30 @@
 
 ---
 
-**Magnetic Resonance Spectroscopy (MRS)** measures biochemicals involved in neuronal metabolism, neurotransmission, and oxidative stress, enabling investigation of mechanisms underlying structural, functional, and behavioral development. HBCD is the first study of this scale to incorporate MRS into a comprehensive pediatric neuroimaging protocol, with data acquired via Integrated Short-TE and Hadamard Multi-Sequence (ISTHMUS) ([Hui et al., 2024](https://doi.org/10.1016/j.jneumeth.2024.110206); [Oeltzschner et al., 2019](https://doi.org/10.1016/j.neuroimage.2018.10.002)). Primary metabolites measured for HBCD include: 
+**Magnetic Resonance Spectroscopy (MRS)** measures biochemicals involved in neuronal metabolism, neurotransmission, and oxidative stress, enabling investigation of mechanisms underlying structural, functional, and behavioral development. HBCD is the first study of this scale to incorporate MRS into a comprehensive pediatric neuroimaging protocol.
+
+## Protocol
+<div class="banner">
+<span class="emoji"><i class="fa-regular fa-lightbulb"></i></span>
+<span class="text">See <a href="https://hbcdsequences.readthedocs.io">HBCD Study MRI Protocols</a> for full protocols and sequence installation, and operation instructions.</span>
+</div>
+
+MRS data are acquired via Integrated Short-TE and Hadamard Multi-Sequence (ISTHMUS) ([Hui et al., 2024](https://doi.org/10.1016/j.jneumeth.2024.110206); [Oeltzschner et al., 2019](https://doi.org/10.1016/j.neuroimage.2018.10.002)). Primary metabolites measured for HBCD include: 
 
 - **N-acetylaspartate (NAA)**: marker of neuronal mitochondrial metabolism
 - **Glutamate** and **γ-aminobutyric acid (GABA)**: principal excitatory and inhibitory neurotransmitters
 - **Glutathione (GSH)**: major antioxidant protecting against reactive oxygen species
 - Additional metabolites include lactate, ascorbate, creatine, myo-inositol, glutamine, and total choline 
 
-## MRS Acquisition
 
-Full protocols, sequence installation, and operation instructions are available via <a href="https://hbcdsequences.readthedocs.io/">HBCD Study MRI Protocols</a>. Of note, a key challenge in MRS is sensitivity to scanner frequency drift, which can degrade data quality by altering editing efficiency and signal contributions (<a href="https://doi.org/10.1002/mrm.25009">Harris et al., 2014</a>). To address this, HBCD incorporates interleaved water referencing for real-time frequency correction, initially implemented on Philips systems and later extended to Siemens and GE platforms (<a href="https://doi.org/10.1002/jmri.25304">Edden et al., 2016</a>).
+A key challenge in MRS is sensitivity to scanner frequency drift, which can degrade data quality by altering editing efficiency and signal contributions (<a href="https://doi.org/10.1002/mrm.25009">Harris et al., 2014</a>). To address this, HBCD incorporates interleaved water referencing for real-time frequency correction, initially implemented on Philips systems and later extended to Siemens and GE platforms (<a href="https://doi.org/10.1002/jmri.25304">Edden et al., 2016</a>).
 
-## MRS Processing & Derivatives
+
+## Processing & Derivatives
 
 <div class="banner" style="margin-bottom: 1em;"> <span class="emoji"><i class="fa-solid fa-circle-info"></i><i class="fa fa-person-cane"></i></span> <span class="text">See the {{ hbcd_processing_site }} for full pipeline configuration and processing details.</span> </div>
 
-HBCD MRS data are processed with [OSPREY-BIDS](https://osprey-bids.readthedocs.io/en/latest/index.html), a customized automated pipeline based on OSPREY ([Oeltzschner et al., 2020](https://doi.org/10.1016/j.jneumeth.2020.108827); [Zöllner et al., 2023](https://doi.org/10.1007/s10916-023-01969-6)).
+HBCD MRS data are processed using [OSPREY-BIDS](https://osprey-bids.readthedocs.io/en/latest/index.html), a customized processing pipeline based on OSPREY ([Oeltzschner et al., 2020](https://doi.org/10.1016/j.jneumeth.2020.108827); [Zöllner et al., 2023](https://doi.org/10.1007/s10916-023-01969-6)). The primary outputs are estimates of metabolite concentrations, provided across multiple quantification methods and spectra. Selection of the appropriate derivative depends on both the quantification method and the metabolite of interest.
 
 <div id="derivatives" class="banner" onclick="toggleCollapse(this)">
   <span class="emoji"><i class="fa fa-folder-tree"></i></span>
@@ -34,9 +42,7 @@ HBCD MRS data are processed with [OSPREY-BIDS](https://osprey-bids.readthedocs.i
   <span class="arrow">▸</span>
 </div>
 <div class="collapsible-content">
-<pre class="folder-tree" style="font-size: 0.75em;">
-<span><a href="../../../help/resources/#how-to-read-file-trees"><i class="fa fa-circle-info"></i> How To Read File Trees →</a></span>
-
+<pre class="folder-tree" style="font-size: 0.8em;">
 hbcd/
 └── derivatives/
     └── osprey/
@@ -84,46 +90,55 @@ hbcd/
 </pre>
 </div>
 
-## Osprey MRS Output User Guide
+### Quantification Methods
+Metabolite concentrations are estimated relative to internal reference signals. Because the optimal reference for HBCD data has not yet been established, multiple quantification methods are provided (see [Harris et al., 2015](https://doi.org/10.1002/jmri.24903)). We recommend **tissue-corrected water-scaled concentrations** as the default for most analyses.
 
-The primary of outcome variables from MRS data processed through the Osprey pipeline are metabolite concentrations. The ISTHMUS acquisition generates four spectra, each modeled separately using linear combination modeling with inclusive basis sets (since most metabolites may contribute, at least minimally, to all spectra). Each spectrum provides optimal quantification for a different subset of metabolites as follows:
-
-<table class="compact-table-no-vertical-lines">
-<thead><tr><th>Spectrum</th><th>Best-Quantified Metabolites</th><th>Table Name (in <a href="../../../standards/structure/#tabulated-derivatives">tabulated pipeline derivatives</a>)
-</th></tr></thead>
-<tbody>
-<tr><td><b>Short-TE Unedited</b></td><td>tNAA, tCr, tCho, mI, Glx, Scyllo</td><td><code>img_osprey_unedited_A_TissCorrWaterScaled_Voxel_1_Basis_1</code></td>
-</tr>
-<tr><td><b>HERCULES Sum</b></td><td>NAA, Glu, Gln</td><td><code>img_osprey_HERCULES_sum_TissCorrWaterScaled_Voxel_1_Basis_1</code></td>
-</tr>
-<tr><td><b>HERCULES Diff1</b></td><td>GABA+</td><td><code>img_osprey_HERCULES_diff1_TissCorrWaterScaled_Voxel_1_Basis_1</code></td>
-</tr>
-<tr><td><b>HERCULES Diff2</b></td><td>GSH, Lac, NAAG, PE</td><td><code>img_osprey_HERCULES_diff2_TissCorrWaterScaled_Voxel_1_Basis_1</code></td>
-</tr>
-</tbody>
-</table>
-
-### Quantification Approaches
-MRS values are quantified relative to internal reference signals. Optimal reference for HBCD data has not yet been established, so several quantification methods are provided (see [Harris et al., 2015](https://doi.org/10.1002/jmri.24903)):
-
-<table class="compact-table-no-vertical-lines">
+<table class="compact-table-no-vertical-lines" width="100%">
 <thead>
-<tr><th>Method</th><th>Recommended Use</th></tr></thead>
+<tr>
+  <th>Quantification Method</th>
+  <th>Recommended Use</th>
+</tr>
+</thead>
 <tbody>
 <tr>
-  <td>Tissue-Corrected Water-Scaled Concentrations</td>
-  <td><i class="fa-solid fa-star" style="color: gold;"></i> <b>Recommended default</b> (<code>TissCorrWaterScaled</code> TSV files)</td>
+  <td><strong>Tissue-corrected water-scaled</strong></td>
+  <td><i class="fa-solid fa-star" style="color: #e9b824;"></i> <strong>Recommended default</strong> for most analyses (<code>tisscorrwaterscaled</code> tables)</td>
 </tr>
-<tr><td>Alpha-corrected variants</td><td>Use only for GABA+</td></tr>
+<tr>
+  <td>Alpha-corrected variants</td>
+  <td>Use only for GABA+ quantification</td>
+</tr>
 <tr>
   <td>Metabolite-to-creatine ratios</td>
-  <td>Values normalized to total creatine (tCr), relatively stable across lifespan. tCR is not present in CSF and should only be used for tissue-based analysis.</td>
+  <td>Use only for tissue-based analyses. Values are normalized to total creatine (tCr), which is absent from CSF</td>
 </tr>
-<tr><td>Unscaled model amplitudes</td><td>Do not use for analysis</td></tr>
+<tr>
+  <td>Unscaled model amplitudes</td>
+  <td>Do not use for analysis</td>
+</tr>
 </tbody>
 </table>
 
-## References 
+### Spectrum Selection by Metabolite
+
+The ISTHMUS acquisition generates four spectra, each modeled independently using linear combination modeling with an inclusive basis set to account for potential contributions from multiple metabolites. Each spectrum is optimal for quantifying a different subset of metabolites. The following table identifies the recommended spectrum for each metabolite and the corresponding data table for **tissue-corrected water-scaled concentrations** recommended for analysis above.
+ 
+<table class="table-no-vertical-lines">
+<thead><tr><th>Spectrum</th><th>Best-Quantified Metabolites</th><th>Table Name</th></tr></thead>
+<tbody>
+<tr><td>Short-TE Unedited</td><td>tNAA, tCr, tCho, mI, Glx, Scyllo</td><td><code>img_osprey_unedited_a_tisscorrwaterscaled_voxel_1_basis_1</code></td>
+</tr>
+<tr><td>HERCULES Sum</td><td>NAA, Glu, Gln</td><td><code>img_osprey_hercules_sum_tisscorrwaterscaled_voxel_1_basis_1</code></td>
+</tr>
+<tr><td>HERCULES Diff1</td><td>GABA+</td><td><code>img_osprey_hercules_diff1_tisscorrwaterscaled_voxel_1_basis_1</code></td>
+</tr>
+<tr><td>HERCULES Diff2</td><td>GSH, Lac, NAAG, PE</td><td><code>img_osprey_hercules_diff2_tisscorrwaterscaled_voxel_1_basis_1</code></td>
+</tr>
+</tbody>
+</table>
+
+---
 
 <div id="ref" class="banner" onclick="toggleCollapse(this)">
   <span class="emoji"><i class="fa-solid fa-book-open"></i></span>
@@ -151,3 +166,10 @@ MRS values are quantified relative to internal reference signals. Optimal refere
 
 
  
+<!-- generated by ISTHMUS acquisition. Each spectra is modeled separately using linear combination modeling with an inclusive basis set and is 
+optimal for quantifying a particular subset of metabolites -->
+<!-- Alternative quantification method outputs in the release data include:
+
+- **Alpha-corrected variants**: Use only for GABA+
+- **Metabolite-to-tCR (total creatine) ratios**:	Use for tissue-based analysis only (tCR not present in CSF)
+- **Unscaled model amplitudes**: Do not use for analysis -->
