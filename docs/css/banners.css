@@ -53,6 +53,11 @@
   margin-top: 8px; /* REQUIRED FOR SPACING BETWEEN BANNERS */
 }
 
+/* Space below a banner; stacked banners keep the 8px gap */
+.banner:not(:has(+ .banner)) {
+  margin-bottom: 16px;
+}
+
 /* =========================================================
    BANNER VARIANTS
 ========================================================= */

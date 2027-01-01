@@ -19,8 +19,6 @@
   <span class="emoji"><i class="fa-solid fa-table"></i></span>
   <span class="text">Links to <a href="../GLED-measures/">LED measure details</a> are provided in the table below. Also see <a href="../gled-dd.html">supplemental table</a>.</span>
 </div>
-<p></p>
-
 
 <table class="compact-table-no-vertical-lines">
 <thead>

@@ -126,15 +126,6 @@ The Transition in Care (TIC) variable in the Dynamic Participant Information dat
 
 
 
-
-
-
-
-
-
-
-
-
 <!-- 
 
 ##### Prenatal Exposure Thresholds
@@ -210,7 +201,7 @@ The thresholds below define when an instrument-specific report is considered pos
 </tbody> </table>
 <p>© Copyright 2025 by Elsevier. All rights reserved. Used/adapted with permission from <a href="https://doi.org/10.1016/j.dcn.2024.101494">Gurka et al. 2025</a></p>
 </div>
-<p></p> -->
+-->
 
 
 

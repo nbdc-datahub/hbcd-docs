@@ -55,7 +55,6 @@ LUCI NOTES:
 <span class="emoji"><i class="fas fa-exclamation-triangle"></i></span>
 <span class="text"><b>Upgrading from Release 2?</b>  All table names are now lower case and MRI derivative hash IDs have changed. Update any existing scripts before running them on Release 3 data. See <a href="#critical-name-changes">Critical Name Changes</a>.</span>
 </div>
-<p></p>
 
 <ul class="at-a-glance">
 <li><b>New datasets:</b> new study instruments datasets for existing measures. See <a href="#new-datasets">New Datasets</a>.</li>
@@ -550,7 +549,6 @@ The table below summarizes the number of participants with available derivatives
 <span class="emoji"><i class="fas fa-exclamation-triangle"></i></span>
 <span class="text">Users with existing scripts that reference derivative folder names, file names, or hash IDs from Release 2 should update these references when working with Release 3 data.</span>
 </div>
-<p></p>
 
 In addition to the new and removed/replaced tables described in [New Datasets](#new-datasets), two major naming updates were made for 3.0:
 

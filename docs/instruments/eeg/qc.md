@@ -115,7 +115,7 @@ To evaluate the impact of the StimTracker artifact on EEG derivatives, event-rel
 </div>
 <div class="collapsible-content">
 <img src="../images/mmn-artifact.jpeg" width="100%" height="auto" class="center">
-<p></p>
+
 <table class="compact-table-no-vertical-lines">
 <thead>
 <tr><th>Condition</th><th>ROI</th><th>Mean Amp Artifact (uV)</th><th>Mean Amp No Artifact (uV)</th><th>Delta (uV)</th><th>p Value</th><th>p Value Adj. (FDR)</th></tr>
@@ -131,7 +131,7 @@ To evaluate the impact of the StimTracker artifact on EEG derivatives, event-rel
 </tbody>
 </table>
 <i>Note:</i> Differences between means are presented for each artifact designation, as well as the difference between them (delta). P-values were calculated for the differences between means, and then FDR corrected.  Original and corrected p-values are presented.
-<p></p>
+
 <table class="compact-table-no-vertical-lines">
 <thead>
 <tr><th>Contrast</th><th>ROI</th><th>Mean Amp Artifact (uV)</th><th>Mean Amp No Artifact (uV)</th><th>Delta (uV)</th><th>p Value</th></tr>
@@ -172,7 +172,6 @@ To evaluate the impact of the StimTracker artifact on EEG derivatives, event-rel
     <img src="../images/fcz.png" style="width: 100%;">
   </div>
 </div>
-<p></p>
 
 <table class="compact-table-no-vertical-lines">
 <thead>

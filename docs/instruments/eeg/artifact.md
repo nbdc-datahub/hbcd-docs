@@ -62,7 +62,6 @@ To assess the artifact’s impact on EEG derivatives, ERPs were computed for eac
 ## MMN
 
 <img src="../images/mmn-artifact.jpeg" width="85%" height="auto" class="center">
-<p></p>
 <table class="compact-table-no-vertical-lines">
 <thead>
 <tr><th>Condition</th><th>ROI</th><th>Mean Amp Artifact (uV)</th><th>Mean Amp No Artifact (uV)</th><th>Delta (uV)</th><th>p Value</th><th>p Value Adj. (FDR)</th></tr>
@@ -114,7 +113,6 @@ Contrast</td></tr>
     <img src="../images/fcz.png" style="width: 100%;">
   </div>
 </div>
-<p></p>
 
 <table class="compact-table-no-vertical-lines">
 <thead>

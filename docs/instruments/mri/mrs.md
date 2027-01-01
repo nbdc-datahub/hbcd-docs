@@ -23,7 +23,7 @@ Full protocols, sequence installation, and operation instructions are available 
 
 HBCD MRS data are processed with [OSPREY-BIDS](https://osprey-bids.readthedocs.io/en/latest/index.html), a customized automated pipeline based on OSPREY ([Oeltzschner et al., 2020](https://doi.org/10.1016/j.jneumeth.2020.108827); [Zöllner et al., 2023](https://doi.org/10.1007/s10916-023-01969-6)).
 
-<div id="derivatives" class="banner" onclick="toggleCollapse(this)" style="background-color: #dcd8fb;">
+<div id="derivatives" class="banner" onclick="toggleCollapse(this)">
   <span class="emoji"><i class="fa fa-folder-tree"></i></span>
   <span class="text-with-link">
 <span class="text">OSPREY-BIDS Derivatives</span>

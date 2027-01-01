@@ -260,8 +260,6 @@ The Child Opportunity Index (COI) 3.0 is a composite index of neighborhood condi
 </table>
 </div>
 
-<p></p>
-
 ##### Key Reference
 <div class="references"> 
 <p><a href="https://urldefense.com/v3/__http://diversitydatakids.org__;!!Mih3wA!EpVTB9LMtTc2M41bAhf1JjoFfZ5Dr9N1J7o2i7kVRkIuAyvSy9ILZwGp0ZJHJ-fdgvZiZ5Z9Tge3moK5dBS3qQ$">diversitydatakids.org</a>. (2025, July 24). Child Opportunity Index 3.0–2023 Census Tract Data. Retrieved from <a href="https://www.diversitydatakids.org/research-library/child-opportunity-index-30-2023-census-tract-data">https://www.diversitydatakids.org/research-library/child-opportunity-index-30-2023-census-tract-data</a></p>  
@@ -407,7 +405,6 @@ Number of jobs and job density (number of jobs per square mile of land area) are
 </tbody>
 </table>
 </div>
-<p></p>
 
 ##### Key Reference
 <div class="references"> 
@@ -525,8 +522,6 @@ The Minority Health Index is a data resource developed jointly by the Centers fo
 </tbody>
 </table>
 </div>
-
-<p></p>
 
 ##### Key Reference
 <div class="references"> 
@@ -775,8 +770,6 @@ Measures from the PLACES dataset are available for participants’ addresses at 
 </tbody>
 </table>
 </div>
-
-<p></p>
 
 ##### Key Reference
 <div class="references"> 
@@ -1220,7 +1213,6 @@ SVI data for the year 2022 indicates the relative vulnerability of every U.S. ce
 </tbody>
 </table>
 </div>
-<p></p>
 
 ##### Key Reference
 <div class="references"> 
@@ -1465,7 +1457,6 @@ A compilation of a comprehensive global dataset on soil contamination by arsenic
 </tbody>
 </table>
 </div>
-<p></p>
 
 ##### Key Reference
 <div class="references"> 

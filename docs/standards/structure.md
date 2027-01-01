@@ -156,7 +156,7 @@ One of the key difference between these file types is that TSV/CSV file types st
   <b>It is therefore critical that you specify column types during import</b>, particularly data type (<code>type_data</code>), using the accompanying metadata. See <a href="../../help/resources/#nbdctools">NBDCtools</a> for available functions to automate this process (e.g. <a href="https://software.nbdc-datahub.org/NBDCtools/reference/read_dsv_formatted.html"><code>read_dsv_formatted()</code></a> for R users).
 </p>
 </div>
-<p></p>
+
 
 
 ### Shadow matrices
@@ -277,8 +277,6 @@ hbcd/
     │ <span class="hashtag"># MRS</span>
     └── osprey/
 </pre>
-<p></p>
-
 
 ### Concatenated Data
 
@@ -359,4 +357,4 @@ The following domains/instruments have additional unique shadow matrix values us
 </tbody>
 </table>
 </div>
-<p></p> -->
+-->

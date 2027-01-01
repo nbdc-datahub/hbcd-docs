@@ -39,7 +39,6 @@ EEG release data include the following:
 <div class="collapsible-content">
 <p>BIDS conversion was performed with the <a href="https://github.com/aces/eeg2bids">EEG2BIDS Wizard</a>, a custom MATLAB application for HBCD EEG data management and formatting, installed at all HBCD sites. After each EEG session, raw data are uploaded to the Wizard, which converts them to the BIDS standard.</p>
 </div>
-<p></p>
 
 Each participant’s BIDS `eeg/` folder contains task-specific .set and .fdt EEG recordings, along with channel metadata (*channels* and *events* TSV files). Electrodes are placed on either the head or chest (*acq-eeg/ecg*) and electrode placement information is stored in *electrodes* TSV files accompanied by *coordsystem* JSON files that define the Cartesian coordinates. Finally, the `sourcedata/` subfolder includes impedance measurements (*impedances* JSON) used to ensure good electrode contact and task *eventlogs* txt files describing stimulus presentation timing.
 

@@ -27,14 +27,10 @@
   See the <a href="changelog/release-notes/">Release Notes</a> for information on the latest release.
 </p>
 
-<p></p>
-
 <p style="text-align: center; font-size: 1.1em; max-width: 900px; margin: 0 auto;">
   Visit the central HBCD Study website 
   (<a href="https://hbcdstudy.org/">hbcdstudy.org</a>) for comprehensive information about the study and resulting publications.
 </p>
-
-<p></p>
 
 <p align="center">
 <a href="https://nbdc-splash-beta.lassoinformatics.com/hbcd-study" class="button-link" style="justify-content: center;">HBCD Study on NBDC Data Hub →

@@ -134,7 +134,6 @@ Diffusion MRI data are preprocessed through [QSIPrep](https://qsiprep.readthedoc
 <a href="../../../help/resources/#how-to-read-file-trees"><i style="color: #199bd6; margin-right: 4px;" class="fa fa-circle-info"></i> How To Read File Trees →</a>
 </pre>
 </div>
-<p></p>
 
 #### QSIRecon-DSIStudio - *Diffusion Tensor Imaging (DTI)*
 DSI Studio models diffusion with a 3D Gaussian distribution of water displacements. Key outputs include fractional anisotropy (FA), i.e. anisotropic diffusion (typically higher in white matter bundles with dense, parallel fibers) and mean diffusivity (MD), i.e. directionally averaged apparent diffusion coefficient (inversely related to cellular membrane density) (<a href="https://doi.org/10.1016/S0006-3495(94)80775-1">Basser 1994</a>).
@@ -254,7 +253,6 @@ hbcd/
 </tbody>
 </table>
 </div>
-<p></p>
 
 <!-- Diffusion Kurtosis Imaging (DKI)-->
 #### QSIRecon-DIPYDKI - *Diffusion Kurtosis Imaging (DKI)*
@@ -347,7 +345,6 @@ DKI extends DTI to capture non-Gaussian diffusion. The main metric is mean kurto
 </tbody>
 </table>
 </div>
-<p></p>
 
 <!-- TORTOISE -->
 #### QSIRecon-TORTOISE - *Mean Apparent Propagator MRI (MAP-MRI)*
@@ -499,8 +496,6 @@ MAP-MRI Extends DTI by estimating the full spatial probability distribution (pro
 </tbody>
 </table>
 </div>
-<p></p>
-
 
 #### ModelArrayIO
 Mass-univariate statistical modeling for large neuroimaging datasets, or [ModelArrayIO](https://modelarrayio.readthedocs.io/en/latest/), is a Python package that converts neuroimaging file formats to HDF5 (`.h5`) for compatibility with the [ModelArray R package](https://github.com/ModelArray/ModelArray). For HBCD diffusion data, ModelArrayIO is used as a downstream aggregation step, converting subject-level MRI scalar maps across QSIRecon reconstruction methods into cohort-level arrays. This enables efficient, large-scale statistical analyses via ModelArray without having to load individual subject files. See the [HBCD Processing Documentation 3.0](https://hbcd-cbrain-processing.readthedocs.io/release_3.0/modelarrayio.html#qsirecon-modelarrayio) for processing, paramater, and execution details.

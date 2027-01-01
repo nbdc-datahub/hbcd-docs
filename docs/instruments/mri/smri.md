@@ -6,23 +6,21 @@
 
 ## Protocol
 
-<p>
 <div class="banner">
 <span class="emoji"><i class="fa-regular fa-lightbulb"></i></span>
 <span class="text">See <a href="https://hbcdsequences.readthedocs.io">HBCD Study MRI Protocols</a> for full protocols and sequence installation, and operation instructions.</span>
 </div>
-</p>
 
 {{ instrument_description(instruments.smri) }}
 
 ## Processing
-<div class="banner" style="margin-bottom: 1em;"> <span class="emoji"><i class="fa-solid fa-circle-info"></i><i class="fa fa-person-cane"></i></span> <span class="text">See the {{ hbcd_processing_site }} for full pipeline configuration and processing details.</span> </div>
+<div class="banner" style="margin-bottom: 1em;"> <span class="emoji"><i class="fa-solid fa-circle-info"></i></span> <span class="text">See the {{ hbcd_processing_site }} for full pipeline configuration and processing details.</span> </div>
 
 ### File selection for processing
 Processing uses both T1w and T2w scans when both are available and meet raw data quality control (QC) criteria. Scans must pass overall QC (`QC`=1) and meet certain thresholds for motion and SNR - see the QC Selection Information section for BIBSNet in the [HBCD Processing Documentation 3.0](https://hbcd-cbrain-processing.readthedocs.io/release_3.0/tools/bibsnet.html#quality-control-selection-information) for reference. When multiple eligible T1w or T2w scans are available, the scan with the best quality is selected for each modality. 
 
 ### Anatomical scan requirements
-All sessions with at least one anatomical scan (T1w or T2w) are processed through **BIBSNet**, regardless of visit or participant age. To proceed to **Infant fMRIPrep → XCP-D** processing, sessions must meet additional anatomical scan requirements, which vary by visit and surface reconstruction method ([M-CRIB-S or infant FreeSurfer](#m-crib-s-freesurfer)):
+All sessions with at least one anatomical scan (T1w or T2w) are processed through **BIBSNet**, regardless of visit or participant age. To proceed to **Infant fMRIPrep → XCP-D** processing, sessions must meet additional anatomical scan requirements, which vary by visit and surface reconstruction method ([M-CRIB-S or infant FreeSurfer](#m-crib-s-infant-freesurfer)):
 
 <div class="table-title">Minimum Anatomical Scan Requirements by Surface Reconstruction Method</div>
 <table class="table-no-vertical-lines" width="100%">
@@ -77,7 +75,7 @@ All sessions with at least one anatomical scan (T1w or T2w) are processed throug
 
 [MRIQC](https://mriqc.readthedocs.io/en/latest/about.html) extracts image quality metrics (IQMs) for each T1w/T2w and functional BOLD run and generates visual `.html` reports. The [BME-X](https://brain-mri-enhancement.readthedocs.io/) pipeline performs motion correction, resolution enhancement, denoising, and harmonization of MR images.
 
-<div id="mriqc" class="banner" onclick="toggleCollapse(this)" style="background-color: #dcd8fb;">
+<div id="mriqc" class="banner" onclick="toggleCollapse(this)">
   <span class="emoji"><i class="fa fa-folder-tree"></i></span><span class="text-with-link">
 <span class="text">MRIQC & BME-X Derivatives</span><a class="anchor-link" href="#mriqc" title="Copy link">  <i class="fa-solid fa-link"></i></a></span>
   <span class="arrow">▸</span></div>
@@ -88,9 +86,7 @@ hbcd/
     ├── mriqc/                            
     │   ├── sub-[ID]/
     │   │   └── ses-[V0X]/
-    │   │       ├── anat/
-    │   │       │   └── sub-[ID]_ses-[V0X]_run-[X]_<span class="var">{T1w|T2w}</span>.json
-    │   │       └── func/
+    │   │       └── anat/
     │   │           └── sub-[ID]_ses-[V0X]_run-[X]_<span class="var">{T1w|T2w}</span>.json
     │   └── sub-[ID]_ses-[V0X]_run-[X]_<span class="var">{T1w|T2w}</span>.html
     │
@@ -98,8 +94,10 @@ hbcd/
         └── sub-[ID]/
             └── ses-[V0X]/
                 └── anat/
-                    ├── sub-[ID]_ses-[V0X]_run-[X]_<span class="var">(desc-{enhanced|preproc}_)</span><span class="var">{T1w|T2w}</span>.nii.gz <span class="hashtag">(+JSON)</span>
-                    └── sub-[ID]_ses-[V0X]_run-[X]_space-<span class="var">{T1w|T2w}</span>_desc-brain_mask.nii.gz <span class="hashtag">(+JSON)</span>
+                    ├── sub-[ID]_ses-[V0X]_run-[X]_desc-<span class="var">{enhanced|preproc}</span>_<span class="var">{T1w|T2w}</span>.nii.gz <span class="hashtag">(+JSON)</span>
+                    ├── sub-[ID]_ses-[V0X]_run-[X]_space-<span class="var">{T1w|T2w}</span>_desc-brain_mask.nii.gz <span class="hashtag">(+JSON)</span>
+                    └── sub-[ID]_ses-[V0X]_run-[X]_<span class="var">{T1w|T2w}</span>.nii.gz <span class="hashtag">(+JSON)</span>
+
 
 <span><a href="../../../help/resources/#how-to-read-file-trees"><i class="fa fa-circle-info"></i> How To Read File Trees →</a></span>
 </pre>
@@ -107,9 +105,9 @@ hbcd/
 
 ### BIBSNet
 
-BIBSNet is a deep learning model optimized for infant MRI brain tissue segmentation (<a href="https://doi.org/10.1101/2023.03.22.533696">Hendrickson et al. 2024</a>). The <a href="https://bibsnet.readthedocs.io/en/latest/">BIBSNet pipeline</a> generates native-space brain segmentations and brain masks (as well as <code>volumes.tsv</code> files with ROI volume statistics), which are fed into Infant fMRIPrep for use in anatomical preprocessing and surface reconstruction.
+BIBSNet is a deep learning model optimized for infant MRI brain tissue segmentation (<a href="https://doi.org/10.1016/j.dcn.2026.101706">Hendrickson et al. 2024</a>). The <a href="https://bibsnet.readthedocs.io/en/latest/">BIBSNet pipeline</a> generates native-space brain segmentations and brain masks (as well as <code>volumes.tsv</code> files with ROI volume statistics), which are fed into Infant fMRIPrep for use in anatomical preprocessing and surface reconstruction.
 
-<div id="bibsnet-derivs" class="banner" onclick="toggleCollapse(this)" style="background-color: #f0dcfb;">
+<div id="bibsnet-derivs" class="banner" onclick="toggleCollapse(this)">
   <span class="emoji"><i class="fa fa-folder-tree"></i></span><span class="text-with-link">
 <span class="text">BIBSNet Derivatives</span><a class="anchor-link" href="#bibsnet-derivs" title="Copy link">
   <i class="fa-solid fa-link"></i></a></span><span class="arrow">▸</span></div>
@@ -133,7 +131,7 @@ hbcd/
 
 M-CRIB-S and Infant FreeSurfer are available surface reconstruction methods supported by Infant fMRIPrep, optimized for different age ranges (see table under [Anatomical scan requirements](#anatomical-scan-requirements)). The derivative folders provided in the release are generated from the [intermediate FreeSurfer-like folders](https://nibabies.readthedocs.io/en/latest/outputs.html#surface-reconstruction) produced by Infant fMRIPrep during surface reconstruction. When M-CRIB-S is used, Infant fMRIPrep still creates a FreeSurfer-structured folder containing the M-CRIB-S results mapped to the standard <a href="https://surfer.nmr.mgh.harvard.edu/fswiki/ReconAllOutputFiles">recon-all</a> layout; these appear in the release under <code>freesurfer-d902942d/</code>.
 
-<div id="fs" class="banner" onclick="toggleCollapse(this)" style="background-color: #f0dcfb;">
+<div id="fs" class="banner" onclick="toggleCollapse(this)">
   <span class="emoji"><i class="fa fa-folder-tree"></i></span><span class="text-with-link">
 <span class="text">Infant FreeSurfer Source Directories</span><a class="anchor-link" href="#fs" title="Copy link">
   <i class="fa-solid fa-link"></i></a></span><span class="arrow">▸</span></div>
@@ -179,7 +177,7 @@ hbcd/
 </pre>
 </div>
 
-<div id="mcribs" class="banner" onclick="toggleCollapse(this)" style="background-color: #f0dcfb;">
+<div id="mcribs" class="banner" onclick="toggleCollapse(this)">
   <span class="emoji"><i class="fa fa-folder-tree"></i></span>
   <span class="text-with-link">
 <span class="text">M-CRIB-S Source Directories</span>

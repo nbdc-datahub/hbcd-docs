@@ -47,7 +47,7 @@ T1w and T2w images are denoised, bias-corrected, and normalized to the MNI Infan
 </ul>
 </div>
 
-<div id="nibabies-derivs" class="banner" onclick="toggleCollapse(this)" style="background-color: #f0dcfb;">
+<div id="nibabies-derivs" class="banner" onclick="toggleCollapse(this)">
   <span class="emoji"><i class="fa fa-folder-tree"></i></span>
   <span class="text-with-link">
   <span class="text">Infant fMRIPrep Derivatives</span>
@@ -173,7 +173,7 @@ For each BOLD run, XCP-D performs a series of cleanup and quality-control steps:
 </ul>
 </div>
 
-<div id="xcpd-derivs" class="banner" onclick="toggleCollapse(this)" style="background-color: #f0dcfb;">
+<div id="xcpd-derivs" class="banner" onclick="toggleCollapse(this)">
   <span class="emoji"><i class="fa fa-folder-tree"></i></span>
   <span class="text-with-link">
 <span class="text">XCP-D Derivatives</span>
@@ -248,7 +248,7 @@ XCP-D-ModelArrayIO outputs include cohort-level HDF5 arrays for:
 - Functional maps (ALFF, ReHo)
 - Resting-state functional connectivity
 
-<div id="modelarray" class="banner" onclick="toggleCollapse(this)" style="background-color: #f0dcfb;">
+<div id="modelarray" class="banner" onclick="toggleCollapse(this)">
   <span class="emoji"><i class="fa fa-folder-tree"></i></span>
   <span class="text-with-link">
 <span class="text">ModelArrayIO Derivatives</span>

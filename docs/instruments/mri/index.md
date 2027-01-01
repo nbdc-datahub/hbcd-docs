@@ -98,7 +98,6 @@ MRI and MRS release data includes:
 </tbody>
 </table>
 </div>
-<p></p>
 
 Each participant/session folder within `rawdata/` contains raw imaging data organized into modality-specific subfolders (`anat/`, `func/`, etc.), with filenames encoding acquisition details (task, direction, run, etc.).
 
