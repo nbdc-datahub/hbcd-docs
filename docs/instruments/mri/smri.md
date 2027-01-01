@@ -52,7 +52,7 @@ All sessions with at least one anatomical scan (T1w or T2w) are processed throug
     <strong>M-CRIB-S</strong><br>
     <small><i>T2w-based method for neonates</i></small>
   </td>
-  <td style="white-space: nowrap;"><code>hash-d902942d</code></td>
+  <td style="white-space: nowrap;"><a href="https://hbcd-cbrain-processing.readthedocs.io/release_3.0/tools/nibabies-26.0.1-d902942d.html">hash-d902942d</a></td>
   <td style="text-align: center;">T2w</td>
   <td style="text-align: center;">&mdash;</td>
   <td style="text-align: center;">&mdash;</td>
@@ -63,7 +63,7 @@ All sessions with at least one anatomical scan (T1w or T2w) are processed throug
     <strong>Infant FreeSurfer</strong><br>
     <small><i>T1w-based method for infants aged 0–2 years</i></small>
   </td>
-  <td style="white-space: nowrap;"><code>hash-364caa63</code></td>
+  <td style="white-space: nowrap;"><a href="https://hbcd-cbrain-processing.readthedocs.io/release_3.0/tools/nibabies-26.0.1-364caa63.html">hash-364caa63</a></td>
   <td style="text-align: center; white-space: nowrap;">T1w + T2w</td>
   <td style="text-align: center; white-space: nowrap;">T1w + T2w</td>
   <td style="text-align: center;">T1w</td>
@@ -71,7 +71,6 @@ All sessions with at least one anatomical scan (T1w or T2w) are processed throug
 </tr>
 </tbody>
 </table>
-
 
 ## Derivatives
 ### QC pipelines: MRIQC & BME-X
@@ -99,9 +98,8 @@ hbcd/
         └── sub-[ID]/
             └── ses-[V0X]/
                 └── anat/
-                    ├── sub-[ID]_ses-[V0X]_run-[X]_desc-<span class="var">{enhanced|preproc}</span>_<span class="var">{T1w|T2w}</span>.nii.gz <span class="hashtag">(+JSON)</span>
-                    ├── sub-[ID]_ses-[V0X]_run-[X]_space-<span class="var">{T1w|T2w}</span>_desc-brain_mask.nii.gz <span class="hashtag">(+JSON)</span>
-                    └── sub-[ID]_ses-[V0X]_run-[X]_<span class="var">{T1w|T2w}</span>.nii.gz <span class="hashtag">(+JSON)</span>
+                    ├── sub-[ID]_ses-[V0X]_run-[X]_<span class="var">(desc-{enhanced|preproc}_)</span><span class="var">{T1w|T2w}</span>.nii.gz <span class="hashtag">(+JSON)</span>
+                    └── sub-[ID]_ses-[V0X]_run-[X]_space-<span class="var">{T1w|T2w}</span>_desc-brain_mask.nii.gz <span class="hashtag">(+JSON)</span>
 
 <span><a href="../../../help/resources/#how-to-read-file-trees"><i class="fa fa-circle-info"></i> How To Read File Trees →</a></span>
 </pre>
@@ -134,21 +132,6 @@ hbcd/
 ### M-CRIB-S & Infant FreeSurfer
 
 M-CRIB-S and Infant FreeSurfer are available surface reconstruction methods supported by Infant fMRIPrep, optimized for different age ranges (see table under [Anatomical scan requirements](#anatomical-scan-requirements)). The derivative folders provided in the release are generated from the [intermediate FreeSurfer-like folders](https://nibabies.readthedocs.io/en/latest/outputs.html#surface-reconstruction) produced by Infant fMRIPrep during surface reconstruction. When M-CRIB-S is used, Infant fMRIPrep still creates a FreeSurfer-structured folder containing the M-CRIB-S results mapped to the standard <a href="https://surfer.nmr.mgh.harvard.edu/fswiki/ReconAllOutputFiles">recon-all</a> layout; these appear in the release under <code>freesurfer-d902942d/</code>.
-
-<table class="table-no-vertical-lines">
-<thead> <tr> <th>Method</th> <th>Derivatives Hash</th> <th>Description</th> <th>Visits</th> </tr> </thead>
-<tbody>
-<tr>
-<td>M-CRIB-S</td>
-<td><a href="https://hbcd-cbrain-processing.readthedocs.io/release_3.0/tools/nibabies-26.0.1-d902942d.html">hash-d902942d</a></td>
-<td>T2w-based method for neonates</td>
-<td>V02 only</td>
-</tr> <tr>
-<td>Infant FreeSurfer</td>
-<td><a href="https://hbcd-cbrain-processing.readthedocs.io/release_3.0/tools/nibabies-26.0.1-364caa63.html">hash-364caa63</a></td> <td>T1w-based method for infants 0-2 years old</td>
-<td>All</td>
-</tr> </tbody>
-</table>
 
 <div id="fs" class="banner" onclick="toggleCollapse(this)" style="background-color: #f0dcfb;">
   <span class="emoji"><i class="fa fa-folder-tree"></i></span><span class="text-with-link">
