@@ -22,9 +22,7 @@
 Processing uses both T1w and T2w scans when both are available and meet raw data quality control (QC) criteria. Scans must pass overall QC (`QC`=1) and meet certain thresholds for motion and SNR - see the QC Selection Information section for BIBSNet in the [HBCD Processing Documentation 3.0](https://hbcd-cbrain-processing.readthedocs.io/release_3.0/tools/bibsnet.html#quality-control-selection-information) for reference. When multiple eligible T1w or T2w scans are available, the scan with the best quality is selected for each modality. 
 
 ### Anatomical scan requirements
-All sessions with at least one anatomical scan (T1w or T2w) are processed through **BIBSNet**, regardless of visit or participant age.
-
-To proceed to **Infant fMRIPrep → XCP-D** processing, sessions must meet additional anatomical scan requirements, which vary by visit and surface reconstruction method ([M-CRIB-S or infant FreeSurfer](#m-crib-s-freesurfer)):
+All sessions with at least one anatomical scan (T1w or T2w) are processed through **BIBSNet**, regardless of visit or participant age. To proceed to **Infant fMRIPrep → XCP-D** processing, sessions must meet additional anatomical scan requirements, which vary by visit and surface reconstruction method ([M-CRIB-S or infant FreeSurfer](#m-crib-s-freesurfer)):
 
 <div class="table-title">Minimum Anatomical Scan Requirements by Surface Reconstruction Method</div>
 <table class="compact-table-no-vertical-lines" width="100%">
@@ -73,7 +71,6 @@ To proceed to **Infant fMRIPrep → XCP-D** processing, sessions must meet addit
 </tr>
 </tbody>
 </table>
-<small><i>— indicates that the surface reconstruction method is not applicable at that visit.</i></small>
 
 ## BIBSNet
 
