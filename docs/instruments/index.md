@@ -457,7 +457,7 @@ The **Tabular Imaging** domain includes tabulated pipeline derivatives, QC metri
 </tr>
 <tr>
 <td rowspan="3"><strong>All</strong></td>
-  <td><a href="mri/#mri-scanner-information">MRI Scanner Information</a></td>
+  <td><a href="mri/mri-forms/#mri-scanner-information">MRI Scanner Information</a></td>
   <td>Scanner information</td>
   <td style="white-space: nowrap;"><code>mri_gd_info</code></td>
 </tr>

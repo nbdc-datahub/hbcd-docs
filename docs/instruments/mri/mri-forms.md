@@ -8,6 +8,22 @@
 
 # Pre-Scan Questionnaire & MRI Summary Forms
 
+
+## MRI Scanner Information
+
+<table class="table-no-vertical-lines readme-intro">
+<tbody>
+<tr><td>Name</td><td>MRI Scanner Information</td><tr>
+<tr><td>Table Name</td><td><code>mri_gd_info</code></td><tr>
+<tr><td>Construct</td><td>Scanner Information</td><tr>
+<tr><td>Type</td><td>Derived Data</td><tr>
+</tbody>
+</table>
+
+MRI scanner information is now provided in a single location, combined across participants within the `mri_gd_info` table. This includes scanner manufacturer, model, software, and serial_number. This data is sourced from the raw BIDS data, where scanner information is stored within imaging file JSONs and the session-level SCANS TSV files.
+
+---
+
 ## MRI Scan Session & Data Summary Forms
 
 {{ readme_summary(instruments.mri_forms) }}
@@ -39,9 +55,6 @@
 ---
 
 {{ instrument_description(instruments.prescan_q) }}
-
-
-
 
 
 

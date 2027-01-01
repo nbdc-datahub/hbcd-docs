@@ -266,11 +266,6 @@ Data are flagged for manual review based on automated QC results using multivari
 
 ---
 
-## Post-processing QC Analysis
-
-
----
-
 ## Where to find QC data in release
 
 MR quality control (QC) is performed at multiple stages of data processing. The release includes the following QC metrics, reports, and manual review results, displayed below in roughly chronological order (from raw data QC to group-level analyses provided in the release documentation):

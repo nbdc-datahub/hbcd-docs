@@ -177,6 +177,4 @@ hbcd/
     └── osprey/
 </pre>
 
-## MRI Scanner Information
-MRI scanner information is now provided in a single location, combined across participants within the `mri_gd_info` table. This includes scanner manufacturer, model, software, and serial_number. This data is sourced from the raw BIDS data, where scanner information is stored within imaging file JSONs and the session-level SCANS TSV files.
 
