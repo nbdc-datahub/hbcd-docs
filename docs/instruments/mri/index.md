@@ -1,6 +1,4 @@
-# Release Data & MR Protocols
-
-## MR Protocols
+# Imaging Release Data & Protocols
 
 HBCD includes magnetic resonance imaging (**MRI**) and spectroscopy (**MRS**) data acquired as part of a comprehensive pediatric neuroimaging protocol, meticulously designed to overcome technical challenges of imaging early in life. All modalities are acquired during visits V02-V04, V06, V08, and V10-V14.
 

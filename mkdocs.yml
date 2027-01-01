@@ -57,9 +57,8 @@ nav:
     - Data Structure: standards/structure.md
     - Metadata & Variable Names: standards/metadata.md
     - Age Variables: instruments/agevariables.md
-    - Processing Pipelines: standards/processing/index.md    
-    - Processing & Derivative Standards: standards/processing/pipelines.md    
-
+    - Processing Pipelines: standards/processing/index.md
+    - Processing & Derivative Standards: standards/processing/standards.md
   - Study Measures:
     - Study Protocol: instruments/protocol.md
     - Search All: instruments/index.md
@@ -156,7 +155,7 @@ nav:
                 - Video Resting State: instruments/eeg/tasks/rs.md
 
         - Magnetic Resonance Imaging:
-            - MR Protocols & Release Data: instruments/mri/index.md
+            - Release Data & Protocols: instruments/mri/index.md
             - Quality Control: instruments/mri/qc.md
             - Derivatives Guide: instruments/mri/derivatives-guide.md
             - Pre-Scan Questionnaire & Forms: instruments/mri/mri-forms.md
