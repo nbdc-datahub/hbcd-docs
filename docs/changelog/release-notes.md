@@ -555,7 +555,7 @@ The table below summarizes the number of participants with available derivatives
 In addition to the new and removed/replaced tables described in [New Datasets](#new-datasets), two major naming updates were made for 3.0:
 
 ##### Case Changes
-All table names were updated to include only lower case letters. This impacted 45 EEG and Imaging table names: see 2.1 and corresponding 3.0 table names in [3.0-Updated_Table_Names-Change_in_Cas.csv](../resources/3.0-Updated_Table_Names-Change_in_Case.csv).
+All table names were updated to include only lower case letters. This impacted 45 EEG and Imaging table names: see 2.1 and corresponding 3.0 table names in [3.0-Updated_Table_Names-Change_in_Case.csv](../resources/3.0-Updated_Table_Names-Change_in_Case.csv).
 
 ##### EEG
 The `acq-eeg` label was added to HBCD-MADE `ERPSummaryStats` derivatives, so in addition to the changes to lower case, the file names from Release 2 → Release 3 are:

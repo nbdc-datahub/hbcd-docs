@@ -4,85 +4,76 @@
 {{ data_warning(instruments.smri) }}
 {{ issues_banner() }}
 
-## Overview & Acquisition
+## Protocol
+
+<p>
+<div class="banner">
+<span class="emoji"><i class="fa-regular fa-lightbulb"></i></span>
+<span class="text">See <a href="https://hbcdsequences.readthedocs.io">HBCD Study MRI Protocols</a> for full protocols and sequence installation, and operation instructions.</span>
+</div>
+</p>
 
 {{ instrument_description(instruments.smri) }}
 
-## Processing & File Selection
+## Processing
 <div class="banner" style="margin-bottom: 1em;"> <span class="emoji"><i class="fa-solid fa-circle-info"></i><i class="fa fa-person-cane"></i></span> <span class="text">See the {{ hbcd_processing_site }} for full pipeline configuration and processing details.</span> </div>
 
-### Scan eligibility and selection
-When multiple eligible T1w or T2w scans are available, the scan with the best quality is selected for each modality. Scans must meet both of the following raw data quality control (QC) criteria (see {{ hbcd_processing_site }} for full configuration details):
-
- <table class="table-no-vertical-lines">
-  <thead>
-    <tr>
-      <th>QC criterion</th>
-      <th>Field</th>
-      <th>Requirement</th>
-    </tr>
-  </thead>
-  <tbody>
-    <tr>
-      <td>Passing overall QC</td>
-      <td><code>QC</code></td>
-      <td>= 1</td>
-    </tr>
-    <tr>
-      <td>Low motion</td>
-      <td><code>QU_motion</code></td>
-      <td>&lt; 2.01</td>
-    </tr>
-    <tr>
-      <td>Automated motion QC score for sMRI</td>
-      <td><code>aqc_motion</code></td>
-      <td>&lt; 10000</td>
-    </tr>
-    <tr>
-      <td>SNR ratio of image intensity within the brain mask</td>
-      <td><code>brain_SNR</code></td>
-      <td>&gt; -1000</td>
-    </tr>
-  </tbody>
-</table>
+### File selection for processing
+Processing uses both T1w and T2w scans when both are available and meet raw data quality control (QC) criteria. Scans must pass overall QC (`QC`=1) and meet certain thresholds for motion and SNR - see the QC Selection Information section for BIBSNet in the [HBCD Processing Documentation 3.0](https://hbcd-cbrain-processing.readthedocs.io/release_3.0/tools/bibsnet.html#quality-control-selection-information) for reference. When multiple eligible T1w or T2w scans are available, the scan with the best quality is selected for each modality. 
 
 ### Anatomical scan requirements
-**Processing uses both T1w and T2w scans when both are available and meet the QC criteria.** Processing with a single anatomical modality is supported only when it meets the minimum requirements for the visit and surface reconstruction method used within Infant fMRIPrep (see [M-CRIB-S & FreeSurfer](#m-crib-s-freesurfer) section below).
+All sessions with at least one anatomical scan (T1w or T2w) are processed through **BIBSNet**, regardless of visit or participant age.
 
-<table class="compact-table-no-vertical-lines" width="100%"> 
-<caption>Minimum anatomical scan requirements by visit and surface reconstruction method</caption>
+To proceed to **Infant fMRIPrep → XCP-D** processing, sessions must meet additional anatomical scan requirements, which vary by visit and surface reconstruction method ([M-CRIB-S or infant FreeSurfer](#m-crib-s-freesurfer)):
+
+<div class="table-title">Minimum Anatomical Scan Requirements by Surface Reconstruction Method</div>
+<table class="compact-table-no-vertical-lines" width="100%">
 <thead>
 <tr>
-<th>Surface reconstruction method</th>
-<th>Derivatives hash ID</th>
-<th>V02</th>
-<th>V03</th>
-<th>V04</th>
-<th>V06</th>
+  <th rowspan="2" style="vertical-align: middle;">
+    Surface Reconstruction Method
+  </th>
+  <th rowspan="2" style="vertical-align: middle; white-space: nowrap;">
+    Derivatives Hash ID
+  </th>
+  <th colspan="4" scope="colgroup"
+      style="text-align: center; border-bottom: 1px solid #ccc;">
+    Required Scans by Visit
+  </th>
+</tr>
+<tr>
+  <th scope="col" style="text-align: center; width: 12%;">V02</th>
+  <th scope="col" style="text-align: center; width: 12%;">V03</th>
+  <th scope="col" style="text-align: center; width: 12%;">V04</th>
+  <th scope="col" style="text-align: center; width: 12%;">V06</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td><strong>M-CRIB-S</strong> <i>(T2w-based method for neonates)</i></td>
-<td><code>hash-d902942d</code></td>
-<td>T2w</td>
-<td>-</td>
-<td>-</td>
-<td>-</td>
+  <td>
+    <strong>M-CRIB-S</strong><br>
+    <small><i>T2w-based method for neonates</i></small>
+  </td>
+  <td style="white-space: nowrap;"><code>hash-d902942d</code></td>
+  <td style="text-align: center;">T2w</td>
+  <td style="text-align: center;">&mdash;</td>
+  <td style="text-align: center;">&mdash;</td>
+  <td style="text-align: center;">&mdash;</td>
 </tr>
 <tr>
-<td><strong>Infant FreeSurfer</strong> <i>(T1w-based method for infants 0-2 years old)</i></td>
-<td><code>hash-364caa63</code></td>
-<td>T1w and T2w</td>
-<td>T1w and T2w</td>
-<td>T1w</td>
-<td>T1w</td>
+  <td>
+    <strong>Infant FreeSurfer</strong><br>
+    <small><i>T1w-based method for infants aged 0–2 years</i></small>
+  </td>
+  <td style="white-space: nowrap;"><code>hash-364caa63</code></td>
+  <td style="text-align: center; white-space: nowrap;">T1w + T2w</td>
+  <td style="text-align: center; white-space: nowrap;">T1w + T2w</td>
+  <td style="text-align: center;">T1w</td>
+  <td style="text-align: center;">T1w</td>
 </tr>
 </tbody>
 </table>
-
-<!-- 
-*Note that this only applies to the full processing workflow from BIBSNet to XCP-D. All sessions are processed through BIBSNet in spite of visit/age as long as at least one anatomical, T1w or T2w, is present. The restrictions above determine whether the data will continue through Infant fMRIPrep and XCP-D processing as well after BIBSNet.* -->
+<small><i>— indicates that the surface reconstruction method is not applicable at that visit.</i></small>
 
 ## BIBSNet
 

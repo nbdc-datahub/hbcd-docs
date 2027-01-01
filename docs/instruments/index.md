@@ -442,7 +442,7 @@ The **Tabular Imaging** domain includes tabulated pipeline derivatives, QC metri
 <td rowspan="2"><strong>dMRI</strong></td>
   <td class="pipeline-name"><a href="mri/dmri/#qsiprep">QSIPrep</a></td>
   <td>QSIPrep QC Metrics</td>
-  <td style="white-space: nowrap;"><code>img_qsiprep_space-ACPC_desc-image_qc</code></td> 
+  <td style="white-space: nowrap;"><code>img_qsiprep_space-acpc_desc-image_qc</code></td> 
 </tr>
 <tr class="pipeline-row">
   <td class="pipeline-name"><a href="mri/dmri/#qsirecon">QSIRecon</a></td>
@@ -453,7 +453,7 @@ The **Tabular Imaging** domain includes tabulated pipeline derivatives, QC metri
 <td rowspan="1"><strong>MRS</strong></td>
   <td class="pipeline-name"><a href="mri/mrs/#derivatives">OSPREY-BIDS</a></td>
   <td>Metabolites</td>
-  <td style="white-space: nowrap;"><code>img_osprey_<span class="blue-text">{HERCULES|unedited}</span>_*</code></td>
+  <td style="white-space: nowrap;"><code>img_osprey_<span class="blue-text">{hercules|unedited}</span>_*</code></td>
 </tr>
 <tr>
 <td rowspan="3"><strong>All</strong></td>
