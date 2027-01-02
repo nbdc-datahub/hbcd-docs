@@ -121,9 +121,26 @@ HBCD structural and functional MRI data are processed through a sequence of BIDS
 Use the Infant fMRIPrep hash to distinguish derivatives generated with M-CRIB-S from those generated with Infant FreeSurfer. The XCP-D hash is shared across the configurations described here because the XCP-D parameters were fixed. The processing workflows and corresponding derivative folder names are as follows:
 
 <!-- Source diagram: https://canva.link/pndtkg25cdfer95 -->
-<figure>
-  <img src="../images/proc-hashes.svg" alt="MRI processing workflows and derivative folder names for the M-CRIB-S and Infant FreeSurfer configurations" width="100%">
-</figure>
+<div class="flow" role="img" aria-label="MRI processing workflows and derivative folder names for the M-CRIB-S and Infant FreeSurfer configurations">
+  <div class="flow-row">
+    <div class="flow-visit">V02</div><span class="flow-arrow branch"><i></i></span>
+    <div class="flow-box">BIBSNet</div><span class="flow-arrow"></span>
+    <div class="flow-path">bibsnet/</div><span class="flow-arrow"></span>
+    <div class="flow-box wide">Infant fMRIPrep<em>M-CRIB-S surf recon</em></div><span class="flow-arrow"></span>
+    <div class="flow-path">nibabies-<span class="h1">d902942d</span>/<br>mcribs-<span class="h1">d902942d</span>/<br>freesurfer-<span class="h1">d902942d</span>/</div><span class="flow-arrow"></span>
+    <div class="flow-box">XCP-D</div><span class="flow-arrow"></span>
+    <div class="flow-path">xcp_d-<span class="h1">d902942d</span>+<span class="h3">7a4c379b</span>/</div>
+  </div>
+  <div class="flow-row">
+    <div class="flow-visit">V03+</div><span class="flow-arrow down"></span>
+    <div class="flow-box">BIBSNet</div><span class="flow-arrow"></span>
+    <div class="flow-path">bibsnet/</div><span class="flow-arrow"></span>
+    <div class="flow-box wide">Infant fMRIPrep<em>Infant FS surf recon</em></div><span class="flow-arrow"></span>
+    <div class="flow-path">nibabies-<span class="h2">364caa63</span>/<br>freesurfer-<span class="h2">364caa63</span>/</div><span class="flow-arrow"></span>
+    <div class="flow-box">XCP-D</div><span class="flow-arrow"></span>
+    <div class="flow-path">xcp_d-<span class="h2">364caa63</span>+<span class="h3">7a4c379b</span>/</div>
+  </div>
+</div>
 
 ## Structural MRI Derivatives
 ##### Cortical Metrics
