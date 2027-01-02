@@ -595,7 +595,11 @@ Scalar parameters (<code>{PARAM}</code> in the file trees above) for every recon
 
 ## Quality Control Summary Statistics
 
-{{ qc(instruments.dmri) }}
+Automated QC for processed diffusion data is fairly robust, with metrics provided in sub-[ID]_ses-[V0X]_space-ACPC_desc-image_qc.tsv within the QSIPrep derivatives (see [QSIPrep documentation](https://qsiprep.readthedocs.io/en/stable/outputs.html#quality-control-data) for details). Below are distributions of automated QC metrics from HBCD visits V02 and V03. Higher Neighboring DWI Correlation (NDC; closer to 1) and Contrast-to-Noise Ratio (CNR) indicate better image quality. NDC can also be used as a covariate in analyses to account for QC variation.
+
+***Source: [Cieslak et al. 2026](https://doi.org/10.1016/j.dcn.2026.101838)***      
+**Left**: NDC calculated pre- and post-processing for each vendor using combined AP/PA scans    
+**Right**: Shell-wise CNR calculated by Eddy. We do not provide exclusion threshold recommendations because all data passed preliminary QC. However, NDC and CNR are useful covariates when analyzing other derivatives.
 
 <img src="../images/ndc_cnr_comparison.svg" width="95%" height="auto" class="center">
 
