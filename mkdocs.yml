@@ -54,6 +54,10 @@ nav:
     - Access & Download Data: access/download.md
     - Data Use Requirements: access/dua.md
 
+  - Release Notes: 
+    - Release Notes & History: changelog/release-notes.md
+    - Issues & Pending Updates: changelog/issues-updates.md
+
   - Curation & Standards:
     - Data Structure: standards/structure.md
     - Metadata & Variable Names: standards/metadata.md
@@ -170,10 +174,6 @@ nav:
             - Infant Heart Rate: instruments/sensors/gabi.md
             - Infant Leg Motion: instruments/sensors/wearsensors.md
             - Infant Sensor Questionnaire: instruments/sensors/questionnaire.md
-
-  - Release Notes: 
-    - Release Notes & History: changelog/release-notes.md
-    - Issues & Pending Updates: changelog/issues-updates.md
 
   - Help & Support:
     - Tools & Resources: help/resources.md
