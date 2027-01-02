@@ -157,3 +157,44 @@ pills.forEach(pill => {
 
 
 // Search menu on known issues page
+
+// Filter for the dMRI model-parameter table
+document.addEventListener("DOMContentLoaded", function () {
+  const select = document.getElementById("param-pipeline-filter");
+  if (!select) return;
+  const rows = document.querySelectorAll(".param-table tbody tr[data-pipeline]");
+  select.addEventListener("change", function () {
+    rows.forEach(function (row) {
+      row.hidden = select.value !== "" && row.dataset.pipeline !== select.value;
+    });
+  });
+});
+
+// Collapsible pipeline groups in the dMRI model-parameter table
+document.addEventListener("DOMContentLoaded", function () {
+  const table = document.querySelector(".grouped-param-table");
+  if (!table) return;
+  const groups = table.querySelectorAll("tr.param-group");
+  function setOpen(header, open) {
+    header.classList.toggle("open", open);
+    for (let r = header.nextElementSibling; r && !r.classList.contains("param-group"); r = r.nextElementSibling) {
+      r.hidden = !open;
+    }
+  }
+  groups.forEach(function (h) {
+    setOpen(h, false);
+    h.addEventListener("click", function () { setOpen(h, !h.classList.contains("open")); });
+  });
+  // open the relevant group when arriving from a tree legend link
+  function openFromHash() {
+    const id = window.location.hash.substring(1);
+    if (id === "model-parameters") { groups.forEach(function (h) { setOpen(h, true); }); return; }
+    const target = id && document.getElementById(id);
+    if (target && target.classList.contains("param-group")) {
+      setOpen(target, true);
+      target.scrollIntoView({ behavior: "smooth" });
+    }
+  }
+  openFromHash();
+  window.addEventListener("hashchange", openFromHash);
+});

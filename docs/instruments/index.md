@@ -309,7 +309,7 @@ The EEG/ECG datasets include task data from Auditory Mismatch Negativity (MMN), 
 </thead>
 <tbody>
 <tr>
-  <td rowspan="2">HBCD-MADE tabulated derivatives</td>
+  <td rowspan="2">HBCD-MADE pipeline</td>
   <td>Processing Reports</td>
   <td><code>eeg_made_task-<span class="blue-text">{FACE|MMN|RS|VEP}</span>_acq-eeg_preprocessingReport</code></td>
 </tr>
