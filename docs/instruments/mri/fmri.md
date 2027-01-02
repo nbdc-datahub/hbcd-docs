@@ -201,7 +201,7 @@ hbcd/
                 │   ├── *_space-MNI152NLin6Asym_desc-preproc_T2w.nii.gz    <span class="comment"># Preprocessed T2w in MNI standard space</span>
                 │   ├── *_hemi-<span class="var">{L|R}</span>_space-fsLR_den-32k_<span class="var">{SURF}</span>.surf.gii    <span class="comment"># fsLR 32k cortical surfaces (L/R)</span>
                 │   ├── *_space-fsLR_den-91k_<span class="var">{METRIC}</span>.dscalar.nii          <span class="comment"># Dense scalar maps (fsLR 91k grayordinates)</span>
-                │   └── *_space-fsLR_seg-<span class="var">{PARC}</span>_stat-mean_desc-<span class="var">{METRIC}</span>_morph.tsv    <span class="comment"># Atlas-based summary statistics</span>
+                │   └── *_space-fsLR_atlas-<span class="var">{PARC}</span>_stat-mean_desc-<span class="var">{METRIC}</span>_morph.tsv    <span class="comment"># Atlas-based summary statistics</span>
                 │
                 ├── func/
                 │   │ <span class="hashtag"># Run-specific files ('run-[X]') are omitted for brevity if concatenated files are present</span>
@@ -217,13 +217,13 @@ hbcd/
                 │   ├── *_dir-PA_run-[X]_space-fsLR_den-91k_stat-<span class="var">{alff|reho}</span>_boldmap.dscalar.nii
                 │
                 │   <span class="comment"># Parcellated outputs</span>
-                │   ├── *_space-fsLR_seg-<span class="var">{PARC}</span>_den-91k_stat-mean_timeseries.ptseries.nii
-                │   ├── *_space-fsLR_seg-<span class="var">{PARC}</span>_stat-mean_timeseries.tsv
-                │   ├── *_space-fsLR_seg-<span class="var">{PARC}</span>_stat-pearsoncorrelation_relmat.tsv
-                │   ├── *_dir-PA_run-[X]_space-fsLR_seg-<span class="var">{PARC}</span>_den-91k_stat-pearsoncorrelation_boldmap.pconn.nii
-                │   ├── *_dir-PA_run-[X]_space-fsLR_seg-<span class="var">{PARC}</span>_den-91k_stat-coverage_boldmap.pscalar.nii
-                │   ├── *_dir-PA_run-[X]_space-fsLR_seg-<span class="var">{PARC}</span>_stat-coverage_bold.tsv
-                │   ├── *_dir-PA_run-[X]_space-fsLR_seg-<span class="var">{PARC}</span>_stat-<span class="var">{alff|reho}</span>_bold.tsv
+                │   ├── *_space-fsLR_atlas-<span class="var">{PARC}</span>_den-91k_stat-mean_timeseries.ptseries.nii
+                │   ├── *_space-fsLR_atlas-<span class="var">{PARC}</span>_stat-mean_timeseries.tsv
+                │   ├── *_space-fsLR_atlas-<span class="var">{PARC}</span>_stat-pearsoncorrelation_relmat.tsv
+                │   ├── *_dir-PA_run-[X]_space-fsLR_atlas-<span class="var">{PARC}</span>_den-91k_stat-pearsoncorrelation_boldmap.pconn.nii
+                │   ├── *_dir-PA_run-[X]_space-fsLR_atlas-<span class="var">{PARC}</span>_den-91k_stat-coverage_boldmap.pscalar.nii
+                │   ├── *_dir-PA_run-[X]_space-fsLR_atlas-<span class="var">{PARC}</span>_stat-coverage_bold.tsv
+                │   ├── *_dir-PA_run-[X]_space-fsLR_atlas-<span class="var">{PARC}</span>_stat-<span class="var">{alff|reho}</span>_bold.tsv
                 │
                 │   <span class="comment"># Quality control metrics</span>
                 │   ├── *_dir-PA_run-[X]_space-fsLR_den-91k_desc-linc_qc.tsv
@@ -275,8 +275,8 @@ hbcd/
         ├── xcp_d-<span class="var">{HASH}</span>_param-<span class="var">{alff|reho}</span>.csv
         │
         │    <span class="comment"># Resting-state functional connectivity</span>
-        ├── xcp_d-<span class="var">{HASH}</span>_task-rest_seg-<span class="var">{ATLAS}</span>_param-pearsoncorrelation.h5
-        └── xcp_d-<span class="var">{HASH}</span>_task-rest_seg-<span class="var">{ATLAS}</span>_param-pearsoncorrelation.csv
+        ├── xcp_d-<span class="var">{HASH}</span>_task-rest_atlas-<span class="var">{ATLAS}</span>_param-pearsoncorrelation.h5
+        └── xcp_d-<span class="var">{HASH}</span>_task-rest_atlas-<span class="var">{ATLAS}</span>_param-pearsoncorrelation.csv
 
 <span class="hashtag"># ── Label Legend ─────────────────────────────────────────────</span>
 <span class="var">HASH</span>    : d902942d+7a4c379b, 364caa63+7a4c379b

@@ -550,10 +550,10 @@ The table below summarizes the number of participants with available derivatives
 <span class="text">Users with existing scripts that reference derivative folder names, file names, or hash IDs from Release 2 should update these references when working with Release 3 data.</span>
 </div>
 
-In addition to the new and removed/replaced tables described in [New Datasets](#new-datasets), two major naming updates were made for 3.0:
+In addition to the new and removed/replaced tables described in [New Datasets](#new-datasets), the following naming updates were made for 3.0.
 
 ##### Case Changes
-All table names were updated to include only lower case letters. This impacted 45 EEG and Imaging table names: see 2.1 and corresponding 3.0 table names in [3.0-Updated_Table_Names-Change_in_Case.csv](../resources/3.0-Updated_Table_Names-Change_in_Case.csv).
+All table names were updated to include only lower case letters. This impacted a subset of EEG and the majority of Imaging table names: see 2.1 and corresponding 3.0 table names in [3.0-Updated_Table_Names-Change_in_Case.csv](../resources/3.0-Updated_Table_Names-Change_in_Case.csv).
 
 ##### EEG
 The `acq-eeg` label was added to HBCD-MADE `ERPSummaryStats` derivatives, so in addition to the changes to lower case, the file names from Release 2 → Release 3 are:
@@ -561,6 +561,12 @@ The `acq-eeg` label was added to HBCD-MADE `ERPSummaryStats` derivatives, so in 
 - `eeg_made_task-FACE_ERPSummaryStats` → `eeg_made_task-face_acq-eeg_erpsummarystats`     
 - `eeg_made_task-MMN_ERPSummaryStats` → `eeg_made_task-mmn_acq-eeg_erpsummarystats`     
 - `eeg_made_task-RS_ERPSummaryStats` → `eeg_made_task-rs_acq-eeg_erpsummarystats`   
+
+##### XCP-D `seg-` changed to `atlas-`
+XCP-D derivatives and thus the associated tabulated derivatives replaced the `seg-` label within filenames with `atlas-`, e.g.:
+
+`img_xcpd_hash-{HASH}_space-fslr_seg-gordon_stat-alff_bold` &rarr; `img_xcpd_hash-{HASH}_space-fslr_atlas-gordon_stat-alff_bold`
+
 
 ##### MRI Hash IDs
 All structural and functional MRI data were reprocessed with updated versions of Infant fMRIPrep and XCP-D and therefore have new hash IDs. Hash IDs correspond to unique processing configurations and are included in all derivative folder names, file names, and corresponding tabulated derivatives (where available).

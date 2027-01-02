@@ -165,7 +165,7 @@ GIFTI files provide midthickness, pial, and white matter surface models for each
 ##### Parcellated Structural Measures
 TSV files contain regional averages of curvature, sulcal depth, and cortical thickness within regions defined by a [parcellation atlas](#parcellations-atlases).   
 **Recommended for:** ROI-level group comparisons, developmental modeling, and other analyses of regional cortical morphology.     
-**File pattern:** `anat/*_space-fsLR_seg-{PARC}_stat-mean_desc-{curv|sulc|thickness}_morph.tsv`
+**File pattern:** `anat/*_space-fsLR_atlas-{PARC}_stat-mean_desc-{curv|sulc|thickness}_morph.tsv`
 
 ## Functional MRI Derivatives
 The files below support analyses of denoised resting-state BOLD signals and functional connectivity. Review [motion and confound files](#motion-and-confound-files) before selecting runs for analysis.
@@ -178,12 +178,12 @@ CIFTI dense time series contain preprocessed, temporally filtered, and nuisance-
 ##### Parcellated Time Series
 These files contain the mean BOLD signal within each region of a [parcellation atlas](#parc). Outputs are available as TSV tables and CIFTI parcellated time series (`.ptseries.nii`), where rows represent time points and columns represent regions.      
 **Recommended for:** ROI-to-ROI connectivity and network analyses using regional BOLD signals.      
-**TSV file pattern:** `func/*_task-rest_space-fsLR_seg-{PARC}_stat-mean_timeseries.tsv`
+**TSV file pattern:** `func/*_task-rest_space-fsLR_atlas-{PARC}_stat-mean_timeseries.tsv`
 
 ##### Connectivity Matrices
 TSV matrices contain pairwise Pearson correlations between atlas regions, calculated from parcellated time series using available low-motion data. Motion censoring uses a framewise displacement (FD) threshold of 0.3 mm.   
 **Recommended for:** ROI-to-ROI connectivity analyses, network and graph analyses, and inspection of regional correlation patterns.     
-**File pattern:** `func/*_task-rest_space-fsLR_seg-{PARC}_stat-pearsoncorrelation_relmat.tsv`
+**File pattern:** `func/*_task-rest_space-fsLR_atlas-{PARC}_stat-pearsoncorrelation_relmat.tsv`
 
 ##### Other Functional Summary Measures
 The release also includes regional homogeneity (ReHo) and amplitude of low-frequency fluctuation (ALFF) values. See the [XCP-D output documentation](https://xcp-d.readthedocs.io/en/latest/outputs.html) for descriptions of these measures.
@@ -195,7 +195,7 @@ These files document motion estimates, nuisance regressors, and outlier volumes.
 
 
 ##  Parcellations & Atlases
-Parcellations define the regions used to summarize structural measures and BOLD time series. Their identifiers appear in the `seg-{PARC}` portion of derivative filenames. The table below summarizes the atlases described in this guide. See the [XCP-D parcellations and atlases documentation](https://xcp-d.readthedocs.io/en/latest/outputs.html#parcellations-and-atlases) for additional details.
+Parcellations define the regions used to summarize structural measures and BOLD time series. Their identifiers appear in the `atlas-{PARC}` portion of derivative filenames. The table below summarizes the atlases described in this guide. See the [XCP-D parcellations and atlases documentation](https://xcp-d.readthedocs.io/en/latest/outputs.html#parcellations-and-atlases) for additional details.
 
 <table class="compact-table-clean">
 <thead>
